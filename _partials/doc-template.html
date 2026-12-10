@@ -1,0 +1,234 @@
+<!doctype html>
+<!--
+  MidasCode.AI document page template: dark theme on screen, paper in print, build spec v1.0 (section numbers in brackets).
+  This folder is never published: GitHub Pages' Jekyll build skips folders whose names start with "_".
+  Copy this file to /<page>/index.html, replace every placeholder, delete the blocks the page does
+  not need, and delete this comment. Text in [square brackets] is placeholder copy, except a fact
+  only the founder can supply, which stays bracketed inside a claim element (see CLAIMS).
+
+  HEAD [7]  Identical to /_partials/head-dark.html. Replace
+      {{TITLE}}        "<Document title> — <Page name> — MidasCode.AI"
+      {{DESCRIPTION}}  one or two sentences from the page (also used for og:description)
+      {{PATH}}         the page path with both slashes, for example /method/
+      {{OG_IMAGE}}     the card's file name in /assets/og/, for example og-method.png
+      {{OG_ALT}}       the card's alt text, starting "MidasCode.AI."
+  BODY [7]  The skip link first, then the header, main#main.doc and the footer.
+  HEADER [8.3] and FOOTER [8.19]  Verbatim copies of /_partials/header.html and footer.html.
+      The only change allowed is aria-current="page" on this page's own nav link.
+      scripts/check.sh compares every page's copies with the partials.
+  ARTICLE [8.20]  article.wrap.grid.doc__grid. Below 1024 px everything stacks. From 1024 the
+      section numbers and margin notes sit in a column on the left (columns 1 and 2). From 1280
+      the contents become a sticky column on the right (10 to 12) and the text narrows to 3 to 9.
+  FRONT MATTER  p.doc__kicker (mono label: page, version, "As of November 2026"; the middle dots
+      are aria-hidden and there is no whitespace between the spans, so a dot never ends a line;
+      below 480 px the date drops to its own line and the dot before it is hidden),
+      h1.doc__title (the serif; the only h1), p.doc__lede (one or two sentences).
+  CONTENTS  nav.doc__toc. One entry per numbered section, in order, as
+      <a href="#sN"><span>§N</span><span>Title</span></a>. List nothing that is not on the page.
+      The closing blocks (Further reading, Document history) are not numbered and not listed.
+      From 1280 px script.js marks the entry being read; nothing else on the page needs JavaScript.
+  FIG. 1, optional [8.6, 8.8, 8.11]  figure.doc__fig.doc-fig straight after the contents; figures
+      inside a section are figure.doc-fig (Fig. 1.1, 2.1 ...). Each holds a horizontal SVG
+      (class "fig fig-doc", height set in px) shown from 760 px and in print, the same sequence as
+      .vt-list rows for narrower screens, and figcaption.cap. Start from the verified method
+      figures (spec Appendix C). Process only: never a curve, an axis with values or a result.
+      The phone list (ol.vt-list--sub) takes aria-labelledby pointing at the SVG's title, not
+      aria-label, which html-validate rejects on an ol. An order that fails a limit check is
+      REJECTED in every figure.
+  SECTION [8.20]  section.doc-sec. Method, AI and infrastructure number their ids s1, s2 ...;
+      legal uses entity, status, risk, privacy, terms, channels, security. p.doc-sec__num
+      (aria-hidden) comes before h2.doc-sec__title. Wrap hyphenated compounds in headings in
+      <span class="nw">.
+  MARGIN NOTE  aside.note with a dl.kv of two or three short facts. From 1024 px it sits in the
+      left column beside the next three blocks, so a section with a note needs at least three
+      blocks after its h2. Only the method page's gate notes add the .pos ruler and the gold
+      "Our own" value (spec Appendix C). Keep role="note" next to the aria-label: a labelled aside
+      inside a section is otherwise a nested complementary landmark, which axe reports
+      (landmark-complementary-is-top-level), and the spec's own markup omits the role.
+  RUNNING TEXT  <p> without a class: 16 px apart, at the measure.
+  CRITERIA ROWS [8.20, 8.21]  dl.spec for any what / fails / catches list. Never cards.
+  CALLOUT [8.21]  p.callout: one sentence that qualifies the text around it; lead in .callout__k.
+  RISK CALLOUT  p.callout.callout--risk: risk limits and kill switches only. Never results,
+      warnings or errors.
+  TABLE [8.21]  section.tbl-wrap (aria-labelledby the caption's id, tabindex="0") around
+      table.tbl: booktabs rules, a caption "Table n" plus one sentence, th with scope. Numeric
+      cells take class="num". Tables never hold performance figures. The wrapper is a labelled
+      section rather than the spec's div role="region": same region role, and html-validate
+      rejects the div form (prefer-native-element). A prose table takes class "tbl tbl--stack":
+      below 640 px each row stacks instead of scrolling. When a row has more than one data cell,
+      start each cell with <span class="tbl__k" aria-hidden="true">Column head</span>, which
+      shows only when stacked. Keep the horizontal scroll (no tbl--stack) for numeric tables.
+  FURTHER READING [8.16]  ul.index: one row per page, and the whole row is the link. List only
+      pages that exist. Unnumbered (no p.doc-sec__num), id "further-reading", not in the contents.
+  DOCUMENT HISTORY  Unnumbered, id "history", not in the contents. table.tbl with Version, Date
+      and Change, newest first; the first row is "v1.0 | November 2026 | First publication".
+  CLAIMS  A statement of fact that the founder has not confirmed is one element with three
+      attributes (claim markup v2, at the top of scripts/claims.py):
+      data-confirm="<one short question the founder can settle with yes, no or a short fact>",
+      the same question word for word wherever the fact appears; data-tier="core" or "detail";
+      data-fallback="<plain text the page shows if the answer is no>" ("" removes the element).
+      Put it on the smallest element that holds the claim: a span around the clause (joining words
+      inside it), or the whole p, li, dd, td, th, figcaption or caption; any other element, such as
+      a table row, takes only data-fallback="". Never nest them. Keep the visible copy finished.
+  PRINT [8.24]  Nothing to add: the stylesheet prints paper on white, hides the navigation and the
+      contents, and keeps figures, tables and criteria rows unbroken.
+-->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<link rel="canonical" href="https://midascode.ai{{PATH}}">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08090B">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/source-serif-4-display-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MidasCode.AI">
+<meta property="og:url" content="https://midascode.ai{{PATH}}">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:image" content="https://midascode.ai/assets/og/{{OG_IMAGE}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{OG_ALT}}">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="wordmark" href="/"><span class="logo-text">MidasCode</span><span class="logo-ai">.AI</span></a>
+    <nav aria-label="Primary">
+      <ul class="nav">
+        <li><a href="/#systems">Systems</a></li>
+        <li><a href="/method/">Method</a></li>
+        <li><a href="/portfolio/">Portfolio</a></li>
+        <li><a href="/ai/">AI</a></li>
+        <li><a href="/infrastructure/">Infrastructure</a></li>
+        <li><a class="nav__cta" href="/work-with-us/">Work with us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="doc">
+  <article class="wrap grid doc__grid" aria-labelledby="doc-title">
+    <header class="doc__front">
+      <p class="doc__kicker label"><span>[Page name]</span><span aria-hidden="true">·</span><span>v1.0</span><span aria-hidden="true">·</span><span>As of [Month Year]</span></p>
+      <h1 class="doc__title" id="doc-title">[Document title in one plain sentence]</h1>
+      <p class="doc__lede">[One or two sentences: what this document defines and how it is organised.]</p>
+    </header>
+    <nav class="doc__toc" aria-labelledby="toc-title">
+      <div class="toc">
+        <p class="label" id="toc-title">Contents</p>
+        <ol>
+          <li><a href="#s1"><span>§1</span><span>[First section title]</span></a></li>
+          <li><a href="#s2"><span>§2</span><span>[Second section title]</span></a></li>
+        </ol>
+      </div>
+    </nav>
+
+    <section class="doc-sec" id="s1" aria-labelledby="s1-title">
+      <p class="doc-sec__num" aria-hidden="true">§1</p>
+      <h2 class="doc-sec__title" id="s1-title">[First section title]</h2>
+      <aside class="note" role="note" aria-label="Notes to section 1">
+        <dl class="kv">
+          <div><dt>[Term]</dt><dd>[Short value]</dd></div>
+          <div><dt>[Term]</dt><dd>[Short value]</dd></div>
+          <div><dt>[Term]</dt><dd>[Short value]</dd></div>
+        </dl>
+      </aside>
+      <p>[Running text. Define, don’t sell: say how the thing works, what is tested and where its limits sit, in plain sentences. Paragraphs keep to the measure of about sixty-four characters a line.]</p>
+      <dl class="spec">
+        <div class="spec__row"><dt>What is tested</dt><dd>[What this stage or control examines, in one or two sentences.]</dd></div>
+        <div class="spec__row"><dt>What fails a system</dt><dd>[The kind of result that fails it, described without thresholds.]</dd></div>
+        <div class="spec__row spec__row--mode"><dt>Failure mode caught</dt><dd>[The named failure mode.]</dd></div>
+      </dl>
+      <p class="callout"><span class="callout__k">[Lead:]</span> [One sentence that qualifies the text around it.]</p>
+    </section>
+
+    <section class="doc-sec" id="s2" aria-labelledby="s2-title">
+      <p class="doc-sec__num" aria-hidden="true">§2</p>
+      <h2 class="doc-sec__title" id="s2-title">[Second section title]</h2>
+      <aside class="note" role="note" aria-label="Notes to section 2">
+        <dl class="kv">
+          <div><dt>[Term]</dt><dd>[Short value]</dd></div>
+          <div><dt>[Term]</dt><dd>[Short value]</dd></div>
+        </dl>
+      </aside>
+      <p>[Running text that states a confirmed fact.] <span data-confirm="[One short question the founder can settle with yes, no or a short fact]" data-tier="[core or detail]" data-fallback="[Plain text shown if the answer is no, or empty to remove the span]">[A statement that is not yet confirmed, written as finished copy]</span>.</p>
+      <p class="callout callout--risk"><span class="callout__k">[Risk limit or kill switch:]</span> [What the limit is and where it is enforced.]</p>
+      <section class="tbl-wrap" aria-labelledby="t1-cap" tabindex="0">
+        <table class="tbl tbl--stack">
+          <caption id="t1-cap"><span class="label">Table 1</span> [One sentence saying what the table shows.]</caption>
+          <thead><tr><th scope="col">[Column]</th><th scope="col">[Column A]</th><th scope="col">[Column B]</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">[Row head]</th><td><span class="tbl__k" aria-hidden="true">[Column A]</span>[Cell]</td><td><span class="tbl__k" aria-hidden="true">[Column B]</span>[Cell]</td></tr>
+            <tr><th scope="row">[Row head]</th><td><span class="tbl__k" aria-hidden="true">[Column A]</span>[Cell]</td><td><span class="tbl__k" aria-hidden="true">[Column B]</span>[Cell]</td></tr>
+            <tr><th scope="row">[Row head]</th><td><span class="tbl__k" aria-hidden="true">[Column A]</span>[Cell]</td><td><span class="tbl__k" aria-hidden="true">[Column B]</span>[Cell]</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
+
+    <section class="doc-sec" id="further-reading" aria-labelledby="reading-title">
+      <h2 class="doc-sec__title" id="reading-title">Further reading</h2>
+      <ul class="index">
+        <li class="index__row"><h3 class="index__t"><a href="/method/">Method</a></h3><p class="index__d">Five gates, what each one tests, and what fails a system.</p><p class="index__p" aria-hidden="true">/method/ <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></li>
+        <li class="index__row"><h3 class="index__t"><a href="/ai/">How we use AI</a></h3><p class="index__d" data-confirm="Does every system you offer, AI-native systems and LLM agents included, trade your own capital at G4 before it is offered to anyone?" data-tier="core" data-fallback="How learned models and agents are tested, and the failure modes we design against.">One burden of proof for rules and models, how learned models and agents are tested, and the failure modes we design against.</p><p class="index__p" aria-hidden="true">/ai/ <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></li>
+      </ul>
+    </section>
+
+    <section class="doc-sec" id="history" aria-labelledby="history-title">
+      <h2 class="doc-sec__title" id="history-title">Document history</h2>
+      <section class="tbl-wrap" aria-labelledby="t2-cap" tabindex="0">
+        <table class="tbl">
+          <caption id="t2-cap"><span class="label">Table 2</span> Versions of this document, <span class="nw">newest first.</span></caption>
+          <thead><tr><th scope="col">Version</th><th scope="col">Date</th><th scope="col">Change</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">v1.0</th><td>November 2026</td><td>First publication</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="tb">
+      <div class="tb__cell tb__brand">
+        <a class="wordmark" href="/"><span class="logo-text">MidasCode</span><span class="logo-ai">.AI</span></a>
+        <p class="tb__tag">Systematic trading technology: <span class="nw">rules-based</span>, hybrid and <span class="nw">AI-native</span> systems, and the infrastructure they run on.</p>
+      </div>
+      <nav class="tb__cell tb__nav" aria-labelledby="footer-pages">
+        <p class="label" id="footer-pages">Pages</p>
+        <ul>
+          <li><a href="/#systems">Systems</a></li><li><a href="/method/">Method</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/ai/">AI</a></li>
+          <li><a href="/infrastructure/">Infrastructure</a></li><li><a href="/work-with-us/">Work with us</a></li>
+          <li><a href="/compounding-bench/">Compounding Bench</a></li><li><a href="/diversification-bench/">Diversification Bench</a></li>
+        </ul>
+      </nav>
+      <div class="tb__cell tb__channels">
+        <p class="label">Official channels</p>
+        <p class="tb__text">Our website and email use only two domains: midascode.ai and midascode.io.</p>
+        <p class="tb__text"><a href="mailto:hello@midascode.ai">hello@midascode.ai</a></p>
+      </div>
+      <div class="tb__cell tb__risk">
+        <p class="label">Risk</p>
+        <p class="tb__text">Trading FX, gold and precious metals, equity indices, equities, commodities, digital assets and other instruments carries substantial risk of loss, can involve leverage, and is not suitable for everyone. Automated and <span class="nw">AI-driven</span> systems add model, data and technology risk, and backtested results have inherent limits. Past performance, including any track record we share privately, is not indicative of future results. Nothing on this site is investment advice, a solicitation, or an offer to manage funds.</p>
+      </div>
+      <div class="tb__cell tb__meta">
+        <p>© <span id="copyright-year">2026</span> MidasCode.AI</p>
+        <p><a href="/legal/">Legal &amp; disclosures</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

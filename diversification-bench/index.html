@@ -1,0 +1,1312 @@
+<!doctype html>
+<html lang="en-GB" data-page="bench" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diversification Bench — MidasCode.AI</title>
+<meta name="description" content="Risk arithmetic for a set of trading systems: book volatility calm and stressed, each system’s share of risk, the diversification ratio and the effective number of independent systems.">
+<link rel="canonical" href="https://midascode.ai/diversification-bench/">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#08090B">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/source-serif-4-display-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MidasCode.AI">
+<meta property="og:url" content="https://midascode.ai/diversification-bench/">
+<meta property="og:title" content="Diversification Bench — MidasCode.AI">
+<meta property="og:description" content="Risk arithmetic for a set of trading systems: book volatility calm and stressed, each system’s share of risk, the diversification ratio and the effective number of independent systems.">
+<meta property="og:image" content="https://midascode.ai/assets/og/og-diversification.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MidasCode.AI. Tools: Diversification Bench.">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/script.js" defer></script>
+<script>
+/* Before first paint: mark that scripts run, and apply a theme saved by the LT / SYS / DK switch (dark is the default).
+   The key is the Compounding Bench's, so the two benches keep one theme between them. */
+(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('cb-theme');if(t==='light')d.setAttribute('data-theme','light');else if(t==='system')d.removeAttribute('data-theme');}catch(e){}})();
+</script>
+<style>
+/* Diversification Bench, page layer. Tokens, type and the site chrome come from /styles.css. These rules follow the
+   Compounding Bench's page layer, so the two tools share one look: tool head and theme switch, panels, headline and
+   gauges, control deck with rails and segmented radios, and tables. Outputs are tables and figures only: no charts. */
+[hidden] { display: none !important; }
+
+/* the bench's variable names, mapped onto site tokens (as on the Compounding Bench) */
+:root[data-page="bench"] {
+  --ground: var(--bg-0); --surface: var(--bg-1); --inset: var(--bg-2);
+  --ink: var(--text-1); --ink-muted: var(--text-2);
+  --hairline: var(--line-1); --hairline-strong: var(--stroke);
+  --rail-fill: var(--line-2); --needle: var(--bench-needle);
+}
+
+/* The instrument needs JavaScript; without it the page shows the method and disclaimer only. */
+:root:not(.js) .js-only { display: none !important; }
+/* Greek letters keep their own case inside uppercase labels: an uppercase rho would read as a P. */
+.gk { text-transform: none; letter-spacing: 0; }
+
+/* ---------- tool head ---------- */
+.bench-wrap { padding-bottom: var(--s-12); }
+.tool-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s-4) var(--s-8); padding-block: var(--s-8) var(--s-5); }
+.tool-title { margin-top: var(--s-1); font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -0.01em; font-synthesis: none; }
+.tool-head__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-6); min-width: 0; }
+.tool-stamp { color: var(--text-2); min-width: 0; }
+.tool-stamp__k { color: var(--text-3); }
+.theme-sel { display: flex; align-items: center; gap: var(--s-3); }
+.theme-sel__btns { display: inline-flex; border: 1px solid var(--hairline-strong); border-radius: var(--radius); }
+.theme-sel button { position: relative; min-width: 44px; min-height: 32px; padding: 4px 10px; font-family: var(--font-mono); font-size: var(--fs-label); font-weight: 500; line-height: 1; letter-spacing: 0.08em; color: var(--ink-muted); background: transparent; border: 0; border-left: 1px solid var(--hairline); cursor: pointer; }
+.theme-sel button:first-child { border-left: 0; }
+.theme-sel button:hover { color: var(--ink); }
+.theme-sel button[aria-pressed="true"] { color: var(--ink); background: var(--inset); box-shadow: inset 0 -2px 0 var(--needle); }
+/* Contrast themes drop box-shadow and backgrounds: an outline in a system colour still shows the pressed button and
+   the selected option of each segmented radio group. */
+@media (forced-colors: active) { .theme-sel button[aria-pressed="true"], .opt input:checked + span { outline: 2px solid Highlight; outline-offset: -4px; } }
+.nojs { max-width: var(--measure); padding: var(--s-4) var(--s-5); color: var(--text-2); background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-lg); }
+
+/* ---------- panels ---------- */
+.panel { min-width: 0; background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-lg); }
+
+/* ---------- headline, gauges and validity ---------- */
+.readouts { display: grid; grid-template-columns: minmax(0, 1fr); }
+.headline { min-width: 0; padding: var(--s-5); }
+.figure { display: flex; align-items: baseline; gap: 2px; margin-top: var(--s-1); font-size: 56px; line-height: 1.05; white-space: nowrap; }
+.whole { font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.cents { font-size: max(12px, 0.4em); font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink-muted); }
+.hl-caveat { margin-top: var(--s-3); max-width: 36em; font-size: var(--fs-sm); line-height: 1.5; color: var(--ink-muted); }
+.hl-caveat a { color: var(--ink); text-decoration-color: var(--hairline-strong); }
+.hl-caveat a:hover, .deck-note a:hover, .tnote a:hover { text-decoration-color: currentColor; }
+.deck-note a, .tnote a { color: var(--ink); text-decoration-color: var(--hairline-strong); }
+.hl-sub { margin-top: var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--hairline); font-size: 0.875rem; line-height: 1.5; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.hl-sub__in, .hl-sub__out { display: block; }
+.hl-sub__sep { display: none; }
+.gauges { min-width: 0; border-top: 1px solid var(--hairline); container-type: inline-size; container-name: gauges; }
+/* Each gauge spans three shared rows (label, figure, note), so the figures in a row line up even when one label wraps. */
+.gauge-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr auto auto 1fr; height: 100%; }
+.gauge { display: grid; grid-row: span 3; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); row-gap: var(--s-1); align-content: start; min-width: 0; padding: var(--s-4); border-left: 1px solid var(--hairline); border-top: 1px solid var(--hairline); }
+.gauge:nth-child(odd) { border-left: 0; }
+.gauge:nth-child(-n+2) { border-top: 0; }
+.g-val { display: block; white-space: nowrap; font-size: var(--fs-2); line-height: 1.2; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); }
+.g-val.none { font-weight: 400; color: var(--text-3); }
+.g-note { font-size: var(--fs-sm); line-height: 1.45; color: var(--ink-muted); }
+/* Under the headline (below 1024 px) a wide row takes the four gauges side by side; beside it they stay two by two. */
+@media (max-width: 1023px) {
+  @container gauges (min-width: 600px) {
+    .gauge-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; }
+    .gauge, .gauge:nth-child(-n+2) { border-top: 0; }
+    .gauge:nth-child(odd) { border-left: 1px solid var(--hairline); }
+    .gauge:first-child { border-left: 0; }
+  }
+}
+/* On the narrowest phones the four gauges stack, so no label has to break inside a word. */
+@media (max-width: 359px) {
+  .gauge-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .gauge { grid-row: auto; grid-template-rows: none; border-left: 0; }
+  .gauge:nth-child(-n+2) { border-top: 1px solid var(--hairline); }
+  .gauge:first-child { border-top: 0; }
+}
+@media (min-width: 1024px) {
+  /* The headline column takes the figure's own width (set by the page script as --hl-w), between 26rem and half the row. */
+  .readouts { grid-template-columns: minmax(0, clamp(26rem, var(--hl-w, 26rem), 50%)) minmax(0, 1fr); }
+  .gauges { border-top: 0; border-left: 1px solid var(--hairline); }
+}
+/* The validity status runs the full width under the figures. */
+.status { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-4); padding: var(--s-3) var(--s-5) var(--s-4); border-top: 1px solid var(--hairline); }
+.status__k { flex: none; width: 8.5em; }
+.status__t { flex: 1 1 22rem; min-width: 0; max-width: 64em; font-size: var(--fs-sm); line-height: 1.55; color: var(--ink-muted); }
+.status__t b { font-weight: 600; color: var(--ink); }
+.status.is-bad .status__t { padding-left: var(--s-2); border-left: 2px solid var(--ink); color: var(--ink); }
+
+/* ---------- bench grid ---------- */
+.bench { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "deck" "sys" "sum"; gap: var(--s-4); align-items: start; margin-top: var(--s-4); }
+.deckpanel { grid-area: deck; }
+.syspanel { grid-area: sys; }
+.sumpanel { grid-area: sum; }
+@media (min-width: 1081px) {
+  .bench { grid-template-columns: 340px minmax(0, 1fr); grid-template-areas: "deck sys" "deck sum"; grid-template-rows: auto 1fr; }
+  .deckpanel.is-sticky { position: sticky; top: var(--s-4); }
+}
+
+/* ---------- control deck ---------- */
+.deck-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-2) var(--s-4); border-bottom: 1px solid var(--hairline); }
+.btn-text { min-height: 32px; padding: 4px 0; font-family: var(--font-mono); font-size: var(--fs-label); font-weight: 500; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); background: none; border: 0; text-decoration: underline; text-decoration-color: var(--hairline-strong); text-underline-offset: 0.3em; cursor: pointer; }
+.btn-text:hover { color: var(--ink); text-decoration-color: currentColor; }
+.deck-note { padding: var(--s-3) var(--s-4); font-size: var(--fs-sm); line-height: 1.5; color: var(--ink-muted); border-bottom: 1px solid var(--hairline); }
+.channels { display: grid; grid-template-columns: minmax(0, 1fr); }
+.ch, .seg-wrap { min-width: 0; padding: var(--s-3) var(--s-4) var(--s-4); border-bottom: 1px solid var(--hairline); container-type: inline-size; }
+/* The page script marks the visible items (c-left, c-last, c-end), since the deck hides the channels a mode does not use. */
+.channels > .c-last { border-bottom: 0; }
+@media (min-width: 701px) and (max-width: 1080px) {
+  .channels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .channels > .c-left { border-right: 1px solid var(--hairline); }
+  .channels > .c-end { border-bottom: 0; }
+}
+.ch-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--s-1) var(--s-3); }
+.ch-lab, .seg-lab { color: var(--ink-muted); }
+.ch-lab { cursor: pointer; }
+.ch-val { display: flex; align-items: baseline; gap: 4px; }
+.pre, .post { font-size: var(--fs-sm); color: var(--ink-muted); }
+.ch-num { width: 9ch; min-width: 0; padding: 2px 2px 3px; font-family: var(--font-sans); font-size: 1rem; font-weight: 600; line-height: 1.3; font-variant-numeric: tabular-nums; text-align: right; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--hairline-strong); border-radius: 0; }
+.ch-num:hover { border-bottom-color: var(--ink-muted); }
+.ch.bad .ch-num { border-bottom: 2px solid var(--ink); padding-bottom: 2px; }
+.ch-eff { margin-top: var(--s-2); font-size: var(--fs-sm); line-height: 1.45; color: var(--ink-muted); }
+.ch-err { margin-top: var(--s-2); padding-left: var(--s-2); border-left: 2px solid var(--ink); font-size: var(--fs-sm); line-height: 1.5; color: var(--text-1); }
+
+/* rails: a range input under each typed value */
+.rail { margin-top: var(--s-2); }
+.rail input[type="range"] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 28px; margin: 0; padding: 0; background: transparent; cursor: pointer; }
+.rail input[type="range"]::-webkit-slider-runnable-track { height: 6px; border: 1px solid var(--hairline-strong); border-radius: var(--radius); background: linear-gradient(90deg, var(--rail-fill) 0 var(--pct, 0%), var(--inset) var(--pct, 0%)); }
+.rail input[type="range"]::-moz-range-track { height: 6px; border: 1px solid var(--hairline-strong); border-radius: var(--radius); background: linear-gradient(90deg, var(--rail-fill) 0 var(--pct, 0%), var(--inset) var(--pct, 0%)); }
+.rail input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 22px; margin-top: -9px; border: 1px solid var(--needle); border-radius: var(--radius); background: var(--surface) repeating-linear-gradient(90deg, var(--hairline-strong) 0 1px, transparent 1px 3px); }
+.rail input[type="range"]::-moz-range-thumb { width: 12px; height: 20px; border: 1px solid var(--needle); border-radius: var(--radius); background: var(--surface) repeating-linear-gradient(90deg, var(--hairline-strong) 0 1px, transparent 1px 3px); }
+.ladder { position: relative; height: 22px; margin-top: 2px; }
+.ladder .t { position: absolute; top: 0; width: 1px; height: 4px; background: var(--hairline-strong); }
+.ladder .l { position: absolute; top: 5px; font-family: var(--font-mono); font-size: var(--fs-label); line-height: 1.3; letter-spacing: 0.02em; white-space: nowrap; color: var(--text-3); transform: translateX(-50%); }
+.ladder .l.first { transform: none; }
+.ladder .l.last { transform: translateX(-100%); }
+
+/* segmented radios: the input covers its cell; the ring is drawn on the visible label */
+.seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: var(--s-2); background: var(--hairline-strong); border: 1px solid var(--hairline-strong); border-radius: var(--radius); }
+.opt { position: relative; display: block; min-width: 0; background: var(--surface); }
+.opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.opt > span { display: block; padding: 7px 4px; font-size: var(--fs-sm); line-height: 1.3; text-align: center; white-space: nowrap; color: var(--ink-muted); }
+.opt:hover > span { color: var(--ink); }
+.opt input:checked + span { font-weight: 600; color: var(--ink); background: var(--inset); box-shadow: inset 0 -2px 0 var(--needle); }
+.opt input:focus-visible + span { outline: var(--focus-width) solid var(--accent); outline-offset: calc(-1 * var(--focus-width) - 2px); border-radius: var(--radius); }
+@container (max-width: 250px) { .seg-wrap .seg { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- tables ---------- */
+.tpanel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-5); min-height: 49px; padding: var(--s-2) var(--s-4); border-bottom: 1px solid var(--hairline); }
+.formula { padding: var(--s-3) var(--s-4); font-size: var(--fs-sm); line-height: 1.55; color: var(--ink); background: var(--inset); border-bottom: 1px solid var(--hairline); }
+.tscroll { overflow-x: auto; border-bottom: 1px solid var(--hairline); }
+/* The ring sits on the box edge, so the sticky first column cannot paint over it. */
+.tscroll:focus-visible { outline-offset: -2px; }
+.dt { width: 100%; border-collapse: collapse; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.dt thead th { padding: 8px 12px; text-align: right; vertical-align: bottom; font-family: var(--font-mono); font-size: var(--fs-label); font-weight: 500; line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); background: var(--surface); border-bottom: 1px solid var(--hairline-strong); }
+.dt thead th:first-child { position: sticky; left: 0; z-index: 2; text-align: left; }
+.th-t { display: block; min-width: 6.5em; max-width: 10.5em; margin-left: auto; }
+.th-t--wide { min-width: 12em; max-width: 15em; }
+.dt thead th:first-child .th-t { min-width: 0; margin-left: 0; }
+.dt tbody th, .dt tbody td { padding: 6px 12px; border-bottom: 1px solid var(--hairline); }
+.dt tbody tr:last-child > * { border-bottom: 0; }
+.dt tbody th { position: sticky; left: 0; z-index: 1; text-align: left; font-weight: 600; white-space: nowrap; color: var(--ink); background: var(--surface); }
+.dt tbody th::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 1px; background: var(--hairline); }
+.dt tbody td { text-align: right; white-space: nowrap; color: var(--ink); }
+.dt .cmp-first { border-left: 1px solid var(--hairline-strong); }
+.dt .tag { margin-left: 4px; font-family: var(--font-mono); font-size: var(--fs-label); font-weight: 500; letter-spacing: 0.04em; color: var(--text-3); }
+.dt--sum tbody th { min-width: 11em; max-width: 19em; font-weight: 400; white-space: normal; color: var(--ink-muted); }
+.cell-in { display: inline-flex; align-items: baseline; justify-content: flex-end; gap: 3px; }
+.cell-num { width: 6.5ch; min-width: 0; padding: 3px 2px 4px; font-family: var(--font-sans); font-size: 0.875rem; font-weight: 600; line-height: 1.3; font-variant-numeric: tabular-nums; text-align: right; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--hairline-strong); border-radius: 0; }
+.cell-num:hover { border-bottom-color: var(--ink-muted); }
+.cell-num[aria-invalid="true"] { border-bottom: 2px solid var(--ink); padding-bottom: 3px; }
+.cell-num:focus-visible { outline-offset: 1px; }
+.seg.seg--mini { display: inline-grid; grid-template-columns: repeat(2, 2.25rem); margin: 0; vertical-align: middle; }
+.seg--mini .opt > span { padding: 4px 0; font-size: 0.8125rem; }
+/* Tighter cells where the tables share the row with the deck, or run the full width of a tablet or phone; on a phone
+   the book summary's measure and two figure columns fit without scrolling. */
+@media (max-width: 1439px) { .dt thead th, .dt tbody th, .dt tbody td { padding-inline: 9px; } }
+@media (max-width: 1080px) { .th-t { min-width: 5.5em; } }
+@media (max-width: 480px) {
+  .dt thead th, .dt tbody th, .dt tbody td { padding-inline: 8px; }
+  .dt--sum tbody th { min-width: 7.5em; }
+  .th-t { min-width: 4.5em; max-width: 7.5em; }
+  .th-t--wide { min-width: 9em; max-width: 11em; }
+  .dt .tag { display: block; margin-left: 0; }
+}
+@media (max-width: 359px) { .dt thead th, .dt tbody th, .dt tbody td { padding-inline: 6px; } }
+.tnote { padding: var(--s-3) var(--s-4) 0; font-size: var(--fs-sm); line-height: 1.55; color: var(--ink-muted); max-width: 60em; }
+.tnote:last-child { padding-bottom: var(--s-4); }
+.tnote--k { color: var(--ink); }
+
+/* ---------- method and disclaimer ---------- */
+.prose { margin-top: var(--s-6); max-width: var(--measure); color: var(--text-2); }
+.prose p + p { margin-top: var(--s-4); }
+.prose a { color: var(--text-1); }
+.prose code { white-space: nowrap; }
+/* Indices and powers in the notes keep to the site's 12 px floor for text. */
+main sub, main sup { font-size: max(12px, 0.75em); line-height: 0; }
+
+/* ---------- print: the inputs as stamped, the figures and both tables; no controls ---------- */
+@media print {
+  .theme-sel, .deckpanel { display: none !important; }
+  .bench { display: block; }
+  .bench > * + * { margin-top: 12pt; }
+  .readouts, .syspanel, .sumpanel { break-inside: avoid; }
+  .tscroll { overflow: visible; }
+  .dt thead th:first-child, .dt tbody th { position: static; }
+  .dt tbody th::after { content: none; }
+  .hl-caveat a { text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="wordmark" href="/"><span class="logo-text">MidasCode</span><span class="logo-ai">.AI</span></a>
+    <nav aria-label="Primary">
+      <ul class="nav">
+        <li><a href="/#systems">Systems</a></li>
+        <li><a href="/method/">Method</a></li>
+        <li><a href="/portfolio/">Portfolio</a></li>
+        <li><a href="/ai/">AI</a></li>
+        <li><a href="/infrastructure/">Infrastructure</a></li>
+        <li><a class="nav__cta" href="/work-with-us/">Work with us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap bench-wrap">
+    <div class="tool-head">
+      <div>
+        <p class="label">Tools</p>
+        <h1 class="tool-title">Diversification Bench</h1>
+      </div>
+      <div class="tool-head__meta js-only">
+        <p class="label tool-stamp"><span class="tool-stamp__k">Inputs</span> <span id="scenario-stamp"></span></p>
+        <div class="theme-sel" role="group" aria-labelledby="theme-lab">
+          <span class="label" id="theme-lab">Theme</span>
+          <span class="theme-sel__btns">
+            <button type="button" data-theme-set="light" aria-pressed="false">LT<span class="vh"> light theme</span></button>
+            <button type="button" data-theme-set="system" aria-pressed="false">SYS<span class="vh"> follow the system theme</span></button>
+            <button type="button" data-theme-set="dark" aria-pressed="true">DK<span class="vh"> dark theme</span></button>
+          </span>
+        </div>
+      </div>
+    </div>
+    <noscript><p class="nojs">The Diversification Bench calculates in your browser and needs JavaScript. The method and disclaimer below still apply.</p></noscript>
+
+    <div class="readouts panel js-only">
+      <div class="headline">
+        <p class="label">Book volatility, calm</p>
+        <p class="figure" id="hl-fig"><span class="whole" id="hl-whole">—</span><span class="cents" id="hl-cents"></span></p>
+        <p class="hl-caveat"><a href="#method">Risk arithmetic</a> on the inputs shown, which start as an example: <a href="#disclaimer">not a forecast</a>, and not a MidasCode.AI book, system, allocation or offer.</p>
+        <p class="hl-sub" id="hl-sub"></p>
+      </div>
+      <div class="gauges">
+        <dl class="gauge-grid">
+          <div class="gauge"><dt class="label">Book volatility, stressed</dt><dd class="g-val" id="g-stress">—</dd><dd class="g-note" id="g-stress-note"></dd></div>
+          <div class="gauge"><dt class="label">Diversification ratio</dt><dd class="g-val" id="g-dr">—</dd><dd class="g-note" id="g-dr-note"></dd></div>
+          <div class="gauge"><dt class="label">Effective number of independent systems</dt><dd class="g-val" id="g-eff">—</dd><dd class="g-note" id="g-eff-note"></dd></div>
+          <div class="gauge"><dt class="label" id="g-top-lab">Largest system’s share of risk</dt><dd class="g-val" id="g-top">—</dd><dd class="g-note" id="g-top-note"></dd></div>
+        </dl>
+      </div>
+      <div class="status" id="status">
+        <p class="label status__k">Validity</p>
+        <p class="status__t" id="status-t"></p>
+      </div>
+    </div>
+
+    <div class="bench js-only">
+      <section class="deckpanel panel" aria-labelledby="deck-title">
+        <div class="deck-head"><h2 class="label" id="deck-title">Control deck</h2><button type="button" class="btn-text" id="reset">Reset</button></div>
+        <p class="deck-note">Type a value and press Enter, or drag a rail. The inputs start as an example: four synthetic systems at equal capital, with a stress added.</p>
+        <div class="channels" id="channels"></div>
+      </section>
+
+      <section class="syspanel panel" aria-labelledby="sys-title">
+        <div class="tpanel-head"><h2 class="label" id="sys-title">Risk by system</h2></div>
+        <p class="formula">Contribution to book volatility = w<sub>i</sub>(Σw)<sub>i</sub> ÷ σ<sub>p</sub>, the Euler contribution; share of book risk = contribution ÷ σ<sub>p</sub>. With equal capital every weight is 1 ÷ N.</p>
+        <div class="tscroll" id="sys-scroll" tabindex="0" role="group" aria-labelledby="sys-title">
+          <table class="dt" id="sys"><caption class="vh">Risk by system: each system’s volatility, weight and share of book risk, calm and stressed, with equal capital and equal risk on the same inputs for comparison</caption><thead></thead><tbody></tbody></table>
+        </div>
+        <p class="tnote" id="sys-hint" aria-hidden="true" hidden>Scroll the table sideways for each system’s share of book risk and the comparison columns; the system column stays put.</p>
+        <p class="tnote" id="sys-note"></p>
+        <p class="tnote tnote--k">This bench does not recommend weights or tell anyone what to trade.</p>
+      </section>
+
+      <section class="sumpanel panel" aria-labelledby="sum-title">
+        <div class="tpanel-head"><h2 class="label" id="sum-title">Book summary</h2></div>
+        <p class="formula" id="sum-formula"></p>
+        <div class="tscroll" id="sum-scroll" tabindex="0" role="group" aria-labelledby="sum-title">
+          <table class="dt dt--sum" id="sum"><caption class="vh">Book summary, calm and stressed, for the weights shown and, for comparison on the same inputs, at equal capital and at equal risk</caption><thead></thead><tbody></tbody></table>
+        </div>
+        <p class="tnote" id="sum-hint" aria-hidden="true" hidden>Scroll the table sideways for the comparison columns; the measure column stays put.</p>
+        <p class="tnote tnote--k">These figures are hypothetical. They come only from the numbers you enter, reflect no actual trading and no MidasCode.AI system, and say nothing certain about any future result. They change when the inputs change.</p>
+        <p class="tnote">The comparison columns are arithmetic on the same inputs, not a recommendation. Equal risk never shows a higher calm book volatility than equal capital, because it moves weight towards the systems that add least to book risk (<a href="https://doi.org/10.3905/jpm.2010.36.4.060" rel="noopener noreferrer">Maillard, Roncalli and Teïletche, 2010</a>). The bench uses no forecast of any system’s results, so it cannot say which book would do better.</p>
+        <p class="tnote">The arithmetic is deliberately simple: it treats risk as volatility and correlation alone, and ignores fat tails, gaps, liquidity, margin calls, costs and the order in which losses arrive. Correlations tend to rise together when markets fall, and volatilities and correlations estimated on the same history that was used to choose the systems overstate how much combining them helps.</p>
+      </section>
+    </div>
+    <p class="vh" id="announce" aria-live="polite"></p>
+  </div>
+
+  <section class="sec" id="method" aria-labelledby="method-title">
+    <div class="wrap grid sec__grid">
+      <p class="sec__label"><span class="sec__num">§1</span><span>Method</span></p>
+      <div class="sec__body">
+        <h2 class="h2" id="method-title">How the figures are calculated</h2>
+        <div class="prose">
+          <p>Each system i has an annual volatility σ<sub>i</sub> and a weight w<sub>i</sub>, its share of book capital. With equal capital every weight is 1 ÷ N. Entered weights are used as typed: if they add up to less than the whole book, the rest is held as cash with no volatility, and if they add up to more, the book is levered; the comparison columns use the same total. Each pair of systems has a correlation ρ<sub>ij</sub>: one value for every pair or, with two drivers, the correlation within a driver for two systems on the same driver and the correlation between drivers for two on different ones. The covariance of a pair is σ<sub>i</sub>σ<sub>j</sub>ρ<sub>ij</sub>, and Σ is the matrix of them.</p>
+          <p>Book volatility is <code>σ<sub>p</sub> = √(w′Σw)</code>. Each system’s risk contribution is its Euler contribution, <code>w<sub>i</sub>(Σw)<sub>i</sub> ÷ σ<sub>p</sub></code> (<a href="https://arxiv.org/abs/0708.2542" rel="noopener noreferrer">Tasche, 2008</a>). The contributions add up to the book volatility exactly, so a system’s share of book risk, its contribution divided by σ<sub>p</sub>, is the part of the book’s volatility it accounts for. A share is negative when a system offsets the others. A driver’s share is the sum of the shares of the systems mapped to it.</p>
+          <p>The diversification ratio is <code>Σw<sub>i</sub>σ<sub>i</sub> ÷ σ<sub>p</sub></code> (<a href="https://doi.org/10.3905/jpm.2008.35.1.40" rel="noopener noreferrer">Choueifaty and Coignard, 2008</a>): the book’s volatility if every pair were perfectly correlated, divided by its actual volatility. The effective number of independent systems has an exact form when every system carries the same standalone risk, w<sub>i</sub>σ<sub>i</sub>, and one ρ holds for every pair (equal weights and equal volatilities are the simplest case): <code>N ÷ (1 + (N − 1)ρ)</code>. In that case it equals the square of the diversification ratio, by plain algebra; with any other inputs the bench shows that square, DR², and labels it so. When ρ is above zero the exact form can never exceed 1 ÷ ρ: at ρ = 0.25, no number of systems of equal size and volatility is worth more than four independent ones. With negative correlations the systems offset one another and the figure can exceed N: it is then the number of independent systems of equal size and volatility that would give the same diversification ratio, not a count of the systems in the book. When σ<sub>p</sub> is below 10<sup>−4</sup> of Σw<sub>i</sub>σ<sub>i</sub>, the bench counts the book as having no volatility and shows no shares or ratios for it: that close to zero they would turn on the last digits of the inputs.</p>
+          <p>Equal risk is the set of weights at which every system contributes the same share of book volatility (<a href="https://doi.org/10.3905/jpm.2010.36.4.060" rel="noopener noreferrer">Maillard, Roncalli and Teïletche, 2010</a>). With one ρ for every pair these are the inverse-volatility weights, which the bench uses directly; in general it solves for them. With x<sub>i</sub> = w<sub>i</sub>σ<sub>i</sub> and C the correlation matrix, the function <code>½x′Cx − Σ ln x<sub>i</sub></code> is convex for positive x, and its minimum is where x<sub>i</sub>(Cx)<sub>i</sub> = 1 for every system, so every contribution is equal. A damped Newton method finds that minimum: each step solves the Newton system with a Cholesky factor, tries the full step and halves it until the function falls enough, but never shortens it below 1 ÷ (1 + δ), where δ is the Newton decrement; a step of that length always stays inside the positive weights and lowers the function. The method stops once δ is below 10<sup>−11</sup>, or once rounding stops it falling, and the weights count as equal risk only if every share is then within 10<sup>−6</sup> of 1 ÷ N. The validity line reports the steps taken and the largest gap left between the shares. If some mix of the systems, with every weight zero or above, has no volatility at all, there is no minimum, and the bench says so; it also leaves the equal-risk columns empty when the book they make would count as having no volatility. The weights are x<sub>i</sub> ÷ σ<sub>i</sub>, scaled to the same total as the weights shown: arithmetic on these inputs, not a recommendation, and the page has no way to apply them.</p>
+          <p>Inputs that describe no possible book are rejected with a message, never adjusted. With one ρ for every pair, ρ must lie between −1 ÷ (N − 1) and 1, because below that no N systems can all have that correlation with one another; a value within 10<sup>−12</sup> of the bound, as typing a repeating decimal can leave it, counts as the bound itself. With two drivers each correlation must lie between −1 and 1, and together, for the systems as mapped, they must form a positive semi-definite matrix: the bench runs a Cholesky decomposition of <code>C + 10<sup>−9</sup>I</code>, where the 10<sup>−9</sup> allows for rounding, and rejects the inputs if any pivot is zero or below. Volatilities and the stress multiplier must be above zero, weights zero or above, and N a whole number from 2 to 200.</p>
+          <p>The stress blend moves every correlation a share λ of the way to perfect correlation: <code>C<sub>s</sub> = (1 − λ)C + λ11′</code>. A blend of two valid correlation matrices is itself valid, so a stress never fails the check. The multiplier m scales every volatility, so stressed book volatility is <code>m√(w′DC<sub>s</sub>Dw)</code>, with D the diagonal matrix of volatilities; the diversification ratio and the effective number do not depend on m. A stress setting is a scenario, not a forecast.</p>
+          <p>Book volatility is shown to two decimal places in the headline and three in the tables; shares and weights to one, or more where one would round a part up to the whole; ratios and effective numbers to two or three, and never to more than six significant figures.</p>
+          <p>Only the theme you pick is saved, in this browser’s local storage. Your inputs are not saved, and the bench’s code sends nothing you enter anywhere; see the <a href="/legal/#privacy">privacy notice</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="wrap grid sec__grid">
+      <p class="sec__label"><span class="sec__num">§2</span><span>Disclaimer</span></p>
+      <div class="sec__body">
+        <h2 class="h2" id="disclaimer-title">Not advice, and not a&nbsp;description of any real book</h2>
+        <div class="prose">
+          <p>These figures are risk arithmetic on the inputs you enter, not a forecast. Real volatilities and correlations change over time and can only be estimated. Correlations tend to rise together in a sell-off, so diversification measured in calm periods overstates how much it reduces risk when markets fall, and a combined backtest chosen on the same history as its parts overstates the benefit of combining them. No input or figure on this page describes a MidasCode.AI book, system or allocation, and the bench does not recommend weights or tell anyone what to trade. Nothing on this page is investment advice, a solicitation, or an offer to manage funds.</p>
+          <p>The full risk disclosure is in <a class="nw" href="/legal/#risk">Legal &amp; disclosures</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="tb">
+      <div class="tb__cell tb__brand">
+        <a class="wordmark" href="/"><span class="logo-text">MidasCode</span><span class="logo-ai">.AI</span></a>
+        <p class="tb__tag">Systematic trading technology: <span class="nw">rules-based</span>, hybrid and <span class="nw">AI-native</span> systems, and the infrastructure they run on.</p>
+      </div>
+      <nav class="tb__cell tb__nav" aria-labelledby="footer-pages">
+        <p class="label" id="footer-pages">Pages</p>
+        <ul>
+          <li><a href="/#systems">Systems</a></li><li><a href="/method/">Method</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/ai/">AI</a></li>
+          <li><a href="/infrastructure/">Infrastructure</a></li><li><a href="/work-with-us/">Work with us</a></li>
+          <li><a href="/compounding-bench/">Compounding Bench</a></li><li><a href="/diversification-bench/" aria-current="page">Diversification Bench</a></li>
+        </ul>
+      </nav>
+      <div class="tb__cell tb__channels">
+        <p class="label">Official channels</p>
+        <p class="tb__text">Our website and email use only two domains: midascode.ai and midascode.io.</p>
+        <p class="tb__text"><a href="mailto:hello@midascode.ai">hello@midascode.ai</a></p>
+      </div>
+      <div class="tb__cell tb__risk">
+        <p class="label">Risk</p>
+        <p class="tb__text">Trading FX, gold and precious metals, equity indices, equities, commodities, digital assets and other instruments carries substantial risk of loss, can involve leverage, and is not suitable for everyone. Automated and <span class="nw">AI-driven</span> systems add model, data and technology risk, and backtested results have inherent limits. Past performance, including any track record we share privately, is not indicative of future results. Nothing on this site is investment advice, a solicitation, or an offer to manage funds.</p>
+      </div>
+      <div class="tb__cell tb__meta">
+        <p>© <span id="copyright-year">2026</span> MidasCode.AI</p>
+        <p><a href="/legal/">Legal &amp; disclosures</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+/* ===== Diversification engine: pure, no DOM =====
+   N systems, each with an annual volatility s_i and a weight w_i (a share of book capital), and a correlation matrix C
+   from one rho for every pair or from two drivers. Covariance is D C D, with D the diagonal of volatilities.
+     book volatility        sp = sqrt(w' D C D w)
+     Euler contribution     RC_i = w_i (D C D w)_i / sp, which add up to sp
+     diversification ratio  DR = sum(w_i s_i) / sp
+     effective number       N / (1 + (N - 1) rho) when every w_i s_i is equal under one rho, else DR^2
+     stress                 C_s = (1 - lam) C + lam 11', every volatility times m
+   Every product is formed on x = w * s divided by its largest entry, so nothing overflows or underflows. A book whose
+   variance is at most ZERO_REL times (sum of x)^2 counts as having no volatility.
+   Equal risk: with one correlation for every pair the solution is the equal x, the inverse-volatility weights, used
+   directly. Otherwise minimise F(x) = x'Cx / 2 - sum(ln x_i) over x > 0 by damped Newton steps. F is self-concordant (a
+   quadratic plus the standard log barrier), so a step shortened to 1 / (1 + delta) stays inside x > 0 and always lowers F;
+   each step tries the full Newton step first and halves it down to that floor, and near the minimum full steps converge
+   quadratically. At the minimum x_i (C x)_i = 1 for every i, so every contribution is equal, and the weights are
+   x_i / s_i scaled to the book's total. */
+var DBENCH = (function(){
+  "use strict";
+  // 200 at most: past it the lowest ρ, printed as boundTxt prints it, could tie with the ρ it is compared with.
+  var NMIN=2, NMAX=200;
+  var PSD_EPS=1e-9;      // added to the diagonal for the Cholesky check: an allowance for rounding, never a repair
+  // A book variance at or below ZERO_REL * (sum of w s)^2, so a volatility at or below 10^-4 of sum(w s) and a DR above
+  // 10^4, counts as none: that close to zero the shares and ratios turn on the last digits of the inputs.
+  var ZERO_REL=1e-8;
+  // Equal risk: stop when the Newton decrement is below TOL, or below FLOOR and no longer halving (rounding); succeed
+  // when every share is within GAP_OK of 1/N. Shares are shown to 0.1 of a point, so GAP_OK is far below what shows.
+  var TOL=1e-11, FLOOR=1e-3, MAX_STEPS=400, GAP_OK=1e-6, X_MAX=1e12, NULL_REL=1e-12;
+
+  function corrOne(n,rho){
+    var C=[], i, j;
+    for(i=0;i<n;i++){ var r=[]; for(j=0;j<n;j++) r.push(i===j?1:rho); C.push(r); }
+    return C;
+  }
+  function corrTwo(n,drv,r11,r22,r12){
+    var C=[], i, j;
+    for(i=0;i<n;i++){
+      var r=[];
+      for(j=0;j<n;j++) r.push(i===j?1:(drv[i]!==drv[j]?r12:(drv[i]===1?r11:r22)));
+      C.push(r);
+    }
+    return C;
+  }
+  // Driver 1 takes the first half of the systems (the larger half when N is odd), driver 2 the rest.
+  function autoDrivers(n){ var d=[], h=Math.ceil(n/2); for(var i=0;i<NMAX;i++) d.push(i<h?1:2); return d; }
+
+  // Cholesky factor of a symmetric matrix; ok is false at the first pivot that is not above zero.
+  function cholesky(A){
+    var n=A.length, L=[], i, j, k, s, d;
+    for(i=0;i<n;i++){ L.push([]); for(j=0;j<n;j++) L[i].push(0); }
+    for(j=0;j<n;j++){
+      s=A[j][j];
+      for(k=0;k<j;k++) s-=L[j][k]*L[j][k];
+      if(!(s>0)) return {ok:false,at:j,pivot:s};
+      d=Math.sqrt(s); L[j][j]=d;
+      for(i=j+1;i<n;i++){ s=A[i][j]; for(k=0;k<j;k++) s-=L[i][k]*L[j][k]; L[i][j]=s/d; }
+    }
+    return {ok:true,L:L};
+  }
+  function cholSolve(L,b){
+    var n=L.length, y=[], x=[], i, k, s;
+    for(i=0;i<n;i++){ s=b[i]; for(k=0;k<i;k++) s-=L[i][k]*y[k]; y.push(s/L[i][i]); }
+    for(i=n-1;i>=0;i--){ s=y[i]; for(k=i+1;k<n;k++) s-=L[k][i]*x[k]; x[i]=s/L[i][i]; }
+    return x;
+  }
+  // Positive semi-definite to within rounding: C + PSD_EPS * I has a Cholesky factor.
+  function psd(C){
+    var A=C.map(function(r,i){ return r.map(function(v,j){ return i===j?v+PSD_EPS:v; }); });
+    var ch=cholesky(A);
+    return {ok:ch.ok,at:ch.ok?-1:ch.at};
+  }
+
+  // Calm and stressed measures for weights w. drv (or null) maps each system to driver 1 or 2.
+  function measure(w,vol,C,lam,m,drv){
+    var n=w.length, x=[], s=0, i, j;
+    for(i=0;i<n;i++){ x.push(w[i]*vol[i]); if(x[i]>s) s=x[i]; }
+    if(!(s>0)) return null;
+    var xs=[], sx=0, q0=0;
+    for(i=0;i<n;i++){ xs.push(x[i]/s); sx+=xs[i]; q0+=xs[i]*xs[i]; }
+    var y=[], q=0, ys=[], qs=0;
+    for(i=0;i<n;i++){ var t=0; for(j=0;j<n;j++) t+=C[i][j]*xs[j]; y.push(t); q+=xs[i]*t; }
+    for(i=0;i<n;i++){ ys.push((1-lam)*y[i]+lam*sx); qs+=xs[i]*ys[i]; }   // C_s xs = (1 - lam) C xs + lam (1'xs) 1
+    function side(qq,yy,mul){
+      var zero=!(qq>ZERO_REL*sx*sx), o={zero:zero,sd:zero?0:mul*s*Math.sqrt(qq),dr:null,eff:null,exact:false,share:[],rc:[],top:null,dshare:null,dtop:null};
+      if(zero) return o;
+      var r=Math.sqrt(qq);
+      o.dr=sx/r; o.eff=o.dr*o.dr;
+      for(var k=0;k<n;k++){
+        var sh=xs[k]*yy[k]/qq;
+        o.share.push(sh); o.rc.push(mul*s*xs[k]*yy[k]/r);
+        if(o.top===null||sh>o.share[o.top]) o.top=k;
+      }
+      if(drv){
+        var d=[0,0];
+        for(k=0;k<n;k++) d[drv[k]-1]+=o.share[k];
+        o.dshare=d; o.dtop=d[0]>=d[1]?1:2;
+      }
+      return o;
+    }
+    var calm=side(q,y,1), stress=side(qs,ys,m);
+    return {calm:calm,stress:stress,sumx:s*sx,indep:s*Math.sqrt(q0),
+            ratio:(calm.zero||stress.zero)?null:stress.sd/calm.sd};
+  }
+
+  // Equal risk in correlation space: the x > 0 with x_i (C x)_i = 1 for every i, where F is lowest.
+  function erc(C){
+    var n=C.length, i, j, x=[], steps=0, delta=0, reason='', closed=offDiagEqual(C);
+    function F(z){
+      var qq=0, l=0;
+      for(var a=0;a<n;a++){ var t=0; for(var b=0;b<n;b++) t+=C[a][b]*z[b]; qq+=z[a]*t; l+=Math.log(z[a]); }
+      return qq/2-l;
+    }
+    if(closed){
+      // One correlation for every pair: by symmetry the equal x = 1 / sqrt(1 + (N - 1) rho) solves x_i (C x)_i = 1, so
+      // the weights are the inverse-volatility weights and no Newton step is needed. At rho = -1 / (N - 1) the equal mix
+      // has no volatility and there is no solution; within 10^-12 of it, the validity check's allowance for rounding,
+      // rho counts as that bound.
+      var r1=C[0][1], a1=1+(n-1)*r1;
+      for(i=0;i<n;i++) x.push(a1>0?1/Math.sqrt(a1):1);
+      if(!(r1>-1/(n-1)+1e-12)) return {ok:false,x:x,steps:0,gap:NaN,delta:0,reason:'none',closed:true};
+    } else {
+      var s1=0, prev, f;
+      for(i=0;i<n;i++) for(j=0;j<n;j++) s1+=C[i][j];
+      var c0=s1>1e-14*n*n?Math.sqrt(n/s1):1;      // equal x, scaled so that x'Cx = N, the value at the solution
+      for(i=0;i<n;i++) x.push(c0);
+      f=F(x); delta=Infinity;
+      for(;;){
+        var g=[], H=[];
+        for(i=0;i<n;i++){ var t=0; for(j=0;j<n;j++) t+=C[i][j]*x[j]; g.push(t-1/x[i]); }
+        for(i=0;i<n;i++){ var row=C[i].slice(); row[i]+=1/(x[i]*x[i]); H.push(row); }
+        var ch=cholesky(H);
+        if(!ch.ok){ reason='singular'; break; }
+        var d=cholSolve(ch.L,g), dd=0;
+        for(i=0;i<n;i++) dd+=g[i]*d[i];
+        prev=delta; delta=Math.sqrt(Math.max(0,dd));
+        if(!(delta>=TOL)) break;
+        // Near the minimum each step squares delta, roughly; a step that doesn't even halve it has reached rounding.
+        if(prev<=FLOOR&&delta>prev/2) break;
+        if(steps>=MAX_STEPS){ reason='steps'; break; }
+        // The full Newton step, halved until x stays above zero and F falls enough, but never shorter than
+        // 1 / (1 + delta): for a self-concordant F that step always stays inside x > 0 and lowers F.
+        var hmin=1/(1+delta), h=1, y, fy, big, inside;
+        for(;;){
+          if(h<hmin) h=hmin;
+          y=[]; big=0; inside=true;
+          for(i=0;i<n;i++){ var v=x[i]-h*d[i]; if(!(v>0)) inside=false; if(v>big) big=v; y.push(v); }
+          fy=inside?F(y):NaN;
+          if(h===hmin||fy<=f-1e-4*h*dd) break;
+          h/=2;
+        }
+        if(!inside){ reason='left'; break; }
+        x=y; f=fy; steps++;
+        if(big>X_MAX){ reason='unbounded'; break; }
+      }
+    }
+    var cx=[], q=0, gap=0, sx=0;
+    for(i=0;i<n;i++){ var u=0; for(j=0;j<n;j++) u+=C[i][j]*x[j]; cx.push(u); q+=x[i]*u; sx+=x[i]; }
+    for(i=0;i<n;i++) gap=Math.max(gap,Math.abs(x[i]*cx[i]/q-1/n));
+    // A run stopped by x growing without end, or by the Newton system turning singular, along a direction with next to
+    // no variance has found a mix of the systems with no volatility at all: then F has no minimum, and no equal-risk
+    // weights exist.
+    if((reason==='unbounded'||reason==='singular')&&!(q>NULL_REL*sx*sx)) return {ok:false,x:x,steps:steps,gap:gap,delta:delta,reason:'none',closed:closed};
+    // Weights whose book would count as having no volatility (ZERO_REL, as in measure) leave no shares to compare.
+    if(!reason&&!(q>ZERO_REL*sx*sx)) return {ok:false,x:x,steps:steps,gap:gap,delta:delta,reason:'flat',closed:closed};
+    var ok=q>0&&isFinite(gap)&&gap<GAP_OK;
+    if(!ok&&!reason) reason='gap';
+    return {ok:ok,x:x,steps:steps,gap:gap,delta:delta,reason:ok?'':reason,closed:closed};
+  }
+
+  function allEqual(a){ for(var i=1;i<a.length;i++) if(Math.abs(a[i]-a[0])>1e-12*Math.abs(a[0])) return false; return true; }
+  function offDiagEqual(C){
+    var n=C.length, v=C[0][1];
+    for(var i=0;i<n;i++) for(var j=0;j<n;j++) if(i!==j&&Math.abs(C[i][j]-v)>1e-12) return false;
+    return true;
+  }
+  function count(drv,n){ var c=[0,0]; for(var i=0;i<n;i++) c[drv[i]-1]++; return c; }
+
+  // Every reason the inputs describe no possible book. The page words them; nothing is adjusted here.
+  function validate(S){
+    var errs=[], n=S.n, i, nOk=typeof n==='number'&&Number.isInteger(n)&&n>=NMIN&&n<=NMAX;
+    if(!nOk) errs.push({k:'n',code:'n-range'});
+    if(S.volMode==='same'){ if(!(S.vol>0&&isFinite(S.vol))) errs.push({k:'vol',code:'vol-pos'}); }
+    else if(nOk){ for(i=0;i<n;i++) if(!(S.vols[i]>0&&isFinite(S.vols[i]))) errs.push({k:'vol',i:i,code:'vol-pos'}); }
+    if(S.wMode==='entered'&&nOk){
+      var T=0, neg=false;
+      for(i=0;i<n;i++){ var wi=S.ws[i]; if(!(wi>=0&&isFinite(wi))){ errs.push({k:'w',i:i,code:'w-neg'}); neg=true; } else T+=wi; }
+      if(!neg&&!(T>0)) errs.push({k:'w',code:'w-zero'});
+    }
+    if(S.corr==='one'){
+      if(!(S.rho<=1)) errs.push({k:'rho',code:'rho-high'});
+      else if(nOk&&!(S.rho>=-1/(n-1)-1e-12)) errs.push({k:'rho',code:'rho-low',n:n,rho:S.rho});
+    } else {
+      var bad=false;
+      ['r11','r22','r12'].forEach(function(k){ if(!(S[k]>=-1&&S[k]<=1)){ errs.push({k:k,code:'corr-range'}); bad=true; } });
+      if(!bad&&nOk){
+        var chk=psd(corrTwo(n,S.drv,S.r11,S.r22,S.r12));
+        if(!chk.ok){ var c=count(S.drv,n); errs.push({k:'r12',code:'not-psd',n1:c[0],n2:c[1],at:chk.at}); }
+      }
+    }
+    if(!(S.lam>=0&&S.lam<=1)) errs.push({k:'lam',code:'lam-range'});
+    if(!(S.mult>0&&isFinite(S.mult))) errs.push({k:'mult',code:'mult-pos'});
+    return errs;
+  }
+
+  function run(S){
+    var errs=validate(S);
+    if(errs.length) return {errors:errs};
+    var n=S.n, vol=[], w=[], T=1, drv=null, C, i;
+    for(i=0;i<n;i++) vol.push(S.volMode==='same'?S.vol:S.vols[i]);
+    if(S.wMode==='entered'){ T=0; for(i=0;i<n;i++){ w.push(S.ws[i]); T+=S.ws[i]; } }
+    else for(i=0;i<n;i++) w.push(1/n);
+    if(S.corr==='one') C=corrOne(n,S.rho);
+    else { drv=S.drv.slice(0,n); C=corrTwo(n,drv,S.r11,S.r22,S.r12); }
+    var lam=S.lam, m=S.mult, corrEq=offDiagEqual(C), rho=C[0][1];
+    // When every system carries the same standalone risk w_i s_i under one correlation for every pair (equal weights and
+    // equal volatilities are the simplest case), the effective number is exactly N / (1 + (N - 1) rho), and the stress
+    // keeps it so.
+    function M(ws){
+      var r=measure(ws,vol,C,lam,m,drv);
+      if(r&&corrEq&&allEqual(ws.map(function(v,k){ return v*vol[k]; }))){
+        var rs=(1-lam)*rho+lam;
+        if(!r.calm.zero){ r.calm.eff=n/(1+(n-1)*rho); r.calm.exact=true; }
+        if(!r.stress.zero){ r.stress.eff=n/(1+(n-1)*rs); r.stress.exact=true; }
+      }
+      return r;
+    }
+    var eqW=[];
+    for(i=0;i<n;i++) eqW.push(T/n);
+    var e=erc(C), ercW=null, ercM=null;
+    if(e.ok){
+      var tot=0;
+      for(i=0;i<n;i++) tot+=e.x[i]/vol[i];
+      ercW=[];
+      for(i=0;i<n;i++) ercW.push(T*(e.x[i]/vol[i])/tot);
+      ercM=M(ercW);
+    }
+    return {n:n,T:T,vol:vol,w:w,C:C,drv:drv,counts:drv?count(drv,n):null,lam:lam,mult:m,
+            main:M(w),eqc:M(eqW),erc:{ok:e.ok,steps:e.steps,gap:e.gap,reason:e.reason,closed:e.closed,w:ercW,M:ercM}};
+  }
+
+  return {run:run,validate:validate,measure:measure,erc:erc,psd:psd,cholesky:cholesky,cholSolve:cholSolve,
+          corrOne:corrOne,corrTwo:corrTwo,autoDrivers:autoDrivers,
+          limits:{NMIN:NMIN,NMAX:NMAX,PSD_EPS:PSD_EPS,TOL:TOL,FLOOR:FLOOR,MAX_STEPS:MAX_STEPS,GAP_OK:GAP_OK}};
+})();
+if(typeof module!=='undefined') module.exports=DBENCH;
+</script>
+<script>
+"use strict";
+(function(){
+var E=DBENCH;
+var $=function(s){return document.querySelector(s)};
+var NMIN=E.limits.NMIN, NMAX=E.limits.NMAX;
+// Systems are named like spreadsheet columns: A to Z, then AA, AB and on, so the 200th is GR.
+function sysName(i){ return i<26?String.fromCharCode(65+i):String.fromCharCode(64+Math.floor(i/26))+String.fromCharCode(65+i%26); }
+
+/* ---------------- formatting ----------------
+   en-GB figures with the minus sign U+2212, as on the Compounding Bench. */
+var NF={};
+function nf(dp){ return NF[dp]||(NF[dp]=new Intl.NumberFormat('en-GB',{minimumFractionDigits:dp,maximumFractionDigits:dp})); }
+function isNum(v){ return typeof v==='number'&&isFinite(v); }
+function fixed(v,dp){ if(Math.abs(v)<0.5*Math.pow(10,-dp)) v=0; return (v<0?'−':'')+nf(dp).format(Math.abs(v)); }
+function pct(v,dp){ return isNum(v)?fixed(v*100,dp)+'%':'—'; }
+// A share of exactly the whole reads "all" only when every other share in its set is zero. Any other value of exactly
+// the whole (a weight in a levered book, or a share beside offsetting ones) is printed as a number to dp decimals. A
+// value that only rounds to the whole gets more decimals instead.
+function part(v,dp,set){
+  if(!isNum(v)) return '—';
+  if(Math.abs(v-1)<1e-12) return set&&set.every(function(o){ return o===v||Math.abs(o)<1e-12; })?'all':fixed(100,dp)+'%';
+  var d=dp, s=fixed(v*100,d);
+  while(v>0&&d<6&&parseFloat(s.replace(/,/g,''))===100){ d++; s=fixed(v*100,d); }
+  return s+'%';
+}
+// Ratios and effective numbers to dp decimals, but never to more than six significant figures: near a book with no
+// volatility they grow large, and further digits would turn on the last digits of the inputs.
+function sig(v,dp){
+  if(!isNum(v)) return '—';
+  var a=Math.abs(v), k=a>=1?Math.floor(Math.log10(a))+1:1;
+  if(k+dp<=6) return fixed(v,dp);
+  if(k<=6) return fixed(v,6-k);
+  var p=Math.pow(10,k-6);
+  return fixed(Math.round(v/p)*p,0);
+}
+function times(v){ return isNum(v)?sig(v,2)+'×':'—'; }
+// What a typed field shows: up to maxDp decimals, trailing zeros trimmed down to minDp.
+function inTxt(v,minDp,maxDp){
+  if(!isFinite(v)) return '';
+  if(Math.abs(v)>=1e15||(v!==0&&Math.abs(v)<0.5*Math.pow(10,-maxDp))) return String(+v.toPrecision(4)).replace('-','−');
+  var s=v.toFixed(maxDp);
+  if(maxDp>0){
+    s=s.replace(/0+$/,'');
+    var have=s.length-s.indexOf('.')-1;
+    while(have<minDp){ s+='0'; have++; }
+    if(s.charAt(s.length-1)==='.') s=s.slice(0,-1);
+  }
+  if(/^-0(?:\.0*)?$/.test(s)) s=s.slice(1);
+  return s.replace('-','−');
+}
+// A gap between shares as "3 × 10^−9" with a superscript; below 10^−12 it is floating-point rounding, and says so.
+function sci(g){
+  if(!(g>=1e-12)) return 'rounding';
+  var e=Math.floor(Math.log10(g)), a=Math.round(g/Math.pow(10,e));
+  if(a>=10){ a=1; e++; }
+  return a+' × 10<sup>'+String(e).replace('-','−')+'</sup>';
+}
+// A typed value in full, as the engine uses it: the shortest decimal that reads back as the same number, with at least
+// minDp decimals. The fields round what they show; the validity line, which compares a value with its bound, does not.
+function fullTxt(v,minDp){
+  var s=String(Math.abs(v));
+  if(!isFinite(v)||/e/i.test(s)) return inTxt(v,minDp,4);
+  var i=s.indexOf('.'), d=i<0?0:s.length-i-1;
+  if(d<minDp) s+=(i<0?'.':'')+'0000000000'.slice(0,minDp-d);
+  return (v<0?'−':'')+s;
+}
+function decimals(t){ var i=t.indexOf('.'); return i<0?0:t.length-i-1; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function plain(s){ return String(s).replace(/<sup>/g,'^').replace(/<[^>]*>/g,''); }
+function pl(k){ return k===1?'':'s'; }
+// Typed numbers: 0.25, −0.1, 12.5, 12.5%, 1.5x and a decimal comma (0,25) all read.
+function parseNum(str){
+  var s=String(str).trim().replace(/[\s_%×]/g,'').replace(/^x|x$/gi,'').replace(/[−–—]/g,'-');
+  var dc=/^([+-]?\d+),(\d+)$/.exec(s);
+  if(dc&&(dc[2].length!==3||/^[+-]?0$/.test(dc[1]))) s=dc[1]+'.'+dc[2];
+  else s=s.replace(/,/g,'');
+  if(!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(s)) return NaN;
+  return parseFloat(s);
+}
+
+/* ---------------- inputs ----------------
+   The defaults: four synthetic systems at annual volatilities of 5, 10, 15 and 20
+   per cent, one correlation of 0.2 for every pair, equal capital; plus a stress. Nothing here is stored. */
+var VOLS0=[.05,.10,.15,.20];
+while(VOLS0.length<NMAX) VOLS0.push(.10);
+var DEFAULTS={n:4,volMode:'each',vol:.10,vols:VOLS0,wMode:'equal',ws:null,corr:'one',rho:.2,r11:.6,r22:.6,r12:.1,
+              drvAuto:true,drv:null,lam:.5,mult:1.5};
+function fresh(){ return JSON.parse(JSON.stringify(DEFAULTS)); }
+var S=fresh(), typedErr={}, cellErr={}, R=null;
+function nNow(){ var n=S.n; return (Number.isInteger(n)&&n>=NMIN&&n<=NMAX)?n:Math.max(NMIN,Math.min(NMAX,isFinite(n)?Math.round(n):4)); }
+function drivers(){ return S.drvAuto?E.autoDrivers(nNow()):S.drv; }
+function initWeights(){ var n=nNow(); S.ws=[]; for(var i=0;i<NMAX;i++) S.ws.push(i<n?1/n:0); }
+function engineInput(){
+  return {n:S.n,volMode:S.volMode,vol:S.vol,vols:S.vols,wMode:S.wMode,ws:S.ws||[],corr:S.corr,rho:S.rho,
+          r11:S.r11,r22:S.r22,r12:S.r12,drv:drivers(),lam:S.lam,mult:S.mult};
+}
+
+function tick(v){ return String(+(+v).toPrecision(4)).replace('-','−'); }
+var CH=[
+  {k:'n',    label:'Systems', name:'Number of systems', min:NMIN, max:NMAX, step:1, hard:true, dp:[0,2], tf:tick},
+  {k:'vol',  label:'Volatility, every system', name:'Annual volatility of every system, in per cent', post:'%', mul:100, min:0, max:40, step:.5, floor:0, dp:[0,2], tf:function(v){return tick(v)+'%'}},
+  {k:'rho',  label:'<span class="gk">ρ</span>, every pair', name:'Correlation for every pair', min:-1, max:1, step:.01, hard:true, dp:[2,4], tf:tick},
+  {k:'r11',  label:'Within driver 1', name:'Correlation within driver 1', min:-1, max:1, step:.01, hard:true, dp:[2,4], tf:tick},
+  {k:'r22',  label:'Within driver 2', name:'Correlation within driver 2', min:-1, max:1, step:.01, hard:true, dp:[2,4], tf:tick},
+  {k:'r12',  label:'Between drivers', name:'Correlation between drivers', min:-1, max:1, step:.01, hard:true, dp:[2,4], tf:tick},
+  {k:'lam',  label:'Stress blend <span class="gk">λ</span>', name:'Stress blend towards perfect correlation', min:0, max:1, step:.01, hard:true, dp:[2,4], tf:tick, hint:'Moves every correlation this share of the way to 1.'},
+  {k:'mult', label:'Stress volatility multiplier', name:'Stress volatility multiplier', pre:'×', min:1, max:3, step:.05, floor:0, dp:[2,4], tf:function(v){return '×'+tick(v)}}
+];
+CH.forEach(function(c){ c.baseMin=c.min; c.baseMax=c.max; });
+var SEG=[
+  {k:'volMode', label:'Annual volatility', opts:[['same','Same for all'],['each','Each system']], hint:{each:'Set each system’s volatility in the Risk by system table.'}},
+  {k:'wMode', label:'Weights', opts:[['equal','Equal capital'],['entered','Entered']], hint:{entered:'Set each weight, as a share of book capital, in the Risk by system table.'}},
+  {k:'corr', label:'Correlation', opts:[['one','One <span class="gk">ρ</span> for every pair'],['two','Two drivers']], hint:{two:'Set each system’s driver in the Risk by system table.'}}
+];
+var LAYOUT=['n','seg:volMode','vol','seg:wMode','seg:corr','rho','r11','r22','r12','lam','mult'];
+function chShown(k){
+  if(k==='vol') return S.volMode==='same';
+  if(k==='rho') return S.corr==='one';
+  if(k==='r11'||k==='r22'||k==='r12') return S.corr==='two';
+  return true;
+}
+
+/* A rail is a scale for the typed value: the vol and multiplier rails re-range around a typed value past their ends;
+   the others have fixed ends, and a typed value past them is refused with a message. */
+function niceStep(range,target){
+  if(!(range>0)) return 1;
+  var raw=range/target, e=Math.floor(Math.log10(raw)), b=Math.pow(10,e), m=raw/b;
+  return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*b;
+}
+function niceCeil(v){
+  if(!(v>0)) return 0;
+  var e=Math.floor(Math.log10(v)), b=Math.pow(10,e), m=v/b;
+  var r=(m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*b;
+  return isFinite(r)?r:v;
+}
+function fitRange(c,v){
+  var lo=c.baseMin, hi=c.baseMax;
+  if(v>c.baseMax) hi=niceCeil(v);
+  if(v<c.baseMin) lo=Math.max(c.floor,-niceCeil(-v));
+  var changed=lo!==c.min||hi!==c.max;
+  c.min=lo; c.max=hi; return changed;
+}
+function ticksFor(c){
+  var span=c.max-c.min, step=niceStep(span,5), out=[c.min], first=Math.ceil((c.min+step*0.5)/step);
+  for(var i=0;i<12;i++){ var v=(first+i)*step; if(v>=c.max-span*0.07) break; out.push(v); }
+  out.push(c.max);
+  return out;
+}
+function ladderHTML(c){
+  var ts=ticksFor(c), span=c.max-c.min;
+  return ts.map(function(t,i){
+    var x=(t-c.min)/span*100, cls=i===0?' first':(i===ts.length-1?' last':'');
+    return '<span class="t" style="left:'+x+'%"></span><span class="l'+cls+'" style="left:'+x+'%">'+c.tf(t)+'</span>';
+  }).join('');
+}
+function applyRange(c){
+  var r=document.getElementById('r-'+c.k), st=c.step;
+  while((c.max-c.min)/st>2000) st*=10;
+  r.min=c.min; r.max=c.max; r.step=st;
+  var lad=r.parentNode.nextElementSibling;
+  lad.innerHTML=ladderHTML(c);
+  declutter(lad);
+}
+// A ladder's inner label gives way when it would touch its neighbour or the end label. Only visibility changes.
+function declutter(lad){
+  var ls=lad.querySelectorAll('.l'), n=ls.length, i;
+  if(n<3) return;
+  for(i=1;i<n-1;i++) ls[i].style.visibility='';
+  var end=ls[n-1].getBoundingClientRect(), prev=ls[0].getBoundingClientRect().right;
+  if(!end.width) return;
+  for(i=1;i<n-1;i++){
+    var b=ls[i].getBoundingClientRect();
+    if(b.left<prev+6||b.right>end.left-6) ls[i].style.visibility='hidden'; else prev=b.right;
+  }
+}
+function declutterAll(){ Array.prototype.forEach.call(document.querySelectorAll('.ladder'),declutter); }
+function stepDp(step){ var s=String(step), i=s.indexOf('.'); return i<0?0:s.length-i-1; }
+
+function buildDeck(){
+  var parts={};
+  CH.forEach(function(c){
+    parts[c.k]='<div class="ch" data-ch="'+c.k+'">'+
+      '<div class="ch-top"><label class="label ch-lab" for="n-'+c.k+'">'+c.label+'</label>'+
+      '<span class="ch-val">'+(c.pre?'<span class="pre">'+c.pre+'</span>':'')+
+      '<input class="ch-num" id="n-'+c.k+'" type="text" autocomplete="off" spellcheck="false" aria-describedby="e-'+c.k+'">'+
+      (c.post?'<span class="post">'+c.post+'</span>':'')+'</span></div>'+
+      (c.hint?'<p class="ch-eff">'+c.hint+'</p>':'')+
+      '<div class="rail"><input type="range" id="r-'+c.k+'" aria-label="'+c.name+', rail"></div>'+
+      '<div class="ladder" aria-hidden="true"></div>'+
+      '<p class="ch-err" id="e-'+c.k+'" hidden></p></div>';
+  });
+  SEG.forEach(function(g){
+    parts['seg:'+g.k]='<div class="seg-wrap" data-seg="'+g.k+'"><span class="label seg-lab" id="seg-lab-'+g.k+'">'+g.label+'</span>'+
+      '<div class="seg" role="radiogroup" aria-labelledby="seg-lab-'+g.k+'">'+
+      g.opts.map(function(o){ return '<label class="opt"><input type="radio" name="seg-'+g.k+'" value="'+o[0]+'"><span>'+o[1]+'</span></label>'; }).join('')+
+      '</div><p class="ch-eff" id="h-'+g.k+'" hidden></p></div>';
+  });
+  $('#channels').innerHTML=LAYOUT.map(function(k){return parts[k]}).join('');
+
+  CH.forEach(function(c){
+    var mul=c.mul||1, range=document.getElementById('r-'+c.k), field=document.getElementById('n-'+c.k);
+    applyRange(c);
+    range.addEventListener('input',function(){
+      var v=+(+range.value).toFixed(stepDp(range.step));
+      S[c.k]=v/mul; delete typedErr[c.k]; syncChannel(c); render();
+    });
+    range.addEventListener('change',announce);
+    function commit(){
+      if(field.value===field.dataset.shown){
+        // The value shown stays in use. A field flagged invalid still drops a refused entry, with its message,
+        // aria-invalid and its words in the live region.
+        if(field.getAttribute('aria-invalid')!=='true') return;
+        delete typedErr[c.k]; render(); announce(); return;
+      }
+      var v=parseNum(field.value);
+      if(isNaN(v)) typedErr[c.k]='That isn’t a number this field can read: 0.25, −0.1 and 12.5 all work. The previous value is kept.';
+      else if(!isFinite(v)) typedErr[c.k]='That number is too large to use. The previous value is kept.';
+      else { delete typedErr[c.k]; S[c.k]=v/mul; }
+      syncChannel(c); field.value=field.dataset.shown; render(); announce();
+    }
+    field.addEventListener('change',commit);
+    field.addEventListener('keydown',function(e){ if(e.key==='Enter') commit(); });
+  });
+  SEG.forEach(function(g){
+    Array.prototype.forEach.call(document.getElementsByName('seg-'+g.k),function(el){
+      el.addEventListener('change',function(){
+        S[g.k]=el.value;
+        if(g.k==='wMode'&&el.value==='entered'&&!S.ws) initWeights();
+        syncAll(); render(); announce();
+      });
+    });
+  });
+}
+function syncChannel(c){
+  var mul=c.mul||1, v=S[c.k]*mul;
+  var range=document.getElementById('r-'+c.k), field=document.getElementById('n-'+c.k);
+  if(!c.hard&&isFinite(v)&&fitRange(c,v)) applyRange(c);
+  range.value=v;
+  range.parentNode.style.setProperty('--pct',Math.max(0,Math.min(100,(v-c.min)/(c.max-c.min)*100))+'%');
+  var shown=inTxt(v,c.dp[0],c.dp[1]);
+  field.dataset.shown=shown;
+  if(document.activeElement!==field) field.value=shown;
+  range.setAttribute('aria-valuetext',(c.pre||'')+shown+(c.post||''));
+  range.closest('.ch').hidden=!chShown(c.k);
+}
+function syncAll(){
+  CH.forEach(syncChannel);
+  SEG.forEach(function(g){
+    Array.prototype.forEach.call(document.getElementsByName('seg-'+g.k),function(el){ el.checked=String(S[g.k])===el.value; });
+    var h=document.getElementById('h-'+g.k), txt=g.hint&&g.hint[S[g.k]];
+    h.textContent=txt||''; h.hidden=!txt;
+  });
+  markColumns();
+  declutterAll();
+}
+// Borders between the visible deck items: a mode hides the channels it does not use.
+function markColumns(){
+  var kids=Array.prototype.filter.call($('#channels').children,function(el){ return !el.hidden; }), n=kids.length;
+  kids.forEach(function(el,i){
+    el.classList.toggle('c-left',i%2===0);
+    el.classList.toggle('c-last',i===n-1);
+    el.classList.toggle('c-end',i>=n-(n%2===0?2:1));
+  });
+}
+
+/* ---------------- fitting figures to their boxes ----------------
+   Figures never wrap or break: one wider than its box is set smaller until it fits. */
+var HL_MAX=56, HL_MIN=20, G_MAX=25, G_MIN=14;
+function shrinkToFit(el,max,min){
+  el.style.fontSize=max+'px';
+  var avail=el.clientWidth, need=el.scrollWidth;
+  if(!avail||need<=avail) return;
+  var fs=Math.max(min,Math.floor(max*avail/need));
+  el.style.fontSize=fs+'px';
+  while(fs>min&&el.scrollWidth>el.clientWidth){ fs-=1; el.style.fontSize=fs+'px'; }
+}
+function fitHeadline(){
+  var fig=document.getElementById('hl-fig'), box=$('.readouts');
+  if(!fig||!box||!fig.clientWidth) return;
+  fig.style.fontSize=HL_MAX+'px';
+  var w=document.getElementById('hl-whole').getBoundingClientRect().width+document.getElementById('hl-cents').getBoundingClientRect().width+4;
+  var cs=getComputedStyle(fig.parentNode);
+  box.style.setProperty('--hl-w',Math.ceil((w+parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight))/16)*16+'px');
+  shrinkToFit(fig,HL_MAX,HL_MIN);
+}
+function fitGauges(){ ['stress','dr','eff','top'].forEach(function(k){ shrinkToFit(document.getElementById('g-'+k),G_MAX,G_MIN); }); }
+
+/* ---------------- messages ---------------- */
+var CORR_NAME={r11:'The correlation within driver 1',r22:'The correlation within driver 2',r12:'The correlation between drivers'};
+/* The lowest ρ for every pair, printed to two decimals more than the ρ it is compared with (and at least six), so the
+   printed figures always compare the way the check does. With N − 1 at most 199, a ρ of d decimals sits at least
+   10^−d ÷ 199 from the bound, more than the 0.005 × 10^−d that rounding the bound to d + 2 decimals can move it.
+   At N − 1 = 200 the two would be equal and could tie, which is why N stops at 200. */
+function boundTxt(n,shown){
+  if(n===2) return '−1';
+  return inTxt(-1/(n-1),1,Math.min(17,Math.max(6,decimals(shown)+2)))+' (−1 ÷ '+(n-1)+')';
+}
+function rhoValid(n,rho){
+  var b=-1/(n-1), rt=fullTxt(rho,2), frac=n===2?'−1':'−1 ÷ '+(n-1), low=', the lowest value one correlation for every pair can take with '+n+' systems';
+  if(rho-b>=1e-12) return 'ρ = '+esc(rt)+' lies within '+boundTxt(n,rt)+' to 1, the range one correlation for every pair can take with '+n+' systems.';
+  // Within 10^-12 of the bound, the check's allowance for rounding, ρ counts as the bound itself.
+  return rho===b?'ρ = '+esc(rt)+' is '+frac+low+'.':'ρ = '+esc(rt)+' is within 10<sup>−12</sup> of '+frac+low+', so it counts as that value.';
+}
+function rhoLow(n,rho){
+  var rt=fullTxt(rho,2);
+  return 'With '+n+' systems, one ρ for every pair must lie between '+boundTxt(n,rt)+' and 1: at '+rt+', no '+n+' systems can all have that correlation with one another.';
+}
+function errText(e){
+  var L=e.i!==undefined?'System '+sysName(e.i)+': ':'';
+  switch(e.code){
+    case 'n-range': return 'The number of systems must be a whole number from '+NMIN+' to '+NMAX+'.';
+    case 'vol-pos': return L?L+'its volatility must be above 0%.':'Volatility must be above 0%.';
+    case 'w-neg': return L+'a weight can’t be negative.';
+    case 'w-zero': return 'The entered weights add up to zero, so there is no book to measure.';
+    case 'rho-high': return 'A correlation can’t be above 1.';
+    case 'rho-low': return rhoLow(e.n,e.rho);
+    case 'corr-range': return CORR_NAME[e.k]+' must lie between −1 and 1.';
+    case 'not-psd': return 'These three correlations can’t all hold with '+e.n1+' system'+pl(e.n1)+' on driver 1 and '+e.n2+' on driver 2: the matrix they make fails the Cholesky check, so it is not a valid correlation matrix. Change one of them; the bench does not adjust them for you.';
+    case 'lam-range': return 'The stress blend λ runs from 0, the calm correlations, to 1, every pair perfectly correlated.';
+    case 'mult-pos': return 'The stress volatility multiplier must be above 0.';
+  }
+  return 'These inputs describe no possible book.';
+}
+// Cell errors left from a typed value that could not be read, for the inputs still on the page.
+function cellMsgs(){
+  var n=nNow();
+  return Object.keys(cellErr).filter(function(key){
+    var k=key.charAt(0)==='v'?'vol':'w', i=+key.replace(/\D/g,'');
+    return i<n&&(k==='vol'?S.volMode==='each':S.wMode==='entered');
+  }).map(function(key){ return cellErr[key]; });
+}
+function paintErrors(){
+  var byK={}, psdBad=false;
+  if(R&&R.errors) R.errors.forEach(function(e){
+    if(e.i!==undefined||e.k==='w') return;
+    byK[e.k]=(byK[e.k]?byK[e.k]+' ':'')+errText(e);
+    if(e.code==='not-psd') psdBad=true;
+  });
+  CH.forEach(function(c){
+    var msg=typedErr[c.k]||byK[c.k]||'', el=document.getElementById('e-'+c.k), f=document.getElementById('n-'+c.k);
+    var shared=psdBad&&(c.k==='r11'||c.k==='r22'), bad=!!msg||shared;
+    el.textContent=msg; el.hidden=!msg;
+    el.parentNode.classList.toggle('bad',bad);
+    // The field says it is flagged, and why: its own message, and for a failed Cholesky check the one under r12.
+    if(bad) f.setAttribute('aria-invalid','true'); else f.removeAttribute('aria-invalid');
+    f.setAttribute('aria-describedby','e-'+c.k+(shared?' e-r12':''));
+  });
+}
+
+/* ---------------- painting ---------------- */
+function paintStamp(){
+  // Each part stays on one line and each separator ends the line it is on. The driver values may wrap between them,
+  // and the stress multiplier may wrap on its own, so a long typed value still fits at 320 px.
+  function nw(s){ return '<span class="nw">'+s+'</span>'; }
+  var p=[nw(esc(inTxt(S.n,0,2))+' system'+pl(S.n))];
+  if(S.corr==='one') p.push(nw('<span class="gk">ρ</span> '+esc(inTxt(S.rho,2,4))));
+  else p.push([S.r11,S.r22,S.r12].map(function(v,i){ return nw((i?'':'drivers ')+esc(inTxt(v,2,4))); }).join('&nbsp;/ '));
+  p.push(nw('stress <span class="gk">λ</span> '+esc(inTxt(S.lam,2,4)))+' '+nw('×'+esc(inTxt(S.mult,2,4))));
+  $('#scenario-stamp').innerHTML=p.join('&nbsp;· ');
+}
+function setHeadline(whole,cents){ $('#hl-whole').textContent=whole; $('#hl-cents').textContent=cents; fitHeadline(); }
+function setGauge(k,val,note,none){
+  var el=$('#g-'+k); el.textContent=val; el.classList.toggle('none',!!none);
+  $('#g-'+k+'-note').innerHTML=note;
+}
+// Shares within TIE of the largest are equal to within rounding, so every one of them is named, never one at random.
+var TIE=1e-9;
+function topSet(sh){ var mx=Math.max.apply(null,sh), out=[]; sh.forEach(function(v,i){ if(v>=mx-TIE) out.push(i); }); return out; }
+function letters(ix){ var L=ix.map(function(i){ return sysName(i); }); return L.length<2?L[0]:L.slice(0,-1).join(', ')+' and '+L[L.length-1]; }
+// "System C", "Systems B and C, tied", "5 systems, tied" or "All systems equal".
+function topWords(ix,n){
+  if(ix.length===n) return 'All systems equal';
+  if(ix.length===1) return 'System '+sysName(ix[0]);
+  return ix.length<=3?'Systems '+letters(ix)+', tied':ix.length+' systems, tied';
+}
+function lc(t){ return t.charAt(0).toLowerCase()+t.slice(1); }
+function paintReadouts(){
+  var two=S.corr==='two';
+  $('#g-top-lab').textContent=two?'Largest driver’s share of risk':'Largest system’s share of risk';
+  if(!R||R.errors){
+    setHeadline('Undefined','');
+    $('#hl-sub').textContent='Adjust the flagged input: the validity line says what is wrong.';
+    ['stress','dr','eff','top'].forEach(function(k){ setGauge(k,'—','',true); });
+    fitGauges(); return;
+  }
+  var M=R.main, c=M.calm, s=M.stress, h=pct(c.sd,2);
+  setHeadline(h.slice(0,-1),'%');
+  $('#hl-sub').innerHTML='<span class="hl-sub__in">Every pair perfectly correlated: '+pct(M.sumx,2)+'</span><span class="hl-sub__sep"> · </span><span class="hl-sub__out">Every pair independent: '+pct(M.indep,2)+'</span>';
+  setGauge('stress',pct(s.sd,2),'λ '+esc(inTxt(S.lam,2,4))+' towards perfect correlation · volatility ×'+esc(inTxt(S.mult,2,4))+(isNum(M.ratio)?' · '+times(M.ratio)+' calm':''));
+  setGauge('dr',sig(c.dr,2),'Σwσ ÷ book volatility · stressed '+sig(s.dr,2),!isNum(c.dr));
+  // Above N only when systems offset one another: then it is not a count of the systems held.
+  var above=isNum(c.eff)&&c.eff>R.n*(1+1e-9);
+  setGauge('eff',sig(c.eff,2),(c.exact?'Exact, N ÷ (1 + (N − 1)ρ)':'DR²')+
+    (above?' · more than the '+R.n+' systems, because they offset one another':', of '+R.n+' systems')+' · stressed '+sig(s.eff,2),!isNum(c.eff));
+  if(c.zero) setGauge('top','—','',true);
+  else if(two){
+    var dc=c.dtop, cnt=R.counts[dc-1];
+    setGauge('top',part(c.dshare[dc-1],1,c.dshare),(Math.abs(c.dshare[0]-c.dshare[1])<1e-9?'Both drivers equal':'Driver '+dc+', '+cnt+' system'+pl(cnt))+
+      ' · stressed '+(s.dshare?part(s.dshare[s.dtop-1],1,s.dshare):'—'));
+  } else {
+    // The stressed part names its own largest system(s) only where they differ from the calm ones.
+    var ct=topSet(c.share), st=s.zero?null:topSet(s.share);
+    setGauge('top',part(Math.max.apply(null,c.share),1,c.share),topWords(ct,R.n)+' · stressed '+
+      (st?part(Math.max.apply(null,s.share),1,s.share)+(st.join()===ct.join()?'':', '+lc(topWords(st,R.n))):'—'));
+  }
+  fitGauges();
+}
+
+/* The risk-by-system table keeps its inputs between renders, so typing in one never loses focus; it is rebuilt only
+   when N or a mode changes which columns and inputs it has. */
+function sysCols(){
+  var c=[{k:'sys',h:'System'}];
+  if(S.corr==='two') c.push({k:'drv',h:'Driver'});
+  c.push({k:'vol',h:'Annual volatility'},{k:'w',h:'Weight, share of book capital'},{k:'rc',h:'Contribution to book volatility'},
+         {k:'sh',h:'Share of book risk, calm'},{k:'shs',h:'Share of book risk, stressed'});
+  if(S.wMode==='entered') c.push({k:'eqc',h:'Share of risk at equal capital',cmp:true});
+  c.push({k:'erc',h:'Weights that would equalise risk on these inputs (arithmetic, not a recommendation)',cmp:true,wide:true});
+  return c;
+}
+var sysKeyNow='';
+function sysKey(){ return [nNow(),S.volMode,S.wMode,S.corr].join('|'); }
+function cellInput(k,i,name){
+  return '<span class="cell-in"><input class="cell-num" type="text" autocomplete="off" spellcheck="false" data-k="'+k+'" data-i="'+i+'" aria-label="'+name+'"><span class="post">%</span></span>';
+}
+function buildSys(){
+  var n=nNow(), cols=sysCols(), firstCmp=-1, rows=[], i;
+  cols.forEach(function(c,j){ if(c.cmp&&firstCmp<0) firstCmp=j; });
+  $('#sys').tHead.innerHTML='<tr>'+cols.map(function(c,j){
+    return '<th scope="col"'+(j===firstCmp?' class="cmp-first"':'')+'><span class="th-t'+(c.wide?' th-t--wide':'')+'">'+c.h+'</span></th>';
+  }).join('')+'</tr>';
+  for(i=0;i<n;i++){
+    var L=sysName(i);
+    rows.push('<tr>'+cols.map(function(c,j){
+      if(c.k==='sys') return '<th scope="row">'+L+'</th>';
+      if(c.k==='drv') return '<td><div class="seg seg--mini" role="radiogroup" aria-label="Driver of system '+L+'">'+
+        [1,2].map(function(d){ return '<label class="opt"><input type="radio" name="drv-'+i+'" value="'+d+'" data-i="'+i+'"><span>'+d+'</span></label>'; }).join('')+'</div></td>';
+      if(c.k==='vol'&&S.volMode==='each') return '<td>'+cellInput('vol',i,'Annual volatility of system '+L+', in per cent')+'</td>';
+      if(c.k==='w'&&S.wMode==='entered') return '<td>'+cellInput('w',i,'Weight of system '+L+', in per cent of book capital')+'</td>';
+      return '<td data-o="'+c.k+'" data-i="'+i+'"'+(j===firstCmp?' class="cmp-first"':'')+'></td>';
+    }).join('')+'</tr>');
+  }
+  $('#sys').tBodies[0].innerHTML=rows.join('');
+  sysKeyNow=sysKey();
+}
+function paintSys(){
+  if(sysKey()!==sysKeyNow) buildSys();
+  var ok=R&&!R.errors, M=ok?R.main:null, drv=drivers();
+  Array.prototype.forEach.call(document.querySelectorAll('#sys .cell-num'),function(inp){
+    var i=+inp.dataset.i, k=inp.dataset.k, v=k==='vol'?S.vols[i]:S.ws[i], shown=inTxt(v*100,0,2);
+    inp.dataset.shown=shown;
+    if(document.activeElement!==inp) inp.value=shown;
+    var bad=!!cellErr[k+i]||!!(R&&R.errors&&R.errors.some(function(e){ return e.k===k&&e.i===i; }));
+    if(bad) inp.setAttribute('aria-invalid','true'); else inp.removeAttribute('aria-invalid');
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#sys input[type="radio"]'),function(r){ r.checked=String(drv[+r.dataset.i])===r.value; });
+  Array.prototype.forEach.call(document.querySelectorAll('#sys td[data-o]'),function(td){
+    var i=+td.dataset.i, k=td.dataset.o, t='—';
+    if(k==='vol') t=inTxt(S.vol*100,0,2)+'%';
+    else if(k==='w') t=part(S.wMode==='equal'?1/nNow():(S.ws?S.ws[i]:null),1);
+    else if(ok){
+      if(k==='rc') t=pct(M.calm.rc[i],3);
+      else if(k==='sh') t=part(M.calm.share[i],1,M.calm.share);
+      else if(k==='shs') t=part(M.stress.share[i],1,M.stress.share);
+      else if(k==='eqc') t=part(R.eqc.calm.share[i],1,R.eqc.calm.share);
+      else if(k==='erc') t=R.erc.ok?part(R.erc.w[i],1):'—';
+    }
+    td.textContent=t;
+  });
+  $('#sys-note').textContent=ok&&!M.calm.zero?'Contributions add up to the calm book volatility, '+pct(M.calm.sd,3)+'.':'No contributions for these inputs.';
+}
+
+var SUM=[
+  {m:'sd',   h:'Book volatility, calm', f:function(M){ return pct(M.calm.sd,3); }},
+  {m:'sdS',  h:'Book volatility, stressed', f:function(M){ return pct(M.stress.sd,3); }},
+  {m:'ratio',h:'Stressed ÷ calm', f:function(M){ return times(M.ratio); }},
+  {m:'dr',   h:'Diversification ratio, calm', f:function(M){ return sig(M.calm.dr,3); }},
+  {m:'drS',  h:'Diversification ratio, stressed', f:function(M){ return sig(M.stress.dr,3); }},
+  {m:'eff',  h:'Effective number of independent systems, calm', f:function(M){ return effTxt(M.calm); }},
+  {m:'effS', h:'Effective number of independent systems, stressed', f:function(M){ return effTxt(M.stress); }},
+  {m:'top',  h:'Largest system’s share of risk, calm', f:function(M){ return topTxt(M.calm); }},
+  {m:'topS', h:'Largest system’s share of risk, stressed', f:function(M){ return topTxt(M.stress); }},
+  {m:'drv',  h:'Largest driver’s share of risk, calm', two:true, f:function(M){ return drvTxt(M.calm); }},
+  {m:'drvS', h:'Largest driver’s share of risk, stressed', two:true, f:function(M){ return drvTxt(M.stress); }}
+];
+function effTxt(s){ return isNum(s.eff)?sig(s.eff,2)+'<span class="tag">'+(s.exact?'exact':'DR²')+'</span>':'—'; }
+function topTxt(s){
+  if(s.zero||s.top===null) return '—';
+  var ix=topSet(s.share), n=s.share.length;
+  return part(Math.max.apply(null,s.share),1,s.share)+'<span class="tag">'+
+    (ix.length===n?'all equal':ix.length===1?sysName(ix[0]):ix.length<=3?letters(ix)+' tied':ix.length+' tied')+'</span>';
+}
+function drvTxt(s){
+  if(!s.dshare) return '—';
+  return part(s.dshare[s.dtop-1],1,s.dshare)+'<span class="tag">'+(Math.abs(s.dshare[0]-s.dshare[1])<1e-9?'both equal':'driver '+s.dtop)+'</span>';
+}
+function paintSummary(){
+  var ok=R&&!R.errors, entered=S.wMode==='entered', two=S.corr==='two';
+  var cols=[{k:'main',h:entered?'Entered weights':'Equal capital'}];
+  if(entered) cols.push({k:'eqc',h:'Equal capital, for comparison'});
+  cols.push({k:'erc',h:'Equal risk, for comparison'});
+  function colM(k){ if(!ok) return null; return k==='main'?R.main:(k==='eqc'?R.eqc:(R.erc.ok?R.erc.M:null)); }
+  var tbl=$('#sum');
+  tbl.tHead.innerHTML='<tr><th scope="col"><span class="th-t">Measure</span></th>'+cols.map(function(c,j){
+    return '<th scope="col"'+(j===1?' class="cmp-first"':'')+'><span class="th-t">'+c.h+'</span></th>';
+  }).join('')+'</tr>';
+  tbl.tBodies[0].innerHTML=SUM.filter(function(r){ return !r.two||two; }).map(function(r){
+    return '<tr><th scope="row">'+r.h+'</th>'+cols.map(function(c,j){
+      var M=colM(c.k);
+      return '<td data-m="'+r.m+'" data-col="'+c.k+'"'+(j===1?' class="cmp-first"':'')+'>'+(M?r.f(M):'—')+'</td>';
+    }).join('')+'</tr>';
+  }).join('');
+  $('#sum-formula').innerHTML='Stressed: C<sub>s</sub> = (1 − λ)C + λ11′ with λ = '+esc(inTxt(S.lam,2,4))+', and every volatility ×'+esc(inTxt(S.mult,2,4))+
+    '. Diversification ratio = Σw<sub>i</sub>σ<sub>i</sub> ÷ σ<sub>p</sub>; the effective number is exact when every system carries the same standalone risk, w<sub>i</sub>σ<sub>i</sub>, under one ρ, and DR² otherwise.';
+}
+function unusedTxt(c){
+  var t=[];
+  [0,1].forEach(function(d){
+    if(c[d]===0) t.push('Driver '+(d+1)+' has no systems, so the correlation within it and the correlation between drivers are not used.');
+    else if(c[d]===1) t.push('Driver '+(d+1)+' has one system, so the correlation within it is not used.');
+  });
+  return t.join(' ');
+}
+function paintStatus(){
+  var box=$('#status'), t=$('#status-t'), cm=cellMsgs(), parts=[];
+  if(!R||R.errors){
+    box.classList.add('is-bad');
+    t.innerHTML='<b>Not calculated.</b> '+esc(R.errors.map(errText).concat(cm).join(' '));
+    return;
+  }
+  box.classList.remove('is-bad');
+  if(S.corr==='one') parts.push('<b>Valid.</b> '+rhoValid(R.n,S.rho));
+  else parts.push('<b>Valid.</b> With '+R.counts[0]+' system'+pl(R.counts[0])+' on driver 1 and '+R.counts[1]+' on driver 2, the correlation matrix passes the Cholesky check: it is positive semi-definite, to within the 10<sup>−9</sup> the check allows for rounding. '+unusedTxt(R.counts));
+  if(S.wMode==='entered'&&Math.abs(R.T-1)>1e-12)
+    parts.push(R.T<1?'Entered weights add up to '+part(R.T,1)+' of book capital: the rest is held as cash with no volatility, and the comparisons use the same total.'
+                   :'Entered weights add up to '+part(R.T,1)+' of book capital, so the book is levered '+inTxt(R.T,2,5)+' times; the comparisons use the same total.');
+  if(R.main.calm.zero) parts.push('At these inputs the book’s volatility is zero, or less than 10<sup>−4</sup> of Σwσ, so the bench shows no risk shares, diversification ratio or effective number for it.');
+  var e=R.erc;
+  if(e.ok) parts.push(e.closed?'Equal-risk weights: with one correlation for every pair they are the inverse-volatility weights, which give every system an equal share by symmetry, so no solver is needed.'
+    :'Equal-risk weights: '+(e.steps===0?'the solver’s starting point, the inverse-volatility weights, already equalises risk':'the damped Newton method converged in '+e.steps+' step'+pl(e.steps))+
+     ', with every share within '+sci(e.gap)+' of an equal share.');
+  else parts.push(e.reason==='none'?'Equal-risk weights don’t exist on these inputs: some mix of the systems, with every weight zero or above, would have no volatility at all, so the contributions can’t all be equal and above zero.'
+    :e.reason==='flat'?'Equal-risk weights aren’t shown on these inputs: the book they make would have a volatility below 10<sup>−4</sup> of Σwσ, which the bench counts as none.'
+    :'Equal-risk weights did not converge on these inputs, so the equal-risk columns are empty.');
+  if(cm.length) parts.push(esc(cm.join(' ')));
+  t.innerHTML=parts.join(' ');
+}
+
+function render(){
+  R=E.run(engineInput());
+  paintErrors(); paintStamp(); paintReadouts(); paintSys(); paintSummary(); paintStatus();
+  updateSticky();
+}
+
+/* A short summary for screen readers after a committed change (Enter, a released rail, a radio, Reset). */
+var annTimer=null;
+function announce(){
+  clearTimeout(annTimer);
+  var el=document.getElementById('announce');
+  if(el) el.textContent='';   // emptied first, so the same words are read again after a repeated entry
+  annTimer=setTimeout(function(){
+    if(!el||!R) return;
+    // An entry a deck field refused comes first, with the field's name: its message sits under the field, not in the
+    // validity line. Refused table entries are in the validity line already, and so in both branches below.
+    var pre=CH.filter(function(c){ return typedErr[c.k]; }).map(function(c){ return c.name+'. '+typedErr[c.k]; }).join(' ');
+    pre=pre?pre+' ':'';
+    if(R.errors){ el.textContent=pre+'Not calculated. '+R.errors.map(errText).concat(cellMsgs()).join(' '); return; }
+    var M=R.main;
+    el.textContent=pre+'Book volatility, calm, '+pct(M.calm.sd,2)+'; stressed, '+pct(M.stress.sd,2)+'. Diversification ratio '+sig(M.calm.dr,2)+
+      '. Effective number of independent systems '+sig(M.calm.eff,2)+'. '+plain($('#status-t').innerHTML);
+  },600);
+}
+
+/* ---------------- table inputs ---------------- */
+var sysBody=$('#sys').tBodies[0];
+function commitCell(inp){
+  if(inp.value===inp.dataset.shown){
+    // As in a deck field: the value shown stays in use, and a flagged cell still drops a refused entry.
+    if(inp.getAttribute('aria-invalid')!=='true') return;
+    delete cellErr[inp.dataset.k+inp.dataset.i]; render(); announce(); return;
+  }
+  var k=inp.dataset.k, i=+inp.dataset.i, v=parseNum(inp.value), L=sysName(i), what=k==='vol'?'volatility':'weight';
+  if(isNaN(v)) cellErr[k+i]='System '+L+': that isn’t a number the '+what+' field can read, so the previous value is kept.';
+  else if(!isFinite(v)) cellErr[k+i]='System '+L+': that '+what+' is too large to use, so the previous value is kept.';
+  else { delete cellErr[k+i]; if(k==='vol') S.vols[i]=v/100; else S.ws[i]=v/100; }
+  render(); inp.value=inp.dataset.shown; announce();
+}
+function setDriver(i,d){
+  if(S.drvAuto){ var n=nNow(); S.drv=E.autoDrivers(n).map(function(v,j){ return j<n?v:2; }); S.drvAuto=false; }
+  S.drv[i]=d; render(); announce();
+}
+sysBody.addEventListener('change',function(e){
+  var t=e.target;
+  if(t.classList.contains('cell-num')) commitCell(t);
+  else if(t.type==='radio') setDriver(+t.dataset.i,+t.value);
+});
+sysBody.addEventListener('keydown',function(e){ if(e.key==='Enter'&&e.target.classList.contains('cell-num')) commitCell(e.target); });
+
+/* ---------------- theme ----------------
+   LT writes data-theme="light" (paper tokens), DK writes "dark", SYS removes the attribute so the page follows the
+   operating system (styles.css does this for data-page="bench"). The theme is the only thing this page stores. */
+var THEMES={light:1,system:1,dark:1};
+function paintThemeColor(){
+  var m=document.querySelector('meta[name="theme-color"]'); if(!m) return;
+  var c=getComputedStyle(document.documentElement).getPropertyValue('--bg-0').trim(); if(c) m.setAttribute('content',c);
+}
+function setTheme(v,save){
+  if(!THEMES[v]) return;
+  if(v==='system') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme',v);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-theme-set]'),function(b){ b.setAttribute('aria-pressed',String(b.dataset.themeSet===v)); });
+  if(save){ try{localStorage.setItem('cb-theme',v)}catch(e){} }
+  paintThemeColor();
+}
+Array.prototype.forEach.call(document.querySelectorAll('[data-theme-set]'),function(b){ b.addEventListener('click',function(){ setTheme(b.dataset.themeSet,true); }); });
+try{ window.matchMedia('(prefers-color-scheme: light)').addEventListener('change',paintThemeColor); }catch(e){}
+try{ var saved=localStorage.getItem('cb-theme'); if(saved) setTheme(saved,false); }catch(e){}
+
+/* ---------------- layout ----------------
+   The control deck is sticky only when all of it fits on screen, so it never scrolls on its own. */
+var WIDE=window.matchMedia('(min-width: 1081px)');
+function updateSticky(){
+  var d=$('.deckpanel'); if(!d) return;
+  d.classList.toggle('is-sticky',WIDE.matches&&d.offsetHeight+32<=window.innerHeight);
+  paintHints();
+}
+// A table wider than its panel scrolls inside it; the note under it says so only while that is the case.
+function paintHints(){
+  ['sys','sum'].forEach(function(k){
+    var box=document.getElementById(k+'-scroll'), hint=document.getElementById(k+'-hint');
+    if(box&&hint) hint.hidden=!(box.scrollWidth>box.clientWidth+1);
+  });
+}
+
+/* ---------------- boot ---------------- */
+buildDeck(); syncAll(); render(); paintThemeColor();
+$('#reset').addEventListener('click',function(){
+  S=fresh(); typedErr={}; cellErr={};
+  CH.forEach(function(c){ c.min=c.baseMin; c.max=c.baseMax; applyRange(c); });
+  syncAll(); render(); announce();
+});
+// Refit and redraw when a box changes width, in the next frame and only on a width change, so a refit can't loop.
+var seen=new Map(), queued={}, chans=$('#channels');
+var ro=new ResizeObserver(function(entries){
+  entries.forEach(function(en){
+    var w=Math.round(en.contentRect.width);
+    if(seen.get(en.target)===w) return;
+    seen.set(en.target,w);
+    queued[en.target===chans?'ladder':'fit']=true;
+  });
+  if(queued.pending||!(queued.fit||queued.ladder)) return;
+  queued.pending=true;
+  requestAnimationFrame(function(){
+    var q=queued; queued={};
+    if(q.fit){ fitHeadline(); fitGauges(); }
+    if(q.ladder) declutterAll();
+    updateSticky();
+  });
+});
+ro.observe($('.readouts')); ro.observe(chans);
+window.addEventListener('resize',updateSticky);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ fitHeadline(); fitGauges(); declutterAll(); paintHints(); });
+})();
+</script>
+</body>
+</html>

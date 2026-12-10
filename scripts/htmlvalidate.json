@@ -1,0 +1,7 @@
+{
+  "extends": ["html-validate:standard", "html-validate:a11y", "html-validate:document"],
+  "rules": {
+    "require-sri": "off",
+    "long-title": "off"
+  }
+}

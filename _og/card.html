@@ -1,0 +1,282 @@
+<!doctype html>
+<!--
+  MidasCode.AI social cards: the one template for every 1200x630 PNG in /assets/og/.
+  Build spec v1.0, section 11 and Appendix D. Never published: GitHub Pages' Jekyll build
+  skips folders whose names start with "_".
+
+  /_og/card.html?card=<name> shows one card; with no ?card= it shows "home". Each block with a
+  data-card attribute below is one card, and _og/render.py renders every one of them to
+  /assets/og/og-<name>.png. Read /_og/README.md before changing anything here.
+
+  The page links /styles.css by a root-absolute path, so open it through a local server that
+  serves the whole repository, /_og/ included: python3 _og/render.py starts one itself.
+  scripts/preview.py will not serve it, because it serves only what GitHub Pages publishes.
+-->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Social card source — MidasCode.AI</title>
+<link rel="preload" href="/assets/fonts/source-serif-4-display-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<style>
+  /* Card layout (spec 11). Colours and fonts are site tokens; px values are the card's geometry. */
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: var(--bg-0); }
+  .og { position: relative; width: 1200px; height: 630px; box-sizing: border-box; padding: 64px 72px 56px; }
+  .og__top { display: flex; justify-content: space-between; align-items: baseline; }
+  .og__mark { font: 600 34px/1 var(--font-sans); letter-spacing: -0.02em; color: var(--text-1); }
+  .og__mark .logo-ai { color: var(--accent-ink); }
+  .og__url { font: 500 20px/1 var(--font-mono); letter-spacing: 0.04em; color: var(--text-3); }
+  .og__title { margin-top: 56px; font-family: var(--font-display); font-weight: 500; font-size: 60px; line-height: 1.06; letter-spacing: -0.015em; font-synthesis: none; color: var(--text-1); }
+  .og__title span { display: block; }
+  .og__kicker { margin-top: 56px; font: 500 20px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); }
+  .og__kicker + .og__title { margin-top: 20px; }
+  /* The figure band (spec 8.8 and 11): the gate trace at card scale, the house motif, on every
+     card except three, which carry their own band at the same scale: portfolio carries the one
+     book through construction, management and monitoring, home the product lines through
+     in-house work, and ai the LLM agent lane under defined risk limits. */
+  .og__fig { position: absolute; left: 72px; right: 72px; bottom: 44px; height: 184px; }
+  .og__fig svg { width: 100%; height: 184px; overflow: visible; }
+  .og .fig .tm { font-size: 18px; letter-spacing: 0.06em; }
+  .og .fig .ln { stroke-width: 3px; }
+  .og .fig .nd, .og .fig .dec { stroke-width: 3px; }
+  .og .fig .tk, .og .fig .dim, .og .fig .au { stroke-width: 2px; }
+  .og .fig .dash { stroke-dasharray: 10 8; }
+  /* The infrastructure lane (the home band, and the portfolio band's one-book lane). styles.css has
+     the token but no figure classes for it, because no page figure draws an infrastructure lane. */
+  .og .fig .tm-i { fill: var(--lane-infra); }
+  .og .fig .ln-i, .og .fig .nd-i { stroke: var(--lane-infra); }
+  .og .fig .nd-i.live { fill: var(--lane-infra); }
+</style>
+</head>
+<body>
+<main class="og">
+  <div class="og__top">
+    <div class="og__mark"><span class="logo-text">MidasCode</span><span class="logo-ai">.AI</span></div>
+    <div class="og__url">midascode.ai</div>
+  </div>
+
+  <!-- The cards. One block each. "home" is the default and the only one shown without JavaScript,
+       so every other block carries the hidden attribute, and so does every band except home's.
+       Kicker: a short label typed in sentence case (CSS sets the capitals). Title: one span per
+       line, at most three lines without a kicker and two with one, each line at most about 40
+       characters, so it clears the figure band. The band is the gate trace unless the block
+       names another figure in data-fig ("book" shows the figure whose id is fig-book);
+       data-fig="none" shows no band. Home ("lines") and ai ("agents") name their own bands:
+       under their titles the gate trace would say which kinds of system trade our own capital,
+       and a card cannot carry a claim. -->
+  <!-- [html-validate-disable-block heading-level: one h1 per card; the hidden ones are not rendered] -->
+  <div class="og__head" data-card="home" data-fig="lines">
+    <h1 class="og__title"><span>We build trading systems.</span><span>Some are rules. Some are AI.</span></h1>
+  </div>
+  <div class="og__head" data-card="method" hidden>
+    <p class="og__kicker">Method</p>
+    <h1 class="og__title"><span>How a system</span><span>earns our own capital</span></h1>
+  </div>
+  <div class="og__head" data-card="portfolio" data-fig="book" hidden>
+    <p class="og__kicker">Portfolio</p>
+    <h1 class="og__title"><span>How systems trade</span><span>as one book</span></h1>
+  </div>
+  <div class="og__head" data-card="ai" data-fig="agents" hidden>
+    <p class="og__kicker">AI</p>
+    <h1 class="og__title"><span>How we use AI</span></h1>
+  </div>
+  <div class="og__head" data-card="infrastructure" hidden>
+    <p class="og__kicker">Infrastructure</p>
+    <h1 class="og__title"><span>The stack our</span><span>systems run on</span></h1>
+  </div>
+  <div class="og__head" data-card="work-with-us" hidden>
+    <p class="og__kicker">Work with us</p>
+    <h1 class="og__title"><span>Three ways to</span><span>work with us</span></h1>
+  </div>
+  <div class="og__head" data-card="bench" hidden>
+    <p class="og__kicker">Tools</p>
+    <h1 class="og__title"><span>Compounding Bench</span></h1>
+  </div>
+  <div class="og__head" data-card="diversification" hidden>
+    <p class="og__kicker">Tools</p>
+    <h1 class="og__title"><span>Diversification Bench</span></h1>
+  </div>
+
+  <!-- Fig. 1 at card scale: process only, never a value, a curve or a result. Rules first,
+       both lanes identical and unlabelled, gold only on the own-capital notch and its label. -->
+  <div class="og__fig" id="fig-gates" hidden>
+    <svg class="fig" aria-hidden="true" focusable="false">
+      <text class="tm" x="12%" y="18">NO CAPITAL AT RISK</text>
+      <line class="dim" x1="12%" x2="12%" y1="28" y2="40"/>
+      <svg x="62%" overflow="visible">
+        <line class="dim" x1="-50%" x2="-16" y1="34" y2="34"/>
+        <line class="dim" x1="-16" x2="-16" y1="28" y2="40"/>
+        <line class="dim" x1="16" x2="38%" y1="34" y2="34"/>
+        <line class="dim" x1="16" x2="16" y1="28" y2="40"/>
+        <text class="tm tm-au" x="16" y="18">OWN-CAPITAL LIVE TRADING</text>
+        <path class="au-f" d="M-9 24H9L0 35Z"/>
+        <line class="au" x1="0" x2="0" y1="35" y2="176"/>
+      </svg>
+      <line class="tk" x1="12%" x2="12%" y1="48" y2="176"/>
+      <line class="tk" x1="29%" x2="29%" y1="48" y2="176"/>
+      <line class="tk" x1="46%" x2="46%" y1="48" y2="176"/>
+      <line class="tk" x1="70%" x2="70%" y1="48" y2="176"/>
+      <line class="tk" x1="84%" x2="84%" y1="48" y2="176"/>
+      <text class="tm tm-2" x="12%" dx="10" y="68">G1</text>
+      <text class="tm tm-2" x="29%" dx="10" y="68">G2</text>
+      <text class="tm tm-2" x="46%" dx="10" y="68">G3</text>
+      <text class="tm tm-2" x="70%" dx="10" y="68">G4</text>
+      <text class="tm tm-2" x="84%" dx="10" y="68">G5</text>
+      <line class="ln ln-r dash" x1="88" x2="62%" y1="108" y2="108"/>
+      <line class="ln ln-a dash" x1="88" x2="62%" y1="148" y2="148"/>
+      <line class="ln ln-r" x1="62%" x2="100%" y1="108" y2="108"/>
+      <line class="ln ln-a" x1="62%" x2="100%" y1="148" y2="148"/>
+      <svg x="100%" overflow="visible">
+        <path class="ln ln-r" d="M-10 101L0 108L-10 115"/>
+        <path class="ln ln-a" d="M-10 141L0 148L-10 155"/>
+        <text class="tm tm-2" x="0" y="134" text-anchor="end">SCALE</text>
+      </svg>
+      <svg x="84%" overflow="visible">
+        <path class="ln ln-r" d="M12 108Q28 108 28 92V84M20 84H36"/>
+        <path class="ln ln-a" d="M12 148Q28 148 28 164V172M20 172H36"/>
+        <text class="tm tm-2" x="46" y="90">RETIRE</text>
+        <text class="tm tm-2" x="46" y="178">RETIRE</text>
+      </svg>
+      <g transform="translate(-7 0)">
+        <rect class="nd nd-r" x="12%" y="101" width="14" height="14"/><rect class="nd nd-a" x="12%" y="141" width="14" height="14"/>
+        <rect class="nd nd-r" x="29%" y="101" width="14" height="14"/><rect class="nd nd-a" x="29%" y="141" width="14" height="14"/>
+        <rect class="nd nd-r" x="46%" y="101" width="14" height="14"/><rect class="nd nd-a" x="46%" y="141" width="14" height="14"/>
+        <rect class="nd nd-r live" x="70%" y="101" width="14" height="14"/><rect class="nd nd-a live" x="70%" y="141" width="14" height="14"/>
+        <rect class="nd nd-r live" x="84%" y="101" width="14" height="14"/><rect class="nd nd-a live" x="84%" y="141" width="14" height="14"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- The portfolio card's band: the three parts of /portfolio/. One lane, ONE BOOK, drawn in
+       the infrastructure colour because a book holds every kind of system and so takes neither
+       the rules nor the AI colour, under the bracket SYSTEMS THAT TRADE TOGETHER, through
+       construction (sized by risk), management (within limits) and monitoring (against
+       backtests). A card cannot carry a claim, so it states only what the page sets out, and
+       nothing about whose capital or which systems: no RULES or AI lane, no gate, no gold, no own
+       capital or live trading, no order check or rejection, no value. -->
+  <div class="og__fig" id="fig-book" hidden>
+    <svg class="fig" aria-hidden="true" focusable="false">
+      <text class="tm" x="152" y="18">SYSTEMS THAT TRADE TOGETHER</text>
+      <line class="dim" x1="152" x2="152" y1="28" y2="40"/>
+      <line class="dim" x1="152" x2="100%" y1="34" y2="34"/>
+      <line class="tk" x1="27%" x2="27%" y1="48" y2="136"/>
+      <line class="tk" x1="50%" x2="50%" y1="48" y2="136"/>
+      <line class="tk" x1="73%" x2="73%" y1="48" y2="136"/>
+      <text class="tm tm-2" x="27%" dx="10" y="68">CONSTRUCT</text><text class="tm tm-2" x="27%" dx="10" y="90">SIZED BY RISK</text>
+      <text class="tm tm-2" x="50%" dx="10" y="68">MANAGE</text><text class="tm tm-2" x="50%" dx="10" y="90">WITHIN LIMITS</text>
+      <text class="tm tm-2" x="73%" dx="10" y="68">MONITOR</text><text class="tm tm-2" x="73%" dx="10" y="90">AGAINST BACKTESTS</text>
+      <text class="tm tm-i" x="0" y="114">ONE BOOK</text>
+      <line class="ln ln-i" x1="152" x2="100%" y1="108" y2="108"/>
+      <svg x="100%" overflow="visible">
+        <path class="ln ln-i" d="M-10 101L0 108L-10 115"/>
+      </svg>
+      <g transform="translate(-7 0)">
+        <rect class="nd nd-i live" x="27%" y="101" width="14" height="14"/>
+        <rect class="nd nd-i live" x="50%" y="101" width="14" height="14"/>
+        <rect class="nd nd-i live" x="73%" y="101" width="14" height="14"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- The home card's band: the product lines through in-house work. A card cannot carry a claim,
+       so it states two of the founder's confirmed facts and nothing else: design, build,
+       deployment and monitoring are done in-house, and the product lines include rules-based
+       systems, AI-native systems and infrastructure. Rules first, then AI, then infrastructure;
+       every lane solid and drawn the same and every node filled, so no dashed run or change of
+       node echoes the gate trace's step into own-capital live trading. No gate, no gold, no
+       own-capital or live-trading label, no value. Not hidden: home is the card shown without
+       JavaScript. -->
+  <div class="og__fig" id="fig-lines">
+    <svg class="fig" aria-hidden="true" focusable="false">
+      <text class="tm" x="23%" y="18">IN-HOUSE</text>
+      <line class="dim" x1="23%" x2="23%" y1="28" y2="40"/>
+      <line class="dim" x1="23%" x2="100%" y1="34" y2="34"/>
+      <line class="tk" x1="23%" x2="23%" y1="48" y2="180"/>
+      <line class="tk" x1="43.33%" x2="43.33%" y1="48" y2="180"/>
+      <line class="tk" x1="63.67%" x2="63.67%" y1="48" y2="180"/>
+      <line class="tk" x1="84%" x2="84%" y1="48" y2="180"/>
+      <text class="tm tm-2" x="23%" dx="10" y="68">DESIGN</text>
+      <text class="tm tm-2" x="43.33%" dx="10" y="68">BUILD</text>
+      <text class="tm tm-2" x="63.67%" dx="10" y="68">DEPLOY</text>
+      <text class="tm tm-2" x="84%" dx="10" y="68">MONITOR</text>
+      <text class="tm tm-r" x="0" y="106">RULES</text>
+      <text class="tm tm-a" x="0" y="142">AI</text>
+      <text class="tm tm-i" x="0" y="178">INFRASTRUCTURE</text>
+      <line class="ln ln-r" x1="196" x2="100%" y1="100" y2="100"/>
+      <line class="ln ln-a" x1="196" x2="100%" y1="136" y2="136"/>
+      <line class="ln ln-i" x1="196" x2="100%" y1="172" y2="172"/>
+      <svg x="100%" overflow="visible">
+        <path class="ln ln-r" d="M-10 93L0 100L-10 107"/>
+        <path class="ln ln-a" d="M-10 129L0 136L-10 143"/>
+        <path class="ln ln-i" d="M-10 165L0 172L-10 179"/>
+      </svg>
+      <g transform="translate(-7 0)">
+        <rect class="nd nd-r live" x="23%" y="93" width="14" height="14"/><rect class="nd nd-a live" x="23%" y="129" width="14" height="14"/><rect class="nd nd-i live" x="23%" y="165" width="14" height="14"/>
+        <rect class="nd nd-r live" x="43.33%" y="93" width="14" height="14"/><rect class="nd nd-a live" x="43.33%" y="129" width="14" height="14"/><rect class="nd nd-i live" x="43.33%" y="165" width="14" height="14"/>
+        <rect class="nd nd-r live" x="63.67%" y="93" width="14" height="14"/><rect class="nd nd-a live" x="63.67%" y="129" width="14" height="14"/><rect class="nd nd-i live" x="63.67%" y="165" width="14" height="14"/>
+        <rect class="nd nd-r live" x="84%" y="93" width="14" height="14"/><rect class="nd nd-a live" x="84%" y="129" width="14" height="14"/><rect class="nd nd-i live" x="84%" y="165" width="14" height="14"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- The ai card's band: the founder's own description of the AI-native line, LLM agents that
+       "analyse, decide and manage trades under defined risk limits", with a second confirmed fact
+       under it: design, build, deployment and monitoring are done in-house. One lane, because
+       those words describe the agents only. Keep off it everything /ai/ marks as a claim: no
+       gates, no own capital or live trading, no "fixed code", "separate code" or "outside the
+       model", no order check or rejection. Both brackets start where the lane starts, so the
+       whole lane sits under the limits. No gold, no value. -->
+  <div class="og__fig" id="fig-agents" hidden>
+    <svg class="fig" aria-hidden="true" focusable="false">
+      <text class="tm" x="152" y="18">UNDER DEFINED RISK LIMITS</text>
+      <line class="dim" x1="152" x2="152" y1="28" y2="40"/>
+      <line class="dim" x1="152" x2="100%" y1="34" y2="34"/>
+      <line class="tk" x1="27%" x2="27%" y1="48" y2="136"/>
+      <line class="tk" x1="50%" x2="50%" y1="48" y2="136"/>
+      <line class="tk" x1="73%" x2="73%" y1="48" y2="136"/>
+      <text class="tm tm-2" x="27%" dx="10" y="68">ANALYSE</text>
+      <text class="tm tm-2" x="50%" dx="10" y="68">DECIDE</text>
+      <text class="tm tm-2" x="73%" dx="10" y="68">MANAGE TRADES</text>
+      <text class="tm tm-a" x="0" y="114">LLM AGENTS</text>
+      <line class="ln ln-a" x1="152" x2="100%" y1="108" y2="108"/>
+      <svg x="100%" overflow="visible">
+        <path class="ln ln-a" d="M-10 101L0 108L-10 115"/>
+      </svg>
+      <g transform="translate(-7 0)">
+        <rect class="nd nd-a live" x="27%" y="101" width="14" height="14"/>
+        <rect class="nd nd-a live" x="50%" y="101" width="14" height="14"/>
+        <rect class="nd nd-a live" x="73%" y="101" width="14" height="14"/>
+      </g>
+      <line class="dim" x1="152" x2="152" y1="144" y2="156"/>
+      <line class="dim" x1="152" x2="100%" y1="150" y2="150"/>
+      <text class="tm" x="152" y="178">DESIGNED, BUILT, DEPLOYED AND MONITORED IN-HOUSE</text>
+    </svg>
+  </div>
+</main>
+<script>
+  // Keep only the card named by ?card= (default "home"). An unknown name hides every title,
+  // so a bad render is obvious; _og/render.py only asks for names that exist in this file.
+  // Then keep only that card's figure band: the gate trace (fig-gates) unless its block names
+  // another in data-fig. data-fig="none" hides every band on purpose; any other name with no
+  // matching figure hides it too, which is obvious.
+  (function () {
+    var name = new URLSearchParams(window.location.search).get('card') || 'home';
+    var blocks = document.querySelectorAll('[data-card]');
+    var fig = 'gates';
+    for (var i = 0; i < blocks.length; i++) {
+      var shown = blocks[i].getAttribute('data-card') === name;
+      blocks[i].hidden = !shown;
+      if (shown && blocks[i].hasAttribute('data-fig')) fig = blocks[i].getAttribute('data-fig');
+    }
+    var figs = document.querySelectorAll('.og__fig');
+    for (var j = 0; j < figs.length; j++) {
+      figs[j].hidden = figs[j].id !== 'fig-' + fig;
+    }
+  })();
+</script>
+</body>
+</html>

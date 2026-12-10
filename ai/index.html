@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How we use AI — MidasCode.AI</title>
+<meta name="description" content="Where AI sits in our systems: how learned models and agents are tested, and the failure modes we design against.">
+<link rel="canonical" href="https://midascode.ai/ai/">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08090B">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/source-serif-4-display-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MidasCode.AI">
+<meta property="og:url" content="https://midascode.ai/ai/">
+<meta property="og:title" content="How we use AI — MidasCode.AI">
+<meta property="og:description" content="Where AI sits in our systems: how learned models and agents are tested, and the failure modes we design against.">
+<meta property="og:image" content="https://midascode.ai/assets/og/og-ai.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MidasCode.AI. AI: How we use AI.">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="wordmark" href="/"><span class="logo-text">MidasCode</span><span class="logo-ai">.AI</span></a>
+    <nav aria-label="Primary">
+      <ul class="nav">
+        <li><a href="/#systems">Systems</a></li>
+        <li><a href="/method/">Method</a></li>
+        <li><a href="/portfolio/">Portfolio</a></li>
+        <li><a href="/ai/" aria-current="page">AI</a></li>
+        <li><a href="/infrastructure/">Infrastructure</a></li>
+        <li><a class="nav__cta" href="/work-with-us/">Work with us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="doc">
+  <article class="wrap grid doc__grid" aria-labelledby="doc-title">
+    <header class="doc__front">
+      <p class="doc__kicker label"><span>AI</span><span aria-hidden="true">·</span><span>v1.0</span><span aria-hidden="true">·</span><span>As of December 2026</span></p>
+      <h1 class="doc__title" id="doc-title">How we use AI</h1>
+      <p class="doc__lede">Where AI sits in our systems and how it is held to account: one burden of proof for rules and models, how learned models and agents are tested, and the failure modes we design against.</p>
+    </header>
+    <nav class="doc__toc" aria-labelledby="toc-title">
+      <div class="toc">
+        <p class="label" id="toc-title">Contents</p>
+        <ol>
+          <li><a href="#s1"><span>§1</span><span>Where AI sits</span></a></li>
+          <li><a href="#s2"><span>§2</span><span>One burden of proof</span></a></li>
+          <li><a href="#s3"><span>§3</span><span>Learned models</span></a></li>
+          <li><a href="#s4"><span>§4</span><span><span class="nw">LLM-based</span> agents</span></a></li>
+          <li><a href="#s5"><span>§5</span><span>Limits and controls</span></a></li>
+          <li><a href="#s6"><span>§6</span><span>Failure modes we design against</span></a></li>
+          <li><a href="#s7"><span>§7</span><span>AI and automation risk</span></a></li>
+        </ol>
+      </div>
+    </nav>
+
+    <section class="doc-sec" id="s1" aria-labelledby="s1-title">
+      <p class="doc-sec__num" aria-hidden="true">§1</p>
+      <h2 class="doc-sec__title" id="s1-title">Where AI sits</h2>
+      <p>We choose the model class per market and per problem: explicit rules where behaviour must be predictable and auditable; learned models where the behaviour being traded can’t be written down as rules; LLM-based agents where the useful information is unstructured and judgement over it adds something rules can’t. It can be a combination, and none of the three is the default.</p>
+      <p>Some of our systems use no AI at all, because explicit rules fit those problems. Our core algorithms are rules from end to end, running live on our own capital.</p>
+      <section class="tbl-wrap" aria-labelledby="t1-cap" tabindex="0">
+        <table class="tbl tbl--stack">
+          <caption id="t1-cap"><span class="label">Table 1</span> Rules-only systems and the five roles AI plays: what the model decides.</caption>
+          <thead><tr><th scope="col">Role of AI</th><th scope="col">What the model decides</th><th scope="col"><span class="nw">Product line</span></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">None</th><td><span class="tbl__k" aria-hidden="true">What the model decides</span>No model in the decision path</td><td><span class="tbl__k" aria-hidden="true">Product line</span><span class="nw">01 Core</span> algorithms</td></tr>
+            <tr><th scope="row">Entry signals</th><td><span class="tbl__k" aria-hidden="true">What the model decides</span>Whether and when to enter</td><td><span class="tbl__k" aria-hidden="true">Product line</span><span class="nw">02 Hybrid</span> systems</td></tr>
+            <tr><th scope="row">Trade filters and selection</th><td><span class="tbl__k" aria-hidden="true">What the model decides</span>Which of the core’s signals to take</td><td><span class="tbl__k" aria-hidden="true">Product line</span><span class="nw">02 Hybrid</span> systems</td></tr>
+            <tr><th scope="row"><span class="nw">In-trade</span> management</th><td><span class="tbl__k" aria-hidden="true">What the model decides</span>Exits and stop adjustments on an open trade</td><td><span class="tbl__k" aria-hidden="true">Product line</span><span class="nw">02 Hybrid</span> systems</td></tr>
+            <tr><th scope="row">Learned decision engine</th><td><span class="tbl__k" aria-hidden="true">What the model decides</span>Entries, exits and direction: the model is the strategy</td><td><span class="tbl__k" aria-hidden="true">Product line</span><span class="nw">03 AI-native</span> systems</td></tr>
+            <tr><th scope="row"><span class="nw">LLM-based</span> agent</th><td><span class="tbl__k" aria-hidden="true">What the model decides</span>Entries, exits and trade management, from its own analysis of its inputs</td><td><span class="tbl__k" aria-hidden="true">Product line</span><span class="nw">03 AI-native</span> systems</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
+
+    <section class="doc-sec" id="s2" aria-labelledby="s2-title">
+      <p class="doc-sec__num" aria-hidden="true">§2</p>
+      <h2 class="doc-sec__title" id="s2-title">One burden of proof</h2>
+      <aside class="note" role="note" aria-label="Notes to section 2">
+        <dl class="kv">
+          <div><dt>Gates</dt><dd>All five, in order</dd></div>
+          <div><dt>Applies to</dt><dd>Rules, models and agents</dd></div>
+          <div><dt>Validated</dt><dd>Per instrument</dd></div>
+        </dl>
+      </aside>
+      <p>Every system we trade or license, whether <span class="nw">rules-based</span>, hybrid or <span class="nw">AI-native</span>, goes through the same five gates in the same order: G1&nbsp;Research and <span class="nw">cost-realistic</span> backtest; G2&nbsp;<span class="nw">Out-of-sample</span> and robustness; G3&nbsp;Incubation on live prices; G4&nbsp;Our own capital, small size; G5&nbsp;Scale or retire. <a href="/method/">The method</a> sets out what each gate tests and what fails a system.</p>
+      <p class="callout"><span class="callout__k">No gate is skipped:</span> learned models and agents must pass every gate a rules-based system must pass, our own capital at small size included.</p>
+    </section>
+
+    <section class="doc-sec" id="s3" aria-labelledby="s3-title">
+      <p class="doc-sec__num" aria-hidden="true">§3</p>
+      <h2 class="doc-sec__title" id="s3-title">Learned models</h2>
+      <aside class="note" role="note" aria-label="Notes to section 3">
+        <dl class="kv">
+          <div><dt>Applies to</dt><dd>Learned models</dd></div>
+          <div><dt>Product lines</dt><dd><span class="nw">02 Hybrid</span> systems, <span class="nw">03 AI-native</span> systems</dd></div>
+          <div><dt>Gates</dt><dd>All five</dd></div>
+        </dl>
+      </aside>
+      <dl class="spec">
+        <div class="spec__row"><dt>What is tested</dt><dd>Out-of-sample and walk-forward results at G2, then behaviour on live prices at G3.</dd></div>
+        <div class="spec__row"><dt>What fails a system</dt><dd>Results that collapse out of sample, or live behaviour that leaves its expected range.</dd></div>
+        <div class="spec__row spec__row--mode"><dt>Failure mode caught</dt><dd>Leaked future data and model drift.</dd></div>
+      </dl>
+      <p> As with every system, live behaviour is checked against the system’s expected range for as long as it trades. </p>
+    </section>
+
+    <section class="doc-sec" id="s4" aria-labelledby="s4-title">
+      <p class="doc-sec__num" aria-hidden="true">§4</p>
+      <h2 class="doc-sec__title" id="s4-title"><span class="nw">LLM-based</span> agents</h2>
+      <aside class="note" role="note" aria-label="Notes to section 4">
+        <dl class="kv">
+          <div><dt>Applies to</dt><dd>LLM-based agents</dd></div>
+          <div><dt>Product lines</dt><dd><span class="nw">03 AI-native</span> systems</dd></div>
+          <div><dt>Gates</dt><dd>All five</dd></div>
+        </dl>
+      </aside>
+      <dl class="spec">
+        <div class="spec__row"><dt>What is tested</dt><dd>Out-of-sample and walk-forward results at G2, then decisions on live prices at G3.</dd></div>
+        <div class="spec__row"><dt>What fails a system</dt><dd>Results that collapse out of sample, or live behaviour that leaves its expected range.</dd></div>
+        <div class="spec__row spec__row--mode"><dt>Failure mode caught</dt><dd>Look-ahead through the model’s training data.</dd></div>
+      </dl>
+      <p>A language model is trained on text covering much of the history a backtest would use, so a test inside its training window can reward recall rather than judgement. Incubation on live prices at G3 is always after the model’s training cutoff.</p>
+      <div class="def">
+        <p class="def__k label" aria-hidden="true">Definition</p>
+        <p class="def__t"><b>Post-cutoff data.</b> Data dated after the training cutoff of the model version under test. It removes recall of what happened next, not what the model already knew about an instrument, a company or a central bank.</p>
+      </div>
+      <p>What the model already knew still shapes how it reads new inputs. <a href="https://arxiv.org/abs/2309.17322" rel="noopener noreferrer">Glasserman and Lin (2023)</a> call this a distraction effect: in a study of trading signals from news headlines, they found evidence that it outweighed look-ahead bias inside the model’s training window, and noted that it remains possible after the cutoff. </p>
+      <p> Like every system, an agent is validated per instrument; we don’t assume an edge transfers until testing says it does.</p>
+    </section>
+
+    <section class="doc-sec" id="s5" aria-labelledby="s5-title">
+      <p class="doc-sec__num" aria-hidden="true">§5</p>
+      <h2 class="doc-sec__title" id="s5-title">Limits and controls</h2>
+      <p>Our learned decision engines and LLM-based agents are built to analyse, decide and manage trades under defined risk limits.</p>
+      <p>In a well-built book the rule is the same as for one system: models estimate, code enforces and people own the limits. A model’s or an agent’s orders should count against the same account limits as every other system’s, and only a named person should be able to raise a limit (<a class="nw" href="/portfolio/#s2">Portfolio §2</a>).</p>
+      <p>See also <a class="nw" href="/infrastructure/#s5">Infrastructure §5, Risk controls</a>, and <a class="nw" href="/method/#s6">Method §6, Live controls</a>.</p>
+    </section>
+
+    <section class="doc-sec" id="s6" aria-labelledby="s6-title">
+      <p class="doc-sec__num" aria-hidden="true">§6</p>
+      <h2 class="doc-sec__title" id="s6-title">Failure modes we design against</h2>
+      <p>Most of these are not specific to AI: a rules-based system can overfit, meet a new regime or read future data too.</p>
+      <section class="tbl-wrap" aria-labelledby="t2-cap" tabindex="0">
+        <table class="tbl tbl--stack">
+          <caption id="t2-cap"><span class="label">Table 2</span> Failure modes, what each looks like, and how we test for it or contain it.</caption>
+          <thead><tr><th scope="col">Failure mode</th><th scope="col">What it looks like</th><th scope="col">How we test for it or contain it</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Overfitting</th><td><span class="tbl__k" aria-hidden="true">What it looks like</span>Results that fade on new data after too much tuning of rules, parameters or prompts.</td><td><span class="tbl__k" aria-hidden="true">How we test for it or contain it</span>G2 <span class="nw">out-of-sample</span>, <span class="nw">walk-forward</span> and robustness tests.</td></tr>
+            <tr><th scope="row">Regime change</th><td><span class="tbl__k" aria-hidden="true">What it looks like</span>Volatility, liquidity, correlations or policy shift, and an edge stops holding. Correlations between systems can rise together, so a book can lose on several systems at once.</td><td><span class="tbl__k" aria-hidden="true">How we test for it or contain it</span>G2 <span class="nw">walk-forward</span> tests across periods; the G5 expected range. Each applies to one system at a time.</td></tr>
+            <tr><th scope="row">Leaked future data (<span class="nw">look-ahead</span>)</th><td><span class="tbl__k" aria-hidden="true">What it looks like</span>A rule reading a bar’s close before it closes; a feature or label built from later data; a model that already knows the test period.</td><td><span class="tbl__k" aria-hidden="true">How we test for it or contain it</span>G3, where nothing can see the future.</td></tr>
+            <tr><th scope="row">Gap between backtest and live</th><td><span class="tbl__k" aria-hidden="true">What it looks like</span>Fills, spreads and slippage that differ from the simulation.</td><td><span class="tbl__k" aria-hidden="true">How we test for it or contain it</span>Realistic costs at G1; incubation on live prices at G3; real money and real fills at G4.</td></tr>
+            <tr><th scope="row">Unpredictable or malformed outputs</th><td><span class="tbl__k" aria-hidden="true">What it looks like</span>A coding error that sends an unintended order; a model output in the wrong format or range, or a different decision on identical inputs.</td><td><span class="tbl__k" aria-hidden="true">How we test for it or contain it</span>G3 incubation on live prices.</td></tr>
+            <tr><th scope="row">Slow responses at execution time</th><td><span class="tbl__k" aria-hidden="true">What it looks like</span>A delayed data feed or order route; a model call that times out, or answers after the price has moved.</td><td><span class="tbl__k" aria-hidden="true">How we test for it or contain it</span>Incubation on live prices at G3; real fills at G4.</td></tr>
+            <tr><th scope="row">Acting outside its remit</th><td><span class="tbl__k" aria-hidden="true">What it looks like</span>A system trading an instrument it was not validated for.</td><td><span class="tbl__k" aria-hidden="true">How we test for it or contain it</span>Validation per instrument.</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
+
+    <section class="doc-sec" id="s7" aria-labelledby="s7-title">
+      <p class="doc-sec__num" aria-hidden="true">§7</p>
+      <h2 class="doc-sec__title" id="s7-title">AI and automation risk</h2>
+      <p>These controls reduce risk; they do not remove it. Model risk applies to rules, learned models and agents alike: each is a simplification built from the past, and markets can behave in ways it has never seen. Data can be late, wrong or revised, and servers, connections, trading platforms and model providers can fail. Backtests have inherent limits: simulated costs and fills are estimates, and a test covers only conditions that have already happened. A system that has passed every gate can still lose money. The full risk disclosure is in <a class="nw" href="/legal/#risk">Legal &amp; disclosures</a>.</p>
+    </section>
+
+    <section class="doc-sec" id="further-reading" aria-labelledby="reading-title">
+      <h2 class="doc-sec__title" id="reading-title">Further reading</h2>
+      <ul class="index">
+        <li class="index__row"><h3 class="index__t"><a href="/method/">Method</a></h3><p class="index__d">Five gates, what each one tests, and what fails a system.</p><p class="index__p" aria-hidden="true">/method/ <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></li>
+        <li class="index__row"><h3 class="index__t"><a href="/portfolio/">Portfolio</a></h3><p class="index__d">How systems that trade together are constructed, managed within limits and monitored as one book, and what we can build for accounts you run.</p><p class="index__p" aria-hidden="true">/portfolio/ <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></li>
+        <li class="index__row"><h3 class="index__t"><a href="/infrastructure/">Infrastructure</a></h3><p class="index__d">Execution, data, monitoring and risk controls: the stack our systems run on.</p><p class="index__p" aria-hidden="true">/infrastructure/ <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></li>
+        <li class="index__row"><h3 class="index__t"><a href="/work-with-us/">Work with us</a></h3><p class="index__d">Three ways to work with us, and what we share privately.</p><p class="index__p" aria-hidden="true">/work-with-us/ <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></li>
+      </ul>
+    </section>
+
+    <section class="doc-sec" id="history" aria-labelledby="history-title">
+      <h2 class="doc-sec__title" id="history-title">Document history</h2>
+      <section class="tbl-wrap" aria-labelledby="t3-cap" tabindex="0">
+        <table class="tbl">
+          <caption id="t3-cap"><span class="label">Table 3</span> Versions of this document, <span class="nw">newest first.</span></caption>
+          <thead><tr><th scope="col">Version</th><th scope="col">Date</th><th scope="col">Change</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">v1.0</th><td>December 2026</td><td>First publication</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="tb">
+      <div class="tb__cell tb__brand">
+        <a class="wordmark" href="/"><span class="logo-text">MidasCode</span><span class="logo-ai">.AI</span></a>
+        <p class="tb__tag">Systematic trading technology: <span class="nw">rules-based</span>, hybrid and <span class="nw">AI-native</span> systems, and the infrastructure they run on.</p>
+      </div>
+      <nav class="tb__cell tb__nav" aria-labelledby="footer-pages">
+        <p class="label" id="footer-pages">Pages</p>
+        <ul>
+          <li><a href="/#systems">Systems</a></li><li><a href="/method/">Method</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/ai/">AI</a></li>
+          <li><a href="/infrastructure/">Infrastructure</a></li><li><a href="/work-with-us/">Work with us</a></li>
+          <li><a href="/compounding-bench/">Compounding Bench</a></li><li><a href="/diversification-bench/">Diversification Bench</a></li>
+        </ul>
+      </nav>
+      <div class="tb__cell tb__channels">
+        <p class="label">Official channels</p>
+        <p class="tb__text">Our website and email use only two domains: midascode.ai and midascode.io.</p>
+        <p class="tb__text"><a href="mailto:hello@midascode.ai">hello@midascode.ai</a></p>
+      </div>
+      <div class="tb__cell tb__risk">
+        <p class="label">Risk</p>
+        <p class="tb__text">Trading FX, gold and precious metals, equity indices, equities, commodities, digital assets and other instruments carries substantial risk of loss, can involve leverage, and is not suitable for everyone. Automated and <span class="nw">AI-driven</span> systems add model, data and technology risk, and backtested results have inherent limits. Past performance, including any track record we share privately, is not indicative of future results. Nothing on this site is investment advice, a solicitation, or an offer to manage funds.</p>
+      </div>
+      <div class="tb__cell tb__meta">
+        <p>© <span id="copyright-year">2026</span> MidasCode.AI</p>
+        <p><a href="/legal/">Legal &amp; disclosures</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

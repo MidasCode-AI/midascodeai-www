@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How systems trade as one book — Portfolio — MidasCode.AI</title>
+<meta name="description" content="How a portfolio of trading systems is constructed, managed within limits and monitored as one book, and what we can build for accounts you run.">
+<link rel="canonical" href="https://midascode.ai/portfolio/">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08090B">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/source-serif-4-display-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MidasCode.AI">
+<meta property="og:url" content="https://midascode.ai/portfolio/">
+<meta property="og:title" content="How systems trade as one book — Portfolio — MidasCode.AI">
+<meta property="og:description" content="How a portfolio of trading systems is constructed, managed within limits and monitored as one book, and what we can build for accounts you run.">
+<meta property="og:image" content="https://midascode.ai/assets/og/og-portfolio.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MidasCode.AI. Portfolio: How systems trade as one book.">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="wordmark" href="/"><span class="logo-text">MidasCode</span><span class="logo-ai">.AI</span></a>
+    <nav aria-label="Primary">
+      <ul class="nav">
+        <li><a href="/#systems">Systems</a></li>
+        <li><a href="/method/">Method</a></li>
+        <li><a href="/portfolio/" aria-current="page">Portfolio</a></li>
+        <li><a href="/ai/">AI</a></li>
+        <li><a href="/infrastructure/">Infrastructure</a></li>
+        <li><a class="nav__cta" href="/work-with-us/">Work with us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="doc">
+  <article class="wrap grid doc__grid" aria-labelledby="doc-title">
+    <header class="doc__front">
+      <p class="doc__kicker label"><span>Portfolio</span><span aria-hidden="true">·</span><span>v1.0</span><span aria-hidden="true">·</span><span>As of December 2026</span></p>
+      <h1 class="doc__title" id="doc-title">How systems trade as one book</h1>
+      <p class="doc__lede">When several trading systems run together, the risk that matters is the whole portfolio’s, not each system’s on its own. This page sets out, in brief, how such a portfolio is constructed, managed within limits and monitored, and what we can build for accounts you run.</p>
+      <p class="callout"><span class="callout__k">Scope:</span> a portfolio, here, is a set of trading systems run together, never money managed for someone else. We do not allocate, size or rebalance capital on anyone’s behalf, and nothing here is investment advice, a solicitation or an offer to manage funds. The page shows no result, track record or risk figure of any real system or portfolio. §1, §2 and §5 are general method; §3 describes our own software, and §4 what we can build for you.</p>
+    </header>
+    <nav class="doc__toc" aria-labelledby="toc-title">
+      <div class="toc">
+        <p class="label" id="toc-title">Contents</p>
+        <ol>
+          <li><a href="#s1"><span>§1</span><span>Constructing a portfolio</span></a></li>
+          <li><a href="#s2"><span>§2</span><span>Managing it within limits</span></a></li>
+          <li><a href="#s3"><span>§3</span><span>Monitoring it</span></a></li>
+          <li><a href="#s4"><span>§4</span><span>Building this for accounts you run</span></a></li>
+          <li><a href="#s5"><span>§5</span><span>Where it can fail</span></a></li>
+        </ol>
+      </div>
+    </nav>
+
+    <section class="doc-sec" id="s1" aria-labelledby="s1-title">
+      <p class="doc-sec__num" aria-hidden="true">§1</p>
+      <h2 class="doc-sec__title" id="s1-title">Constructing a portfolio</h2>
+      <aside class="note" role="note" aria-label="Notes to section 1">
+        <dl class="kv">
+          <div><dt>Sized by</dt><dd>Risk, not capital</dd></div>
+          <div><dt>Baselines</dt><dd>Equal capital, equal risk</dd></div>
+          <div><dt>Combined backtest</dt><dd>A ceiling</dd></div>
+        </dl>
+      </aside>
+      <p>Equal capital is not equal risk. Give four hypothetical systems the same capital, with yearly volatility of 5%, 10%, 15% and 20% and a correlation of 0.2 between each pair, and the most volatile carries 47% of the portfolio’s risk, the calmest 6%. So each system should be sized by risk: it is given a share of the portfolio’s risk before it trades, and its size follows from that share.</p>
+      <p>Many instruments can be a few bets. Systems on different instruments can depend on one driver, such as the US dollar, gold or equity indices, and lose together when it moves. Each system should be mapped to the drivers it depends on, and each driver’s share of the risk capped.</p>
+      <p>Correlations measured in calm markets understate those in a sell-off. Across assets they tend to rise when markets fall, so diversification can vanish when it is needed most (Page and Panariello, 2018). A portfolio should therefore be tested with correlations pushed towards 1 (§2), not only with the ones it measured. How correlation changes a portfolio’s risk can be tried on inputs of your own in the <a class="nw" href="/diversification-bench/">Diversification Bench</a>.</p>
+      <p>Simple rules are hard to beat out of sample (DeMiguel, Garlappi and Uppal, 2009). Forecasts of each system’s results should stay out of sizing, and a cleverer method should size a portfolio only after beating equal capital and equal risk on data it was not fitted to. The Kelly size, which maximises long-run growth only when its inputs are right, is a ceiling, never a target: past it, more risk only slows growth.</p>
+      <p>A new system should be judged by what it adds to the portfolio, not on its own, and should reach its full size in steps; <a href="/method/#s4">Method §4 and §5</a> set out how a system earns our own capital. A combined backtest of systems chosen on the same history flatters the mix, so it is a ceiling, never an expectation.</p>
+    </section>
+
+    <section class="doc-sec" id="s2" aria-labelledby="s2-title">
+      <p class="doc-sec__num" aria-hidden="true">§2</p>
+      <h2 class="doc-sec__title" id="s2-title">Managing it within limits</h2>
+      <aside class="note" role="note" aria-label="Notes to section 2">
+        <dl class="kv">
+          <div><dt>Limits</dt><dd>System, account, portfolio</dd></div>
+          <div><dt>Loss ladders</dt><dd>Fixed before trading</dd></div>
+          <div><dt>Raising a limit</dt><dd>A named person, in writing</dd></div>
+        </dl>
+      </aside>
+      <p>Every system can be inside its own limits while the portfolio as a whole is not, so limits should act at every level: each system, each account and the whole portfolio.</p>
+      <p>A loss ladder fixes, before a system trades, the loss from its peak at which its risk is cut, the deeper loss at which it is halted, and how long it may stay below its peak before a person reviews it (Fig. 1). A ladder should never be widened to fit a loss already under way, and the portfolio should have a ladder of its own.</p>
+      <figure class="doc-fig" aria-labelledby="fig1-cap">
+        <svg class="fig fig-doc" height="188" role="img" aria-labelledby="f1-t f1-d" focusable="false">
+          <title id="f1-t">Loss ladder</title>
+          <desc id="f1-d">Two schematic rulers with no values. Along the loss from peak, a system’s risk is first cut, then the system is halted. Along the time below peak, a person reviews it after a set time.</desc>
+          <text class="tm" x="56" y="16">LOSS FROM PEAK</text>
+          <line class="tk" x1="56" x2="100%" y1="36" y2="36"/><line class="hatch" x1="76%" x2="100%" y1="36" y2="36"/>
+          <svg x="100%" overflow="visible"><path class="dim" d="M-6 32L0 36L-6 40"/></svg>
+          <line class="tk tk-dec" x1="56" x2="56" y1="28" y2="44"/><line class="tk tk-dec" x1="42%" x2="42%" y1="28" y2="44"/><line class="tk tk-dec" x1="76%" x2="76%" y1="28" y2="44"/>
+          <text class="tm tm-2" x="56" y="64">PEAK</text>
+          <text class="tm tm-1" x="42%" y="64" text-anchor="middle">CUT</text><text class="tm" x="42%" y="80" text-anchor="middle">RISK REDUCED</text>
+          <text class="tm tm-1" x="76%" y="64" text-anchor="middle">HALT</text><text class="tm" x="76%" y="80" text-anchor="middle">NO NEW ORDERS</text>
+          <text class="tm" x="56" y="116">TIME BELOW PEAK</text>
+          <line class="tk" x1="56" x2="100%" y1="136" y2="136"/>
+          <svg x="100%" overflow="visible"><path class="dim" d="M-6 132L0 136L-6 140"/></svg>
+          <line class="tk tk-dec" x1="56" x2="56" y1="128" y2="144"/><line class="tk tk-dec" x1="60%" x2="60%" y1="128" y2="144"/>
+          <text class="tm tm-2" x="56" y="164">PEAK</text>
+          <text class="tm tm-1" x="60%" y="164" text-anchor="middle">REVIEW</text>
+          <text class="tm" x="60%" y="180" text-anchor="middle">BY A PERSON</text>
+        </svg>
+        <ol class="vt-list vt-list--sub" aria-labelledby="f1-t">
+          <li class="vt" aria-hidden="true">
+            <svg class="fig vt__band" height="28" focusable="false"><text class="tm" x="88" y="16">LOSS FROM PEAK</text></svg>
+          </li>
+          <li class="vt">
+            <svg class="fig vt__rail" aria-hidden="true" focusable="false"><line class="tk" x1="20" x2="20" y1="12" y2="100%"/><line class="tk tk-dec" x1="8" x2="32" y1="12" y2="12"/></svg>
+            <p class="vt__text"><span class="vt__name">Peak</span></p>
+          </li>
+          <li class="vt">
+            <svg class="fig vt__rail" aria-hidden="true" focusable="false"><line class="tk" x1="20" x2="20" y1="0" y2="100%"/><line class="tk tk-dec" x1="8" x2="32" y1="12" y2="12"/></svg>
+            <p class="vt__text"><span class="vt__name">Cut: risk reduced</span></p>
+          </li>
+          <li class="vt">
+            <svg class="fig vt__rail" aria-hidden="true" focusable="false"><line class="tk" x1="20" x2="20" y1="0" y2="12"/><line class="tk tk-dec" x1="8" x2="32" y1="12" y2="12"/></svg>
+            <p class="vt__text"><span class="vt__name">Halt: no new orders</span></p>
+          </li>
+          <li class="vt" aria-hidden="true">
+            <svg class="fig vt__band" height="28" focusable="false"><text class="tm" x="88" y="16">TIME BELOW PEAK</text></svg>
+          </li>
+          <li class="vt">
+            <svg class="fig vt__rail" aria-hidden="true" focusable="false"><line class="tk tk-dec" x1="8" x2="32" y1="12" y2="12"/></svg>
+            <p class="vt__text"><span class="vt__name">Review by a person, after a set time below peak</span></p>
+          </li>
+        </ol>
+        <figcaption class="cap" id="fig1-cap"><span class="fig-num">Fig. 1</span><span class="fig-text"><span class="fig-title">Loss ladder.</span> Levels fixed before a system trades: as the loss from peak deepens, its risk is cut, then it is halted; after a set time below peak, a person reviews it. Schematic, with no values.</span></figcaption>
+      </figure>
+      <p>Systems on one account share its margin. One system’s loss uses margin the others rely on, and a broker’s stop-out closes positions across all of them, whatever their own limits say.</p>
+      <p>Stress tests apply bad days to today’s positions: prices gapping through stops, spreads several times wider, correlations pushed towards 1, an outage at a broker or data provider, and several of these at once. Each measures the loss, the margin left and the distance to the broker’s stop-out. A system should join the portfolio, or grow in it, only if the portfolio still passes, and a stress test covers only the scenarios someone thought of.</p>
+      <p>Models estimate, code enforces and people own the limits, whether a system is rules-based, hybrid or <span class="nw">AI-native</span>. Anyone should be able to cut risk or halt a system, but raising a limit should take a named person and a written reason, and a limit written only into an AI model’s instructions does not count as one. Kill switches should sit outside what they stop: halting blocks new orders, and closing positions is a separate step that confirms each one has closed. <a class="nw" href="/method/#s6">Method §6</a> lists the controls on systems that trade our own capital.</p>
+    </section>
+
+    <section class="doc-sec" id="s3" aria-labelledby="s3-title">
+      <p class="doc-sec__num" aria-hidden="true">§3</p>
+      <h2 class="doc-sec__title" id="s3-title">Monitoring it</h2>
+      <aside class="note" role="note" aria-label="Notes to section 3">
+        <dl class="kv">
+          <div><dt>Access</dt><dd>Read only</dd></div>
+          <div><dt>Each system</dt><dd>Against its backtest</dd></div>
+          <div><dt>Thin data</dt><dd>Shown, with a warning</dd></div>
+        </dl>
+      </aside>
+      <p>Our own analytics software, Midas Ledger, monitors each system on its own and all of them as one portfolio, across accounts and brokers. It reads every account with a login that cannot trade, refuses a login that can, and never sends an order. Money in different currencies is never added together.</p>
+      <p>Each system is compared with the backtest it was chosen from, trade by trade, in units of the risk each trade took, with the backtest’s costs matched to those paid live. A backtest is accepted only when its trades reproduce the testing software’s own totals. It was chosen because it looked good on past data, so it is treated as a ceiling, not a forecast.</p>
+      <p>Ranges drawn from thousands of simulated paths then give each system a status: “too early”, “can’t tell yet”, “edge confirmed”, “worse than backtest”, or “drawdown beyond expectation”. “Worse than backtest” is common after selection and is not by itself a reason to stop. Until a system has 30 live trades its status stays “too early”, with an early reading beside it that claims no status, and ranges drawn from a short backtest are shown only as a preview. Figures that rest on thin data are shown with their range and a warning rather than hidden.</p>
+      <p>For the portfolio as a whole it shows:</p>
+      <dl class="spec spec--after-lead">
+        <div class="spec__row"><dt>Combined result</dt><dd>The portfolio’s result and drawdown over time, and each system’s part in its worst drawdown.</dd></div>
+        <div class="spec__row"><dt>Correlation</dt><dd>How closely each pair of systems moves together, with the uncertainty of each estimate, marked when the pair has traded fewer than 30 days side by side.</dd></div>
+        <div class="spec__row"><dt>Exposure</dt><dd>What is open on each market at the same time, longs and shorts apart.</dd></div>
+        <div class="spec__row"><dt>Two views</dt><dd>The portfolio as traded, and with every system at equal risk.</dd></div>
+        <div class="spec__row"><dt>Against the backtests</dt><dd>The portfolio against the range its systems’ combined backtest implies, again as a ceiling.</dd></div>
+        <div class="spec__row"><dt>Reconciliation</dt><dd>For each account, how the portfolio’s figures add up to the account’s own.</dd></div>
+      </dl>
+      <p>It also shows what today’s position sizes risk: how often a month would reach a set target, and the chance of reaching a set goal before a set loss. Each is worked out as if the live edge were all, half, a quarter or none of the backtest’s, and today’s size is set against the Kelly size. Any system can be left out to see the portfolio without it.</p>
+    </section>
+
+    <section class="doc-sec" id="s4" aria-labelledby="s4-title">
+      <p class="doc-sec__num" aria-hidden="true">§4</p>
+      <h2 class="doc-sec__title" id="s4-title">Building this for accounts you run</h2>
+      <p>We can build this for accounts you run: a portfolio and risk layer that measures and limits your systems as one portfolio, and monitoring of the kind §3 describes, configured to your systems, brokers and limits, with every number set by you. It runs on your own accounts and on servers you control, and at handover you receive the documentation, runbooks and every credential.</p>
+      <p>We hold no access that can place, change or cancel your orders, while we build, install or support the work or after handover. We never trade a client’s account, and we hold no client money.</p>
+      <p>This is engineering work, one of the three ways to work with MidasCode.AI, and it starts with an email to <a href="mailto:hello@midascode.ai?subject=MidasCode.AI%20%E2%80%94%20Engineer%20your%20infrastructure">hello@midascode.ai</a>. Licensing a system is a separate engagement, described in <a class="nw" href="/work-with-us/#license">Work with us</a>.</p>
+    </section>
+
+    <section class="doc-sec" id="s5" aria-labelledby="s5-title">
+      <p class="doc-sec__num" aria-hidden="true">§5</p>
+      <h2 class="doc-sec__title" id="s5-title">Where it can fail</h2>
+      <p>Every control on this page can fail:</p>
+      <dl class="spec spec--after-lead">
+        <div class="spec__row"><dt>Correlations rise together</dt><dd>Systems that looked independent lose at once, and the portfolio loses more than its calm estimates implied.</dd></div>
+        <div class="spec__row"><dt>A hidden shared driver</dt><dd>Systems on different instruments depend on one driver nobody mapped, and fall together when it moves.</dd></div>
+        <div class="spec__row"><dt>Gaps and thin markets</dt><dd>A stop fills beyond its level, spreads widen, and orders fill late, partly or not at all.</dd></div>
+        <div class="spec__row"><dt>A model or rule is wrong</dt><dd>Sizing, estimates or signals mislead, whether they come from rules or from AI.</dd></div>
+        <div class="spec__row"><dt>A provider fails</dt><dd>A broker, exchange or data provider fails, and positions cannot be managed, or money held there is frozen or lost.</dd></div>
+        <div class="spec__row"><dt>AI systems act alike</dt><dd>Systems built on similar models or data take the same side in a sell-off (Bank of England, 2025).</dd></div>
+      </dl>
+      <p>These controls reduce some losses; they cannot prevent them. A portfolio that passes every stress test can still lose money, and a control can fail together with the system it protects.</p>
+    </section>
+
+    <section class="doc-sec" id="private" aria-labelledby="private-title">
+      <h2 class="doc-sec__title" id="private-title">What stays private</h2>
+      <p>This page publishes no value, limit, result or stress outcome for any real portfolio or system, and no figure or screen from our own software. What we share privately after contact, system by system, is listed in <a class="nw" href="/work-with-us/#table-1">Work with us, Table 1</a>.</p>
+    </section>
+
+    <section class="doc-sec" id="further-reading" aria-labelledby="reading-title">
+      <h2 class="doc-sec__title" id="reading-title">Further reading</h2>
+      <ul class="index">
+        <li class="index__row"><h3 class="index__t"><a href="/method/">Method</a></h3><p class="index__d">Five gates, what each one tests, and what fails a system.</p><p class="index__p" aria-hidden="true">/method/ <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></li>
+        <li class="index__row"><h3 class="index__t"><a href="/ai/">How we use AI</a></h3><p class="index__d">One burden of proof for rules and models, how learned models and agents are tested, and the failure modes we design against.</p><p class="index__p" aria-hidden="true">/ai/ <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></li>
+        <li class="index__row"><h3 class="index__t"><a href="/infrastructure/">Infrastructure</a></h3><p class="index__d">Execution, data, monitoring and risk controls: the stack our systems run on.</p><p class="index__p" aria-hidden="true">/infrastructure/ <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></li>
+        <li class="index__row"><h3 class="index__t"><a href="/work-with-us/">Work with us</a></h3><p class="index__d">Three ways to work with us, and what we share privately.</p><p class="index__p" aria-hidden="true">/work-with-us/ <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></li>
+        <li class="index__row"><h3 class="index__t"><a href="/diversification-bench/">Diversification Bench</a></h3><p class="index__d">Book volatility, the diversification ratio and the effective number of independent systems, calm and stressed, on inputs you enter.</p><p class="index__p" aria-hidden="true">/diversification-bench/ <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></li>
+      </ul>
+    </section>
+
+    <section class="doc-sec" id="history" aria-labelledby="history-title">
+      <h2 class="doc-sec__title" id="history-title">Document history</h2>
+      <section class="tbl-wrap" aria-labelledby="t1-cap" tabindex="0">
+        <table class="tbl">
+          <caption id="t1-cap"><span class="label">Table 1</span> Versions of this document, <span class="nw">newest first.</span></caption>
+          <thead><tr><th scope="col">Version</th><th scope="col">Date</th><th scope="col">Change</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">v1.0</th><td>December 2026</td><td>First publication</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="tb">
+      <div class="tb__cell tb__brand">
+        <a class="wordmark" href="/"><span class="logo-text">MidasCode</span><span class="logo-ai">.AI</span></a>
+        <p class="tb__tag">Systematic trading technology: <span class="nw">rules-based</span>, hybrid and <span class="nw">AI-native</span> systems, and the infrastructure they run on.</p>
+      </div>
+      <nav class="tb__cell tb__nav" aria-labelledby="footer-pages">
+        <p class="label" id="footer-pages">Pages</p>
+        <ul>
+          <li><a href="/#systems">Systems</a></li><li><a href="/method/">Method</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/ai/">AI</a></li>
+          <li><a href="/infrastructure/">Infrastructure</a></li><li><a href="/work-with-us/">Work with us</a></li>
+          <li><a href="/compounding-bench/">Compounding Bench</a></li><li><a href="/diversification-bench/">Diversification Bench</a></li>
+        </ul>
+      </nav>
+      <div class="tb__cell tb__channels">
+        <p class="label">Official channels</p>
+        <p class="tb__text">Our website and email use only two domains: midascode.ai and midascode.io.</p>
+        <p class="tb__text"><a href="mailto:hello@midascode.ai">hello@midascode.ai</a></p>
+      </div>
+      <div class="tb__cell tb__risk">
+        <p class="label">Risk</p>
+        <p class="tb__text">Trading FX, gold and precious metals, equity indices, equities, commodities, digital assets and other instruments carries substantial risk of loss, can involve leverage, and is not suitable for everyone. Automated and <span class="nw">AI-driven</span> systems add model, data and technology risk, and backtested results have inherent limits. Past performance, including any track record we share privately, is not indicative of future results. Nothing on this site is investment advice, a solicitation, or an offer to manage funds.</p>
+      </div>
+      <div class="tb__cell tb__meta">
+        <p>© <span id="copyright-year">2026</span> MidasCode.AI</p>
+        <p><a href="/legal/">Legal &amp; disclosures</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

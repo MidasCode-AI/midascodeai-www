@@ -22,3 +22,15 @@ Thumbs.db
 # Build files (if you add a build process later)
 dist/
 build/
+
+# Python bytecode (scripts/)
+__pycache__/
+*.pyc
+
+# Local Jekyll builds, if anyone runs one (GitHub Pages builds the site itself)
+_site/
+.jekyll-cache/
+.jekyll-metadata
+
+# Local state of the preview's answer page (answers and notes): never committed
+/.review/

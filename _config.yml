@@ -1,0 +1,29 @@
+# Publish settings for midascode.ai
+#
+# GitHub Pages builds this repository with its default Jekyll. No file on the
+# site has front matter, so Jekyll copies every file exactly as it is: these
+# settings only decide WHICH files are published, never how a page looks.
+# Keep it that way: no theme ("theme: null" at the end), no plugins, no front matter in any file.
+#
+# Not published:
+#   - anything whose name starts with "_" or "." (Jekyll skips those by
+#     default): _config.yml, _partials/, _og/, .git/, .gitignore ...
+#   - the paths listed under "exclude" below.
+# Published although its name starts with ".":
+#   - .well-known/ (for /.well-known/security.txt), listed under "include".
+#
+# scripts/sitelib.py applies the same rules, so scripts/preview.py serves, and
+# scripts/check.sh checks, exactly what GitHub Pages will publish. Change both
+# together; scripts/check.sh fails if they differ.
+
+exclude:
+  - README.md
+  - deploy.sh
+  - scripts/
+
+include:
+  - .well-known
+
+# GitHub Pages applies its default theme (jekyll-theme-primer) unless this says null,
+# and that theme would publish its stylesheet as /assets/css/style.css.
+theme: null

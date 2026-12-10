@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a system earns our own capital — Method — MidasCode.AI</title>
+<meta name="description" content="Five gates, in order. Each gate states what is tested, what fails a system, and the failure mode it exists to catch.">
+<link rel="canonical" href="https://midascode.ai/method/">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08090B">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/source-serif-4-display-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MidasCode.AI">
+<meta property="og:url" content="https://midascode.ai/method/">
+<meta property="og:title" content="How a system earns our own capital — Method — MidasCode.AI">
+<meta property="og:description" content="Five gates, in order. Each gate states what is tested, what fails a system, and the failure mode it exists to catch.">
+<meta property="og:image" content="https://midascode.ai/assets/og/og-method.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MidasCode.AI. Method: How a system earns our own capital.">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="wordmark" href="/"><span class="logo-text">MidasCode</span><span class="logo-ai">.AI</span></a>
+    <nav aria-label="Primary">
+      <ul class="nav">
+        <li><a href="/#systems">Systems</a></li>
+        <li><a href="/method/" aria-current="page">Method</a></li>
+        <li><a href="/portfolio/">Portfolio</a></li>
+        <li><a href="/ai/">AI</a></li>
+        <li><a href="/infrastructure/">Infrastructure</a></li>
+        <li><a class="nav__cta" href="/work-with-us/">Work with us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="doc">
+  <article class="wrap grid doc__grid" aria-labelledby="doc-title">
+    <header class="doc__front">
+      <p class="doc__kicker label"><span>Method</span><span aria-hidden="true">·</span><span>v1.0</span><span aria-hidden="true">·</span><span>As of December 2026</span></p>
+      <h1 class="doc__title" id="doc-title">How a system earns our own capital</h1>
+      <p class="doc__lede">Five gates, in order, for every system we trade or license. Each gate states what is tested, what fails a system, and the failure mode it exists to catch.</p>
+    </header>
+    <nav class="doc__toc" aria-labelledby="toc-title">
+      <div class="toc">
+        <p class="label" id="toc-title">Contents</p>
+        <ol>
+          <li><a href="#s1"><span>§1</span><span>Research and <span class="nw">cost-realistic</span> backtest</span></a></li>
+          <li><a href="#s2"><span>§2</span><span><span class="nw">Out-of-sample</span> and robustness</span></a></li>
+          <li><a href="#s3"><span>§3</span><span>Incubation on live prices</span></a></li>
+          <li><a href="#s4"><span>§4</span><span>Our own capital, small size</span></a></li>
+          <li><a href="#s5"><span>§5</span><span>Scale or retire</span></a></li>
+          <li><a href="#s6"><span>§6</span><span>Live controls</span></a></li>
+        </ol>
+      </div>
+    </nav>
+    <figure class="doc__fig doc-fig" aria-labelledby="fig1-cap">
+      <svg class="fig fig-doc" height="164" role="img" aria-labelledby="f1c-t f1c-d" focusable="false">
+  <title id="f1c-t">The gate sequence</title>
+  <desc id="f1c-d">The five gates, G1 to G5, in order. G1 to G3 put no capital at risk. Own-capital live trading begins between G3 and G4. At G5 a system scales or retires.</desc>
+  <text class="tm" x="14%" y="16">NO CAPITAL AT RISK</text>
+  <line class="dim" x1="14%" x2="56%" y1="28" y2="28"/>
+  <line class="dim" x1="14%" x2="14%" y1="23" y2="33"/><line class="dim" x1="56%" x2="56%" y1="23" y2="33"/>
+  <text class="tm tm-au" x="60%" y="16">OWN-CAPITAL LIVE TRADING</text>
+  <line class="dim" x1="60%" x2="100%" y1="28" y2="28"/><line class="dim" x1="60%" x2="60%" y1="23" y2="33"/>
+  <svg x="100%" overflow="visible"><path class="dim" d="M-6 24L0 28L-6 32"/></svg>
+  <svg x="58%" overflow="visible"><path class="au-f" d="M-6 20H6L0 28Z"/><line class="au" x1="0" x2="0" y1="28" y2="152"/></svg>
+  <line class="tk" x1="14%" x2="14%" y1="44" y2="152"/><line class="tk" x1="30%" x2="30%" y1="44" y2="152"/><line class="tk" x1="46%" x2="46%" y1="44" y2="152"/><line class="tk" x1="66%" x2="66%" y1="44" y2="152"/><line class="tk" x1="82%" x2="82%" y1="44" y2="152"/>
+  <text class="tm tm-2" x="14%" dx="10" y="62">G1</text><text class="tm tm-2" x="30%" dx="10" y="62">G2</text><text class="tm tm-2" x="46%" dx="10" y="62">G3</text><text class="tm tm-2" x="66%" dx="10" y="62">G4</text><text class="tm tm-2" x="82%" dx="10" y="62">G5</text>
+  <g><text class="tm tm-r" x="0" y="104">RULES</text><text class="tm tm-a" x="0" y="136">AI</text></g>
+  <g class="draw">
+    <line class="ln ln-r dash" x1="56" x2="58%" y1="100" y2="100"/><line class="ln ln-a dash" x1="56" x2="58%" y1="132" y2="132"/>
+    <line class="ln ln-r" x1="58%" x2="100%" y1="100" y2="100"/><line class="ln ln-a" x1="58%" x2="100%" y1="132" y2="132"/>
+    <svg x="100%" overflow="visible"><path class="ln ln-r" d="M-6 96L0 100L-6 104"/><path class="ln ln-a" d="M-6 128L0 132L-6 136"/></svg>
+    <svg x="82%" overflow="visible"><path class="ln ln-r" d="M8 100Q20 100 20 88V80M14 80H26"/><path class="ln ln-a" d="M8 132Q20 132 20 144V152M14 152H26"/></svg>
+    <g transform="translate(-4 0)">
+      <rect class="nd nd-r" x="14%" y="96" width="8" height="8"/><rect class="nd nd-a" x="14%" y="128" width="8" height="8"/>
+      <rect class="nd nd-r" x="30%" y="96" width="8" height="8"/><rect class="nd nd-a" x="30%" y="128" width="8" height="8"/>
+      <rect class="nd nd-r" x="46%" y="96" width="8" height="8"/><rect class="nd nd-a" x="46%" y="128" width="8" height="8"/>
+      <rect class="nd nd-r live" x="66%" y="96" width="8" height="8"/><rect class="nd nd-a live" x="66%" y="128" width="8" height="8"/>
+      <rect class="nd nd-r live" x="82%" y="96" width="8" height="8"/><rect class="nd nd-a live" x="82%" y="128" width="8" height="8"/>
+    </g>
+  </g>
+  <svg x="82%" overflow="visible"><text class="tm tm-2" x="34" y="84">RETIRE</text><text class="tm tm-2" x="34" y="156">RETIRE</text></svg>
+  <svg x="100%" overflow="visible"><text class="tm tm-2" x="0" y="120" text-anchor="end">SCALE</text></svg>
+</svg>
+      <ol class="vt-list vt-list--doc">
+  <li class="vt" aria-hidden="true">
+    <svg class="fig vt__band" height="60" focusable="false">
+      <g>
+        <text class="tm tm-r" x="20" y="12" text-anchor="middle">RULES</text>
+        <text class="tm tm-a" x="56" y="12" text-anchor="middle">AI</text>
+      </g>
+      <line class="ln ln-r dash" x1="20" x2="20" y1="24" y2="60"/>
+      <line class="ln ln-a dash" x1="56" x2="56" y1="24" y2="60"/>
+      <text class="tm" x="88" y="36">NO CAPITAL AT RISK</text>
+      <line class="dim" x1="88" x2="100%" y1="46" y2="46"/>
+    </svg>
+  </li>
+  <li class="vt">
+    <svg class="fig vt__rail" aria-hidden="true" focusable="false"><line class="ln ln-r dash" x1="20" x2="20" y1="0" y2="100%"/><line class="ln ln-a dash" x1="56" x2="56" y1="0" y2="100%"/><line class="tk" x1="6" x2="70" y1="12" y2="12"/><rect class="nd nd-r" x="16" y="8" width="8" height="8"/><rect class="nd nd-a" x="52" y="8" width="8" height="8"/></svg>
+    <p class="vt__text"><span class="vt__id">G1</span> <span class="vt__name">Research and <span class="nw">cost-realistic</span> backtest</span></p>
+  </li>
+  <li class="vt">
+    <svg class="fig vt__rail" aria-hidden="true" focusable="false"><line class="ln ln-r dash" x1="20" x2="20" y1="0" y2="100%"/><line class="ln ln-a dash" x1="56" x2="56" y1="0" y2="100%"/><line class="tk" x1="6" x2="70" y1="12" y2="12"/><rect class="nd nd-r" x="16" y="8" width="8" height="8"/><rect class="nd nd-a" x="52" y="8" width="8" height="8"/></svg>
+    <p class="vt__text"><span class="vt__id">G2</span> <span class="vt__name"><span class="nw">Out-of-sample</span> and robustness</span></p>
+  </li>
+  <li class="vt">
+    <svg class="fig vt__rail" aria-hidden="true" focusable="false"><line class="ln ln-r dash" x1="20" x2="20" y1="0" y2="100%"/><line class="ln ln-a dash" x1="56" x2="56" y1="0" y2="100%"/><line class="tk" x1="6" x2="70" y1="12" y2="12"/><rect class="nd nd-r" x="16" y="8" width="8" height="8"/><rect class="nd nd-a" x="52" y="8" width="8" height="8"/></svg>
+    <p class="vt__text"><span class="vt__id">G3</span> <span class="vt__name">Incubation on live prices</span></p>
+  </li>
+  <li class="vt" aria-hidden="true">
+    <svg class="fig vt__band" height="40" focusable="false">
+      <line class="ln ln-r dash" x1="20" x2="20" y1="0" y2="20"/><line class="ln ln-a dash" x1="56" x2="56" y1="0" y2="20"/>
+      <line class="ln ln-r" x1="20" x2="20" y1="20" y2="40"/><line class="ln ln-a" x1="56" x2="56" y1="20" y2="40"/>
+      <line class="au" x1="0" x2="76" y1="20" y2="20"/>
+      <path class="au-f" d="M0 14L7 20L0 26Z"/>
+      <text class="tm tm-au" x="88" y="24">OWN-CAPITAL LIVE TRADING</text>
+    </svg>
+  </li>
+  <li class="vt">
+    <svg class="fig vt__rail" aria-hidden="true" focusable="false"><line class="ln ln-r" x1="20" x2="20" y1="0" y2="100%"/><line class="ln ln-a" x1="56" x2="56" y1="0" y2="100%"/><line class="tk" x1="6" x2="70" y1="12" y2="12"/><rect class="nd nd-r live" x="16" y="8" width="8" height="8"/><rect class="nd nd-a live" x="52" y="8" width="8" height="8"/></svg>
+    <p class="vt__text"><span class="vt__id">G4</span> <span class="vt__name">Our own capital, small size</span></p>
+  </li>
+  <li class="vt">
+    <svg class="fig vt__rail" aria-hidden="true" focusable="false"><line class="ln ln-r" x1="20" x2="20" y1="0" y2="100%"/><line class="ln ln-a" x1="56" x2="56" y1="0" y2="100%"/><line class="tk" x1="6" x2="70" y1="12" y2="12"/><rect class="nd nd-r live" x="16" y="8" width="8" height="8"/><rect class="nd nd-a live" x="52" y="8" width="8" height="8"/></svg>
+    <p class="vt__text"><span class="vt__id">G5</span> <span class="vt__name">Scale or retire</span></p>
+  </li>
+  <li class="vt" aria-hidden="true">
+    <svg class="fig vt__band" height="64" focusable="false">
+      <path class="ln ln-r" d="M20 0V4Q20 16 8 16H4M4 10V22"/>
+      <path class="ln ln-a" d="M56 0V4Q56 16 68 16H72M72 10V22"/>
+      <line class="ln ln-r" x1="20" x2="20" y1="4" y2="55"/><line class="ln ln-a" x1="56" x2="56" y1="4" y2="55"/>
+      <path class="ln ln-r" d="M16 50L20 56L24 50"/><path class="ln ln-a" d="M52 50L56 56L60 50"/>
+      <text class="tm tm-2" x="88" y="20">RETIRE</text>
+      <text class="tm tm-2" x="88" y="58">SCALE</text>
+    </svg>
+  </li>
+</ol>
+      <figcaption class="cap" id="fig1-cap"><span class="fig-num">Fig. 1</span><span class="fig-text"><span class="fig-title">The gate sequence.</span> Dashed: no capital at risk. Solid: our own capital, from G4. At G5 a system scales or retires.</span></figcaption>
+    </figure>
+
+    <section class="doc-sec" id="s1" aria-labelledby="s1-title">
+      <p class="doc-sec__num" aria-hidden="true">§1</p>
+      <h2 class="doc-sec__title" id="s1-title">Research and <span class="nw">cost-realistic</span> backtest</h2>
+      <aside class="note" role="note" aria-label="Notes to section 1">
+        <ol class="pos" aria-hidden="true"><li class="is-current">G1</li><li>G2</li><li>G3</li><li class="pos__own">G4</li><li>G5</li></ol>
+        <dl class="kv">
+          <div><dt>Gate</dt><dd>G1 of 5</dd></div>
+          <div><dt>Tested on</dt><dd>History</dd></div>
+          <div><dt>Capital at risk</dt><dd>None</dd></div>
+        </dl>
+      </aside>
+      <dl class="spec">
+        <div class="spec__row"><dt>What is tested</dt><dd>A candidate system, tested on history with realistic spreads, commissions and slippage.</dd></div>
+        <div class="spec__row"><dt>What fails a system</dt><dd>An edge that disappears once realistic costs are applied.</dd></div>
+        <div class="spec__row spec__row--mode"><dt>Failure mode caught</dt><dd>Curve-fitting to costless history.</dd></div>
+      </dl>
+      <figure class="doc-fig" aria-labelledby="fig11-cap">
+      <svg class="fig fig-doc" height="168" role="img" aria-labelledby="f11-t" focusable="false">
+  <title id="f11-t">Costs applied in the backtest</title>
+  <text class="tm" x="56" y="16">TESTED ON HISTORY</text>
+  <line class="dim" x1="56" x2="76%" y1="28" y2="28"/><line class="dim" x1="56" x2="56" y1="23" y2="33"/><line class="dim" x1="76%" x2="76%" y1="23" y2="33"/>
+  <text class="tm tm-2" x="56" y="74">CANDIDATE</text>
+  <text class="tm tm-2" x="27%" y="74" text-anchor="middle">SPREADS</text><text class="tm tm-2" x="41%" y="74" text-anchor="middle">COMMISSIONS</text><text class="tm tm-2" x="69%" y="74" text-anchor="middle">SLIPPAGE</text>
+  <text class="tm tm-1" x="84%" y="58" text-anchor="middle">EDGE AFTER</text><text class="tm tm-1" x="84%" y="74" text-anchor="middle">COSTS?</text>
+  <line class="tk" x1="27%" x2="27%" y1="84" y2="152"/><line class="tk" x1="41%" x2="41%" y1="84" y2="152"/><line class="tk" x1="69%" x2="69%" y1="84" y2="152"/>
+  <line class="tk tk-dec" x1="84%" x2="84%" y1="84" y2="152"/>
+  <text class="tm tm-r" x="0" y="108">RULES</text><text class="tm tm-a" x="0" y="140">AI</text>
+  <g class="draw">
+    <line class="ln ln-r dash" x1="56" x2="100%" y1="104" y2="104"/><line class="ln ln-a dash" x1="56" x2="100%" y1="136" y2="136"/>
+    <svg x="100%" overflow="visible"><path class="ln ln-r" d="M-6 100L0 104L-6 108"/><path class="ln ln-a" d="M-6 132L0 136L-6 140"/></svg>
+    <svg x="84%" overflow="visible"><path class="ln ln-r" d="M8 104Q20 104 20 92V84M14 84H26"/><path class="ln ln-a" d="M8 136Q20 136 20 148V156M14 156H26"/></svg>
+    <g transform="translate(-4 0)">
+      <rect class="nd nd-r" x="56" y="100" width="8" height="8"/><rect class="nd nd-a" x="56" y="132" width="8" height="8"/>
+      <rect class="nd nd-r" x="27%" y="100" width="8" height="8"/><rect class="nd nd-a" x="27%" y="132" width="8" height="8"/>
+      <rect class="nd nd-r" x="41%" y="100" width="8" height="8"/><rect class="nd nd-a" x="41%" y="132" width="8" height="8"/>
+      <rect class="nd nd-r" x="69%" y="100" width="8" height="8"/><rect class="nd nd-a" x="69%" y="132" width="8" height="8"/>
+    </g>
+    <svg x="84%" overflow="visible"><path class="dec dec-r" d="M0 98L6 104L0 110L-6 104Z"/><path class="dec dec-a" d="M0 130L6 136L0 142L-6 136Z"/></svg>
+  </g>
+  <svg x="84%" overflow="visible"><text class="tm tm-2" x="34" y="88">FAILS</text><text class="tm tm-2" x="34" y="160">FAILS</text></svg>
+  <svg x="100%" overflow="visible"><text class="tm tm-2" x="0" y="124" text-anchor="end">TO G2</text></svg>
+</svg>
+    <ol class="vt-list vt-list--sub" aria-labelledby="f11-t">
+      <li class="vt" aria-hidden="true">
+        <svg class="fig vt__band" height="60" focusable="false">
+          <text class="tm tm-r" x="20" y="12" text-anchor="middle">RULES</text><text class="tm tm-a" x="56" y="12" text-anchor="middle">AI</text>
+          <text class="tm" x="88" y="36">TESTED ON HISTORY</text><line class="dim" x1="88" x2="100%" y1="46" y2="46"/>
+        </svg>
+      </li>
+      <li class="vt">
+        <svg class="fig vt__rail" aria-hidden="true" focusable="false"><line class="ln ln-r dash" x1="20" x2="20" y1="12" y2="100%"/><line class="ln ln-a dash" x1="56" x2="56" y1="12" y2="100%"/><rect class="nd nd-r" x="16" y="8" width="8" height="8"/><rect class="nd nd-a" x="52" y="8" width="8" height="8"/></svg>
+        <p class="vt__text"><span class="vt__name">Candidate</span></p>
+      </li>
+      <li class="vt">
+        <svg class="fig vt__rail" aria-hidden="true" focusable="false"><line class="ln ln-r dash" x1="20" x2="20" y1="0" y2="100%"/><line class="ln ln-a dash" x1="56" x2="56" y1="0" y2="100%"/><line class="tk" x1="6" x2="70" y1="12" y2="12"/><rect class="nd nd-r" x="16" y="8" width="8" height="8"/><rect class="nd nd-a" x="52" y="8" width="8" height="8"/></svg>
+        <p class="vt__text"><span class="vt__name">Spreads</span></p>
+      </li>
+      <li class="vt">
+        <svg class="fig vt__rail" aria-hidden="true" focusable="false"><line class="ln ln-r dash" x1="20" x2="20" y1="0" y2="100%"/><line class="ln ln-a dash" x1="56" x2="56" y1="0" y2="100%"/><line class="tk" x1="6" x2="70" y1="12" y2="12"/><rect class="nd nd-r" x="16" y="8" width="8" height="8"/><rect class="nd nd-a" x="52" y="8" width="8" height="8"/></svg>
+        <p class="vt__text"><span class="vt__name">Commissions</span></p>
+      </li>
+      <li class="vt">
+        <svg class="fig vt__rail" aria-hidden="true" focusable="false"><line class="ln ln-r dash" x1="20" x2="20" y1="0" y2="100%"/><line class="ln ln-a dash" x1="56" x2="56" y1="0" y2="100%"/><line class="tk" x1="6" x2="70" y1="12" y2="12"/><rect class="nd nd-r" x="16" y="8" width="8" height="8"/><rect class="nd nd-a" x="52" y="8" width="8" height="8"/></svg>
+        <p class="vt__text"><span class="vt__name">Slippage</span></p>
+      </li>
+      <li class="vt">
+        <svg class="fig vt__rail" aria-hidden="true" focusable="false"><line class="ln ln-r dash" x1="20" x2="20" y1="0" y2="100%"/><line class="ln ln-a dash" x1="56" x2="56" y1="0" y2="100%"/><line class="tk tk-dec" x1="6" x2="70" y1="12" y2="12"/><path class="dec dec-r" d="M20 6L26 12L20 18L14 12Z"/><path class="dec dec-a" d="M56 6L62 12L56 18L50 12Z"/></svg>
+        <p class="vt__text"><span class="vt__name">Edge after costs?</span></p>
+      </li>
+      <li class="vt" aria-hidden="true">
+        <svg class="fig vt__band" height="64" focusable="false">
+          <path class="ln ln-r" d="M20 0V4Q20 16 8 16H4M4 10V22"/><path class="ln ln-a" d="M56 0V4Q56 16 68 16H72M72 10V22"/>
+          <line class="ln ln-r dash" x1="20" x2="20" y1="4" y2="55"/><line class="ln ln-a dash" x1="56" x2="56" y1="4" y2="55"/>
+          <path class="ln ln-r" d="M16 50L20 56L24 50"/><path class="ln ln-a" d="M52 50L56 56L60 50"/>
+          <text class="tm tm-2" x="88" y="20">FAILS</text><text class="tm tm-2" x="88" y="58">TO G2</text>
+        </svg>
+      </li>
+    </ol>
+      <figcaption class="cap" id="fig11-cap"><span class="fig-num">Fig. 1.1</span><span class="fig-text"><span class="fig-title">Costs applied in the backtest.</span> Every simulated trade pays spreads, commissions and slippage. If the edge disappears after costs, the system fails.</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="doc-sec" id="s2" aria-labelledby="s2-title">
+      <p class="doc-sec__num" aria-hidden="true">§2</p>
+      <h2 class="doc-sec__title" id="s2-title"><span class="nw">Out-of-sample</span> and robustness</h2>
+      <aside class="note" role="note" aria-label="Notes to section 2">
+        <ol class="pos" aria-hidden="true"><li>G1</li><li class="is-current">G2</li><li>G3</li><li class="pos__own">G4</li><li>G5</li></ol>
+        <dl class="kv">
+          <div><dt>Gate</dt><dd>G2 of 5</dd></div>
+          <div><dt>Tested on</dt><dd>Unseen periods</dd></div>
+          <div><dt>Capital at risk</dt><dd>None</dd></div>
+        </dl>
+      </aside>
+      <dl class="spec">
+        <div class="spec__row"><dt>What is tested</dt><dd>Periods the system never saw during development.</dd></div>
+        <div class="spec__row"><dt>What fails a system</dt><dd>Results that collapse out of sample.</dd></div>
+        <div class="spec__row spec__row--mode"><dt>Failure mode caught</dt><dd>Overfitting.</dd></div>
+      </dl>
+      <figure class="doc-fig" aria-labelledby="fig21-cap">
+      <svg class="fig fig-doc" height="188" role="img" aria-labelledby="fig21-t" focusable="false">
+  <text class="tm" x="56" y="16">DEVELOPMENT</text><text class="tm" x="23%" y="16">NEVER SEEN</text>
+  <line class="hatch" x1="56" x2="23%" y1="29" y2="29"/>
+  <line class="dim" x1="56" x2="23%" y1="24" y2="24"/><line class="dim" x1="56" x2="23%" y1="34" y2="34"/><line class="dim" x1="56" x2="56" y1="24" y2="34"/>
+  <rect class="dim" x="23%" y="24" width="10%" height="10"/>
+  <line class="dim dot" x1="28%" x2="28%" y1="34" y2="62"/>
+  <text class="tm tm-2" x="28%" y="80" text-anchor="middle">OUT OF</text><text class="tm tm-2" x="28%" y="96" text-anchor="middle">SAMPLE</text>
+  <text class="tm tm-1" x="88%" y="80" text-anchor="middle">RESULTS</text><text class="tm tm-1" x="88%" y="96" text-anchor="middle">HOLD?</text>
+  <line class="tk" x1="28%" x2="28%" y1="106" y2="172"/>
+  <line class="tk tk-dec" x1="88%" x2="88%" y1="106" y2="172"/>
+  <text class="tm tm-r" x="0" y="128">RULES</text><text class="tm tm-a" x="0" y="160">AI</text>
+  <g class="draw">
+    <line class="ln ln-r dash" x1="56" x2="100%" y1="124" y2="124"/><line class="ln ln-a dash" x1="56" x2="100%" y1="156" y2="156"/>
+    <svg x="100%" overflow="visible"><path class="ln ln-r" d="M-6 120L0 124L-6 128"/><path class="ln ln-a" d="M-6 152L0 156L-6 160"/></svg>
+    <svg x="88%" overflow="visible"><path class="ln ln-r" d="M8 124Q20 124 20 112V104M14 104H26"/><path class="ln ln-a" d="M8 156Q20 156 20 168V176M14 176H26"/></svg>
+    <g transform="translate(-4 0)">
+      <rect class="nd nd-r" x="28%" y="120" width="8" height="8"/><rect class="nd nd-a" x="28%" y="152" width="8" height="8"/>
+    </g>
+    <svg x="88%" overflow="visible"><path class="dec dec-r" d="M0 118L6 124L0 130L-6 124Z"/><path class="dec dec-a" d="M0 150L6 156L0 162L-6 156Z"/></svg>
+  </g>
+  <svg x="88%" overflow="visible"><text class="tm tm-2" x="34" y="108">FAILS</text><text class="tm tm-2" x="34" y="180">FAILS</text></svg>
+  <svg x="100%" overflow="visible"><text class="tm tm-2" x="0" y="144" text-anchor="end">TO G3</text></svg>
+</svg>
+    <ol class="vt-list vt-list--sub" aria-labelledby="fig21-t">
+      <li class="vt" aria-hidden="true">
+        <svg class="fig vt__band" height="60" focusable="false">
+          <text class="tm tm-r" x="20" y="12" text-anchor="middle">RULES</text><text class="tm tm-a" x="56" y="12" text-anchor="middle">AI</text>
+          <text class="tm" x="88" y="36">NEVER SEEN</text><line class="dim" x1="88" x2="100%" y1="46" y2="46"/>
+        </svg>
+      </li>
+      <li class="vt">
+        <svg class="fig vt__rail" aria-hidden="true" focusable="false"><line class="ln ln-r dash" x1="20" x2="20" y1="12" y2="100%"/><line class="ln ln-a dash" x1="56" x2="56" y1="12" y2="100%"/><line class="tk" x1="6" x2="70" y1="12" y2="12"/><rect class="nd nd-r" x="16" y="8" width="8" height="8"/><rect class="nd nd-a" x="52" y="8" width="8" height="8"/></svg>
+        <p class="vt__text"><span class="vt__name">Out of sample</span></p>
+      </li>
+      <li class="vt">
+        <svg class="fig vt__rail" aria-hidden="true" focusable="false"><line class="ln ln-r dash" x1="20" x2="20" y1="0" y2="100%"/><line class="ln ln-a dash" x1="56" x2="56" y1="0" y2="100%"/><line class="tk tk-dec" x1="6" x2="70" y1="12" y2="12"/><path class="dec dec-r" d="M20 6L26 12L20 18L14 12Z"/><path class="dec dec-a" d="M56 6L62 12L56 18L50 12Z"/></svg>
+        <p class="vt__text"><span class="vt__name">Results hold?</span></p>
+      </li>
+      <li class="vt" aria-hidden="true">
+        <svg class="fig vt__band" height="64" focusable="false">
+          <path class="ln ln-r" d="M20 0V4Q20 16 8 16H4M4 10V22"/><path class="ln ln-a" d="M56 0V4Q56 16 68 16H72M72 10V22"/>
+          <line class="ln ln-r dash" x1="20" x2="20" y1="4" y2="55"/><line class="ln ln-a dash" x1="56" x2="56" y1="4" y2="55"/>
+          <path class="ln ln-r" d="M16 50L20 56L24 50"/><path class="ln ln-a" d="M52 50L56 56L60 50"/>
+          <text class="tm tm-2" x="88" y="20">FAILS</text><text class="tm tm-2" x="88" y="58">TO G3</text>
+        </svg>
+      </li>
+    </ol>
+      <figcaption class="cap" id="fig21-cap"><span class="fig-num">Fig. 2.1</span><span class="fig-text"><span class="fig-title" id="fig21-t">Out-of-sample data.</span> Results must hold on periods never seen in development.</span></figcaption>
+      </figure>
+      <p><span class="nw">Out-of-sample</span> testing at G2 includes <span class="nw">walk-forward</span> testing.</p>
+      <div class="def">
+        <p class="def__k label" aria-hidden="true">Definition</p>
+        <p class="def__t"><b>Walk-forward testing.</b> Parameters or a model are fitted on one window of history and tested on the next, unseen window; both windows then move forward and the test repeats. Only the unseen windows count, which exposes a system that works only when fitted to one particular stretch of history.</p>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="s3" aria-labelledby="s3-title">
+      <p class="doc-sec__num" aria-hidden="true">§3</p>
+      <h2 class="doc-sec__title" id="s3-title">Incubation on live prices</h2>
+      <aside class="note" role="note" aria-label="Notes to section 3">
+        <ol class="pos" aria-hidden="true"><li>G1</li><li>G2</li><li class="is-current">G3</li><li class="pos__own">G4</li><li>G5</li></ol>
+        <dl class="kv">
+          <div><dt>Gate</dt><dd>G3 of 5</dd></div>
+          <div><dt>Tested on</dt><dd>Live prices</dd></div>
+          <div><dt>Capital at risk</dt><dd>None</dd></div>
+        </dl>
+      </aside>
+      <dl class="spec">
+        <div class="spec__row"><dt>What is tested</dt><dd>The system, forward-tested on live market data with no capital at risk: prices that did not exist when it was built.</dd></div>
+        <div class="spec__row"><dt>What fails a system</dt><dd>An edge that disappears on live prices.</dd></div>
+        <div class="spec__row spec__row--mode"><dt>Failure mode caught</dt><dd>Look-ahead bias and implementation error.</dd></div>
+      </dl>
+      <div class="def">
+        <p class="def__k label" aria-hidden="true">Definition</p>
+        <p class="def__t"><b>Expected range.</b> The band of live behaviour a system’s own testing predicts.</p>
+      </div>
+      <p>Live prices are the only data that no rule set can have been tuned on and no model trained on. An edge that came from look-ahead, in the rules or in a model’s training data, disappears here.</p>
+      <p>Incubation sees live prices but not real fills. With no order reaching a real market, slippage and fill quality are still estimates; measuring them is the job of G4.</p>
+    </section>
+
+    <section class="doc-sec" id="s4" aria-labelledby="s4-title">
+      <p class="doc-sec__num" aria-hidden="true">§4</p>
+      <h2 class="doc-sec__title" id="s4-title">Our own capital, small size</h2>
+      <aside class="note" role="note" aria-label="Notes to section 4">
+        <ol class="pos" aria-hidden="true"><li>G1</li><li>G2</li><li>G3</li><li class="pos__own is-current">G4</li><li>G5</li></ol>
+        <dl class="kv">
+          <div><dt>Gate</dt><dd>G4 of 5</dd></div>
+          <div><dt>Tested on</dt><dd>Real money, real fills</dd></div>
+          <div><dt>Capital at risk</dt><dd class="kv__own">Our own</dd></div>
+        </dl>
+      </aside>
+      <dl class="spec">
+        <div class="spec__row"><dt>What is tested</dt><dd>The system trading a small allocation of our own capital: real orders, real fills and real slippage, with every cost the backtest could only estimate now charged by the market.</dd></div>
+        <div class="spec__row"><dt>What fails a system</dt><dd>Live behaviour outside its expected range.</dd></div>
+        <div class="spec__row spec__row--mode"><dt>Failure mode caught</dt><dd>The gap between simulated and real execution.</dd></div>
+      </dl>
+      <p>This is the stage a backtest can’t fake. Spreads are paid at the moment of each trade, orders can fill at worse prices or only in part, and positions held overnight can incur financing.</p>
+      <p>Small size has a limit of its own: slippage tends to grow with order size, so costs measured here can understate costs at full size.</p>
+      <p>A system is offered for licence only after it has passed this gate. Live track records are shared privately and never published.</p>
+    </section>
+
+    <section class="doc-sec" id="s5" aria-labelledby="s5-title">
+      <p class="doc-sec__num" aria-hidden="true">§5</p>
+      <h2 class="doc-sec__title" id="s5-title">Scale or retire</h2>
+      <aside class="note" role="note" aria-label="Notes to section 5">
+        <ol class="pos" aria-hidden="true"><li>G1</li><li>G2</li><li>G3</li><li class="pos__own">G4</li><li class="is-current">G5</li></ol>
+        <dl class="kv">
+          <div><dt>Gate</dt><dd>G5 of 5</dd></div>
+          <div><dt>Tested on</dt><dd>Live behaviour against its expected range</dd></div>
+          <div><dt>Capital at risk</dt><dd class="kv__own">Our own</dd></div>
+        </dl>
+      </aside>
+      <dl class="spec">
+        <div class="spec__row"><dt>What is tested</dt><dd>Live behaviour against the system’s expected range, at every size, for as long as it trades.</dd></div>
+        <div class="spec__row"><dt>What fails a system</dt><dd>Live behaviour that leaves its expected range.</dd></div>
+        <div class="spec__row spec__row--mode"><dt>Failure mode caught</dt><dd>Edge decay and regime change.</dd></div>
+      </dl>
+      <p>In any book, two systems that move together provide less diversification than two that do not, so the risk a system adds depends on what else runs beside it. <a href="/portfolio/">Portfolio</a> sets out how systems that trade together are constructed, managed within limits and monitored as one book, and the <a class="nw" href="/diversification-bench/">Diversification Bench</a> works through the arithmetic on inputs you enter.</p>
+      <div class="def">
+        <p class="def__k label" aria-hidden="true">Definition</p>
+        <p class="def__t"><b>Retire.</b> To withdraw all of a system’s allocation of our own capital.</p>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="s6" aria-labelledby="s6-title">
+      <p class="doc-sec__num" aria-hidden="true">§6</p>
+      <h2 class="doc-sec__title" id="s6-title">Live controls</h2>
+      <aside class="note" role="note" aria-label="Notes to section 6">
+        <dl class="kv">
+          <div><dt>Applies to</dt><dd>Live trading</dd></div>
+          <div><dt>Gates</dt><dd>G4 and G5</dd></div>
+          <div><dt>Capital at risk</dt><dd class="kv__own">Our own</dd></div>
+        </dl>
+      </aside>
+      <p>Live controls are not a gate.</p>
+      <section class="tbl-wrap" aria-labelledby="t1-cap" tabindex="0">
+        <table class="tbl tbl--stack">
+          <caption id="t1-cap"><span class="label">Table 1</span> Live controls: what each one does and where it is enforced.</caption>
+          <thead><tr><th scope="col">Control</th><th scope="col">What it does</th><th scope="col">Where it is enforced</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Behaviour monitoring</th><td><span class="tbl__k" aria-hidden="true">What it does</span>Compares live behaviour with the expected range.</td><td><span class="tbl__k" aria-hidden="true">Where it is enforced</span>In our own monitoring, while the system trades.</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <p>Everything in this section applies while a system trades our own capital. A licensed system runs on the licensee’s own account.</p>
+    </section>
+
+    <section class="doc-sec" id="scope" aria-labelledby="scope-title">
+      <h2 class="doc-sec__title" id="scope-title">Scope</h2>
+      <p>This document covers every system we trade or license, whatever its decision model. Each system is validated per instrument; we don’t assume an edge transfers until testing says it does.</p>
+    </section>
+
+    <section class="doc-sec" id="further-reading" aria-labelledby="reading-title">
+      <h2 class="doc-sec__title" id="reading-title">Further reading</h2>
+      <ul class="index">
+        <li class="index__row"><h3 class="index__t"><a href="/portfolio/">Portfolio</a></h3><p class="index__d">How systems that trade together are constructed, managed within limits and monitored as one book, and what we can build for accounts you run.</p><p class="index__p" aria-hidden="true">/portfolio/ <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></li>
+        <li class="index__row"><h3 class="index__t"><a href="/ai/">How we use AI</a></h3><p class="index__d">One burden of proof for rules and models, how learned models and agents are tested, and the failure modes we design against.</p><p class="index__p" aria-hidden="true">/ai/ <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></li>
+        <li class="index__row"><h3 class="index__t"><a href="/infrastructure/">Infrastructure</a></h3><p class="index__d">Execution, data, monitoring and risk controls: the stack our systems run on.</p><p class="index__p" aria-hidden="true">/infrastructure/ <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></li>
+        <li class="index__row"><h3 class="index__t"><a href="/work-with-us/">Work with us</a></h3><p class="index__d">Three ways to work with us, and what we share privately.</p><p class="index__p" aria-hidden="true">/work-with-us/ <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></li>
+      </ul>
+    </section>
+
+    <section class="doc-sec" id="history" aria-labelledby="history-title">
+      <h2 class="doc-sec__title" id="history-title">Document history</h2>
+      <section class="tbl-wrap" aria-labelledby="t2-cap" tabindex="0">
+        <table class="tbl">
+          <caption id="t2-cap"><span class="label">Table 2</span> Versions of this document, <span class="nw">newest first.</span></caption>
+          <thead><tr><th scope="col">Version</th><th scope="col">Date</th><th scope="col">Change</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">v1.0</th><td>December 2026</td><td>First publication</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="tb">
+      <div class="tb__cell tb__brand">
+        <a class="wordmark" href="/"><span class="logo-text">MidasCode</span><span class="logo-ai">.AI</span></a>
+        <p class="tb__tag">Systematic trading technology: <span class="nw">rules-based</span>, hybrid and <span class="nw">AI-native</span> systems, and the infrastructure they run on.</p>
+      </div>
+      <nav class="tb__cell tb__nav" aria-labelledby="footer-pages">
+        <p class="label" id="footer-pages">Pages</p>
+        <ul>
+          <li><a href="/#systems">Systems</a></li><li><a href="/method/">Method</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/ai/">AI</a></li>
+          <li><a href="/infrastructure/">Infrastructure</a></li><li><a href="/work-with-us/">Work with us</a></li>
+          <li><a href="/compounding-bench/">Compounding Bench</a></li><li><a href="/diversification-bench/">Diversification Bench</a></li>
+        </ul>
+      </nav>
+      <div class="tb__cell tb__channels">
+        <p class="label">Official channels</p>
+        <p class="tb__text">Our website and email use only two domains: midascode.ai and midascode.io.</p>
+        <p class="tb__text"><a href="mailto:hello@midascode.ai">hello@midascode.ai</a></p>
+      </div>
+      <div class="tb__cell tb__risk">
+        <p class="label">Risk</p>
+        <p class="tb__text">Trading FX, gold and precious metals, equity indices, equities, commodities, digital assets and other instruments carries substantial risk of loss, can involve leverage, and is not suitable for everyone. Automated and <span class="nw">AI-driven</span> systems add model, data and technology risk, and backtested results have inherent limits. Past performance, including any track record we share privately, is not indicative of future results. Nothing on this site is investment advice, a solicitation, or an offer to manage funds.</p>
+      </div>
+      <div class="tb__cell tb__meta">
+        <p>© <span id="copyright-year">2026</span> MidasCode.AI</p>
+        <p><a href="/legal/">Legal &amp; disclosures</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The stack our systems run on — Infrastructure — MidasCode.AI</title>
+<meta name="description" content="Execution, data, monitoring and risk controls: the stack our systems run on, also available as engineering work for your own strategies.">
+<link rel="canonical" href="https://midascode.ai/infrastructure/">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08090B">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/source-serif-4-display-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MidasCode.AI">
+<meta property="og:url" content="https://midascode.ai/infrastructure/">
+<meta property="og:title" content="The stack our systems run on — Infrastructure — MidasCode.AI">
+<meta property="og:description" content="Execution, data, monitoring and risk controls: the stack our systems run on, also available as engineering work for your own strategies.">
+<meta property="og:image" content="https://midascode.ai/assets/og/og-infrastructure.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MidasCode.AI. Infrastructure: The stack our systems run on.">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="wordmark" href="/"><span class="logo-text">MidasCode</span><span class="logo-ai">.AI</span></a>
+    <nav aria-label="Primary">
+      <ul class="nav">
+        <li><a href="/#systems">Systems</a></li>
+        <li><a href="/method/">Method</a></li>
+        <li><a href="/portfolio/">Portfolio</a></li>
+        <li><a href="/ai/">AI</a></li>
+        <li><a href="/infrastructure/" aria-current="page">Infrastructure</a></li>
+        <li><a class="nav__cta" href="/work-with-us/">Work with us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="doc">
+  <article class="wrap grid doc__grid" aria-labelledby="doc-title">
+    <header class="doc__front">
+      <p class="doc__kicker label"><span>Infrastructure</span><span aria-hidden="true">·</span><span>v1.0</span><span aria-hidden="true">·</span><span>As of December 2026</span></p>
+      <h1 class="doc__title" id="doc-title">The stack our systems run on</h1>
+      <p class="doc__lede">Everything around the decision model, from the prices a system reads to the orders it sends.</p>
+    </header>
+    <nav class="doc__toc" aria-labelledby="toc-title">
+      <div class="toc">
+        <p class="label" id="toc-title">Contents</p>
+        <ol>
+          <li><a href="#s1"><span>§1</span><span>The live path</span></a></li>
+          <li><a href="#s2"><span>§2</span><span>Execution</span></a></li>
+          <li><a href="#s3"><span>§3</span><span>Data</span></a></li>
+          <li><a href="#s4"><span>§4</span><span>Monitoring</span></a></li>
+          <li><a href="#s5"><span>§5</span><span>Risk controls</span></a></li>
+          <li><a href="#s6"><span>§6</span><span>Change control and security</span></a></li>
+          <li><a href="#s7"><span>§7</span><span>Engineering for your strategies</span></a></li>
+        </ol>
+      </div>
+    </nav>
+
+    <section class="doc-sec" id="s1" aria-labelledby="s1-title">
+      <p class="doc-sec__num" aria-hidden="true">§1</p>
+      <h2 class="doc-sec__title" id="s1-title">The live path</h2>
+      <p>We design, build, deploy and monitor our systems in-house. A system’s live path runs from market data, through its decision model and order handling, to the broker.</p>
+      <p>How each decision model is tested is set out in <a href="/method/">Method</a> and <a class="nw" href="/ai/">How we use AI</a>.</p>
+    </section>
+
+    <section class="doc-sec" id="s2" aria-labelledby="s2-title">
+      <p class="doc-sec__num" aria-hidden="true">§2</p>
+      <h2 class="doc-sec__title" id="s2-title">Execution</h2>
+      <dl class="spec">
+        <div class="spec__row"><dt>What it does</dt><dd>Runs our systems and carries their orders to the broker.</dd></div>
+      </dl>
+    </section>
+
+    <section class="doc-sec" id="s3" aria-labelledby="s3-title">
+      <p class="doc-sec__num" aria-hidden="true">§3</p>
+      <h2 class="doc-sec__title" id="s3-title">Data</h2>
+      <dl class="spec">
+        <div class="spec__row"><dt>What it does</dt><dd>Collects and stores the price and cost data behind our research and backtests.</dd></div>
+      </dl>
+    </section>
+
+    <section class="doc-sec" id="s4" aria-labelledby="s4-title">
+      <p class="doc-sec__num" aria-hidden="true">§4</p>
+      <h2 class="doc-sec__title" id="s4-title">Monitoring</h2>
+      <dl class="spec">
+        <div class="spec__row"><dt>What it does</dt><dd>Checks that each system is running, and compares its live behaviour with its expected range.</dd></div>
+        <div class="spec__row spec__row--mode"><dt>Failure mode caught</dt><dd>A silent failure: a system that runs but no longer trades as tested.</dd></div>
+      </dl>
+      <div class="def">
+        <p class="def__k label" aria-hidden="true">Definition</p>
+        <p class="def__t"><b>Expected range.</b> The band of live behaviour a system’s own testing predicts.</p>
+      </div>
+      <p>Our own analytics software can also measure systems that run side by side as one book, on demo or real accounts: results combined across accounts that share a currency, each system’s share of the worst loss from peak on closed trades, correlations with their uncertainty, and positions stacked on the same market. It shows these measures to a person and takes no action on any account. <a class="nw" href="/portfolio/#s3">Portfolio §3</a> describes what it shows.</p>
+      <p class="callout"><span class="callout__k">Scope:</span> this monitoring covers the systems we run ourselves. Monitoring we build for you runs on servers you control.</p>
+    </section>
+
+    <section class="doc-sec" id="s5" aria-labelledby="s5-title">
+      <p class="doc-sec__num" aria-hidden="true">§5</p>
+      <h2 class="doc-sec__title" id="s5-title">Risk controls</h2>
+      <dl class="spec">
+        <div class="spec__row"><dt>What it does</dt><dd>Bounds what a system can do.</dd></div>
+        <div class="spec__row spec__row--mode"><dt>Failure mode caught</dt><dd>A system taking more risk than its limits allow.</dd></div>
+      </dl>
+      <p>See also <a class="nw" href="/method/#s6">Method §6, Live controls</a>.</p>
+    </section>
+
+    <section class="doc-sec" id="s6" aria-labelledby="s6-title">
+      <p class="doc-sec__num" aria-hidden="true">§6</p>
+      <h2 class="doc-sec__title" id="s6-title">Change control and security</h2>
+      <dl class="spec">
+        <div class="spec__row"><dt>What it does</dt><dd>Controls what reaches a live server.</dd></div>
+      </dl>
+      <p>To report a security issue, see <a class="nw" href="/legal/#security">Legal &amp; disclosures</a>.</p>
+    </section>
+
+    <section class="doc-sec" id="s7" aria-labelledby="s7-title">
+      <p class="doc-sec__num" aria-hidden="true">§7</p>
+      <h2 class="doc-sec__title" id="s7-title">Engineering for your strategies</h2>
+      <p>Quant infrastructure is also offered as engineering work: execution servers, data pipelines, monitoring and risk controls, built for strategies you already have.</p>
+      <section class="tbl-wrap" aria-labelledby="t2-cap" tabindex="0">
+        <table class="tbl tbl--stack">
+          <caption id="t2-cap"><span class="label">Table 1</span> What an infrastructure engagement can deliver.</caption>
+          <thead><tr><th scope="col">Deliverable</th><th scope="col">What it includes</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Execution</th><td>Your strategy on hosted servers you control, trading your accounts inside the limits you set</td></tr>
+            <tr><th scope="row">Data pipeline</th><td>The data your strategy uses</td></tr>
+            <tr><th scope="row">Monitoring</th><td>Health, connection and behaviour checks built for your strategy</td></tr>
+            <tr><th scope="row">Risk controls</th><td>Controls on the risk your strategy can take</td></tr>
+            <tr><th scope="row">Documentation</th><td>How the system is built, configured and deployed, and how to change it</td></tr>
+            <tr><th scope="row">Runbooks</th><td>Procedures for <span class="nw">start-up</span>, shutdown, incidents and rollback</td></tr>
+            <tr><th scope="row">Handover</th><td>You hold every credential and decide who has access</td></tr>
+            <tr><th scope="row">Access during the work</th><td>We hold no access that can place, change or cancel your orders while we build, install or support the work</td></tr>
+            <tr><th scope="row">Access after handover</th><td>We hold no access that can place, change or cancel your orders</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <p><a class="nw" href="/portfolio/">Portfolio</a> sets out how systems that trade together are constructed, managed and monitored as one book; <a class="nw" href="/portfolio/#s4">its §4</a> says what we can build for accounts you run. Nothing here is investment advice, a solicitation or an offer to manage funds.</p>
+      <p>To discuss an engagement, see <a class="nw" href="/work-with-us/#engineer">Engineer your infrastructure</a>.</p>
+    </section>
+
+    <section class="doc-sec" id="further-reading" aria-labelledby="reading-title">
+      <h2 class="doc-sec__title" id="reading-title">Further reading</h2>
+      <ul class="index">
+        <li class="index__row"><h3 class="index__t"><a href="/method/">Method</a></h3><p class="index__d">Five gates, what each one tests, and what fails a system.</p><p class="index__p" aria-hidden="true">/method/ <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></li>
+        <li class="index__row"><h3 class="index__t"><a href="/portfolio/">Portfolio</a></h3><p class="index__d">How systems that trade together are constructed, managed within limits and monitored as one book, and what we can build for accounts you run.</p><p class="index__p" aria-hidden="true">/portfolio/ <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></li>
+        <li class="index__row"><h3 class="index__t"><a href="/ai/">How we use AI</a></h3><p class="index__d">One burden of proof for rules and models, how learned models and agents are tested, and the failure modes we design against.</p><p class="index__p" aria-hidden="true">/ai/ <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></li>
+        <li class="index__row"><h3 class="index__t"><a href="/work-with-us/">Work with us</a></h3><p class="index__d">Three ways to work with us, and what we share privately.</p><p class="index__p" aria-hidden="true">/work-with-us/ <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></li>
+      </ul>
+    </section>
+
+    <section class="doc-sec" id="history" aria-labelledby="history-title">
+      <h2 class="doc-sec__title" id="history-title">Document history</h2>
+      <section class="tbl-wrap" aria-labelledby="t3-cap" tabindex="0">
+        <table class="tbl">
+          <caption id="t3-cap"><span class="label">Table 2</span> Versions of this document, <span class="nw">newest first.</span></caption>
+          <thead><tr><th scope="col">Version</th><th scope="col">Date</th><th scope="col">Change</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">v1.0</th><td>December 2026</td><td>First publication</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="tb">
+      <div class="tb__cell tb__brand">
+        <a class="wordmark" href="/"><span class="logo-text">MidasCode</span><span class="logo-ai">.AI</span></a>
+        <p class="tb__tag">Systematic trading technology: <span class="nw">rules-based</span>, hybrid and <span class="nw">AI-native</span> systems, and the infrastructure they run on.</p>
+      </div>
+      <nav class="tb__cell tb__nav" aria-labelledby="footer-pages">
+        <p class="label" id="footer-pages">Pages</p>
+        <ul>
+          <li><a href="/#systems">Systems</a></li><li><a href="/method/">Method</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/ai/">AI</a></li>
+          <li><a href="/infrastructure/">Infrastructure</a></li><li><a href="/work-with-us/">Work with us</a></li>
+          <li><a href="/compounding-bench/">Compounding Bench</a></li><li><a href="/diversification-bench/">Diversification Bench</a></li>
+        </ul>
+      </nav>
+      <div class="tb__cell tb__channels">
+        <p class="label">Official channels</p>
+        <p class="tb__text">Our website and email use only two domains: midascode.ai and midascode.io.</p>
+        <p class="tb__text"><a href="mailto:hello@midascode.ai">hello@midascode.ai</a></p>
+      </div>
+      <div class="tb__cell tb__risk">
+        <p class="label">Risk</p>
+        <p class="tb__text">Trading FX, gold and precious metals, equity indices, equities, commodities, digital assets and other instruments carries substantial risk of loss, can involve leverage, and is not suitable for everyone. Automated and <span class="nw">AI-driven</span> systems add model, data and technology risk, and backtested results have inherent limits. Past performance, including any track record we share privately, is not indicative of future results. Nothing on this site is investment advice, a solicitation, or an offer to manage funds.</p>
+      </div>
+      <div class="tb__cell tb__meta">
+        <p>© <span id="copyright-year">2026</span> MidasCode.AI</p>
+        <p><a href="/legal/">Legal &amp; disclosures</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

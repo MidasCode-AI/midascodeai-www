@@ -1,272 +1,435 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="en-GB">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MidasCode.AI — Trading Systems: Algorithms, AI &amp; Quant Infrastructure</title>
-    <meta name="description"
-        content="MidasCode.AI builds and runs live trading systems — rules-based algorithms, hybrid algorithm+AI systems, AI-native agents, and the quant infrastructure underneath.">
-    <link rel="canonical" href="https://midascode.ai/">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://midascode.ai/">
-    <meta property="og:title" content="MidasCode.AI — Trading Systems: Algorithms, AI & Quant Infrastructure">
-    <meta property="og:description"
-        content="Rules-based algorithms, hybrid algorithm+AI systems, AI-native agents, and quant infrastructure. Every system passes the same validation pipeline before it touches live capital.">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="MidasCode.AI — Trading Systems: Algorithms, AI & Quant Infrastructure">
-    <meta name="twitter:description"
-        content="Rules-based algorithms, hybrid algorithm+AI systems, AI-native agents, and quant infrastructure. Every system passes the same validation pipeline before it touches live capital.">
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "MidasCode.AI",
-        "url": "https://midascode.ai/",
-        "email": "hello@midascode.ai",
-        "description": "MidasCode.AI builds and operates trading systems — rules-based algorithms, hybrid algorithm+AI systems, AI-native agents, and quant infrastructure."
-    }
-    </script>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <!-- Reveal animations are gated on this class so content stays visible without JS -->
-    <script>document.documentElement.classList.add('js')</script>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-        rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MidasCode.AI — Systematic trading technology</title>
+<meta name="description" content="A systematic trading technology firm. We design, build and run rules-based algorithms, algorithm-plus-AI hybrids, AI-driven systems and LLM-based agents.">
+<link rel="canonical" href="https://midascode.ai/">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08090B">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/source-serif-4-display-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MidasCode.AI">
+<meta property="og:url" content="https://midascode.ai/">
+<meta property="og:title" content="MidasCode.AI — Systematic trading technology">
+<meta property="og:description" content="A systematic trading technology firm. We design, build and run rules-based algorithms, algorithm-plus-AI hybrids, AI-driven systems and LLM-based agents.">
+<meta property="og:image" content="https://midascode.ai/assets/og/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MidasCode.AI. We build trading systems. Some are rules. Some are AI.">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/script.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "MidasCode.AI",
+  "url": "https://midascode.ai/",
+  "email": "hello@midascode.ai",
+  "description": "A systematic trading technology firm. We design, build and run rules-based algorithms, algorithm-plus-AI hybrids, AI-driven systems and LLM-based agents."
+}
+</script>
 </head>
-
 <body>
-    <!-- Navigation -->
-    <header class="navbar">
-        <div class="nav-container">
-            <a href="#top" class="nav-logo">
-                <span class="logo-text">MidasCode</span><span class="logo-ai">.AI</span>
-            </a>
-            <nav>
-                <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu">
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                </button>
-                <ul class="nav-menu" id="nav-menu">
-                    <li><a href="#systems" class="nav-link">What We Build</a></li>
-                    <li><a href="#validation" class="nav-link">Validation</a></li>
-                    <li><a href="#about" class="nav-link">About</a></li>
-                    <li><a href="#contact" class="nav-link nav-link-cta">Contact</a></li>
-                </ul>
-            </nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="wordmark" href="/"><span class="logo-text">MidasCode</span><span class="logo-ai">.AI</span></a>
+    <nav aria-label="Primary">
+      <ul class="nav">
+        <li><a href="/#systems">Systems</a></li>
+        <li><a href="/method/">Method</a></li>
+        <li><a href="/portfolio/">Portfolio</a></li>
+        <li><a href="/ai/">AI</a></li>
+        <li><a href="/infrastructure/">Infrastructure</a></li>
+        <li><a class="nav__cta" href="/work-with-us/">Work with us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap grid hero__grid">
+    <h1 class="display" id="hero-title"><span class="ln">We build trading systems.</span> <span class="ln"><span class="nw">Some are rules.</span> <span class="nw">Some are AI.</span></span> <span class="ln">All we trade face the same tests.</span></h1>
+    <div class="def">
+      <p class="def__k label" aria-hidden="true">Definition</p>
+      <p class="def__t"><b>MidasCode.AI is a systematic trading technology firm.</b> We design, build and run <span class="nw">rules-based</span> algorithms, <span class="nw">algorithm-plus-AI</span> hybrids, <span class="nw">AI-driven</span> systems and <span class="nw">LLM-based</span> agents. We license our own systems, each traded on our own capital before we offer it to anyone, and we build systems to order and engineer infrastructure for your own strategies.</p>
+    </div>
+    <p class="hero__cta"><a class="btn btn--primary" href="/method/">How a system earns our own capital <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
+    <nav class="routes-mini" aria-label="Ways to work with us">
+      <ul>
+        <li><a href="/work-with-us/#license"><span>License a live system</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="/work-with-us/#build">Have one built for you <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="/work-with-us/#engineer">Engineer your infrastructure <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <figure class="wrap grid plate" aria-labelledby="fig1-cap">
+<svg class="fig trace-h" role="img" aria-labelledby="fig1-t fig1-d" focusable="false">
+  <title id="fig1-t">The gate sequence</title>
+  <desc id="fig1-d">The five gates in order: G1 Research and cost-realistic backtest; G2 Out-of-sample and robustness; G3 Incubation on live prices; G4 Our own capital, small size; G5 Scale or retire. G1 to G3 put no capital at risk. Own-capital live trading begins between G3 and G4. At G5 a system scales or retires.</desc>
+  <!-- column guides (decorative): starts of columns 3-12, then their ends 32px before the next start -->
+  <g class="gc">
+    <line x1="16.6667%" x2="16.6667%" y1="0" y2="100%"/><line x1="25%" x2="25%" y1="0" y2="100%"/><line x1="33.3333%" x2="33.3333%" y1="0" y2="100%"/><line x1="41.6667%" x2="41.6667%" y1="0" y2="100%"/><line x1="50%" x2="50%" y1="0" y2="100%"/><line x1="58.3333%" x2="58.3333%" y1="0" y2="100%"/><line x1="66.6667%" x2="66.6667%" y1="0" y2="100%"/><line x1="75%" x2="75%" y1="0" y2="100%"/><line x1="83.3333%" x2="83.3333%" y1="0" y2="100%"/><line x1="91.6667%" x2="91.6667%" y1="0" y2="100%"/>
+    <g transform="translate(-32 0)"><line x1="25%" x2="25%" y1="0" y2="100%"/><line x1="33.3333%" x2="33.3333%" y1="0" y2="100%"/><line x1="41.6667%" x2="41.6667%" y1="0" y2="100%"/><line x1="50%" x2="50%" y1="0" y2="100%"/><line x1="58.3333%" x2="58.3333%" y1="0" y2="100%"/><line x1="66.6667%" x2="66.6667%" y1="0" y2="100%"/><line x1="75%" x2="75%" y1="0" y2="100%"/><line x1="83.3333%" x2="83.3333%" y1="0" y2="100%"/><line x1="91.6667%" x2="91.6667%" y1="0" y2="100%"/><line x1="100%" x2="100%" y1="0" y2="100%"/></g>
+  </g>
+  <!-- phase brackets and the notch -->
+  <text class="tm" x="16.6667%" y="16">NO CAPITAL AT RISK</text>
+  <line class="dim" x1="16.6667%" x2="16.6667%" y1="23" y2="33"/>
+  <svg x="66.6667%" overflow="visible">
+    <line class="dim" x1="-50%" x2="-28" y1="28" y2="28"/>
+    <line class="dim" x1="-28" x2="-28" y1="23" y2="33"/>
+    <line class="dim" x1="-4" x2="16.6667%" y1="28" y2="28"/>
+    <line class="dim" x1="-4" x2="-4" y1="23" y2="33"/>
+    <text class="tm tm-au" x="-4" y="16">OWN-CAPITAL LIVE TRADING</text>
+    <path class="au-f" d="M-22 20H-10L-16 28Z"/>
+    <line class="au" x1="-16" x2="-16" y1="28" y2="196"/>
+  </svg>
+  <svg x="100%" overflow="visible">
+    <line class="dim" x1="-16.6667%" x2="-33" y1="28" y2="28"/>
+    <path class="dim" d="M-38 24L-32 28L-38 32"/>
+  </svg>
+  <!-- gates: ticks on the start lines of columns 3, 5, 7, 9, 11 -->
+  <line class="tk" x1="16.6667%" x2="16.6667%" y1="44" y2="196"/>
+  <line class="tk" x1="33.3333%" x2="33.3333%" y1="44" y2="196"/>
+  <line class="tk" x1="50%" x2="50%" y1="44" y2="196"/>
+  <line class="tk" x1="66.6667%" x2="66.6667%" y1="44" y2="196"/>
+  <line class="tk" x1="83.3333%" x2="83.3333%" y1="44" y2="196"/>
+  <text class="tm tm-2" x="16.6667%" dx="10" y="62">G1</text>
+  <text class="tm tm-2" x="33.3333%" dx="10" y="62">G2</text>
+  <text class="tm tm-2" x="50%" dx="10" y="62">G3</text>
+  <text class="tm tm-2" x="66.6667%" dx="10" y="62">G4</text>
+  <text class="tm tm-2" x="83.3333%" dx="10" y="62">G5</text>
+  <text class="tn" x="16.6667%" dx="10" y="84">Research and cost-</text><text class="tn" x="16.6667%" dx="10" y="103">realistic backtest</text>
+  <text class="tn" x="33.3333%" dx="10" y="84">Out-of-sample</text><text class="tn" x="33.3333%" dx="10" y="103">and robustness</text>
+  <text class="tn" x="50%" dx="10" y="84">Incubation on</text><text class="tn" x="50%" dx="10" y="103">live prices</text>
+  <text class="tn" x="66.6667%" dx="10" y="84">Our own capital,</text><text class="tn" x="66.6667%" dx="10" y="103">small size</text>
+  <text class="tn" x="83.3333%" dx="10" y="84">Scale or retire</text>
+  <!-- lane labels -->
+  <g>
+    <text class="tm tm-r" x="0" y="140">RULES</text>
+    <text class="tm tm-a" x="0" y="172">AI</text>
+  </g>
+  <!-- drawn once on load -->
+  <g class="draw">
+    <svg x="66.6667%" overflow="visible">
+      <line class="ln ln-r dash" x1="-61.1667%" x2="-16" y1="136" y2="136"/>
+      <line class="ln ln-a dash" x1="-61.1667%" x2="-16" y1="168" y2="168"/>
+      <line class="ln ln-r" x1="-16" x2="16.6667%" y1="136" y2="136"/>
+      <line class="ln ln-a" x1="-16" x2="16.6667%" y1="168" y2="168"/>
+    </svg>
+    <svg x="100%" overflow="visible">
+      <line class="ln ln-r" x1="-16.6667%" x2="-33" y1="136" y2="136"/>
+      <line class="ln ln-a" x1="-16.6667%" x2="-33" y1="168" y2="168"/>
+      <path class="ln ln-r" d="M-38 132L-32 136L-38 140"/>
+      <path class="ln ln-a" d="M-38 164L-32 168L-38 172"/>
+    </svg>
+    <svg x="83.3333%" overflow="visible">
+      <path class="ln ln-r" d="M8 136Q20 136 20 124V112M14 112H26"/>
+      <path class="ln ln-a" d="M8 168Q20 168 20 180V192M14 192H26"/>
+    </svg>
+    <g transform="translate(-4 0)">
+      <rect class="nd nd-r" x="16.6667%" y="132" width="8" height="8"/><rect class="nd nd-a" x="16.6667%" y="164" width="8" height="8"/>
+      <rect class="nd nd-r" x="33.3333%" y="132" width="8" height="8"/><rect class="nd nd-a" x="33.3333%" y="164" width="8" height="8"/>
+      <rect class="nd nd-r" x="50%" y="132" width="8" height="8"/><rect class="nd nd-a" x="50%" y="164" width="8" height="8"/>
+      <rect class="nd nd-r live" x="66.6667%" y="132" width="8" height="8"/><rect class="nd nd-a live" x="66.6667%" y="164" width="8" height="8"/>
+      <rect class="nd nd-r live" x="83.3333%" y="132" width="8" height="8"/><rect class="nd nd-a live" x="83.3333%" y="164" width="8" height="8"/>
+    </g>
+  </g>
+  <!-- terminal labels -->
+  <svg x="83.3333%" overflow="visible">
+    <text class="tm tm-2" x="34" y="116">RETIRE</text>
+    <text class="tm tm-2" x="34" y="196">RETIRE</text>
+  </svg>
+  <svg x="100%" overflow="visible">
+    <text class="tm tm-2" x="-32" y="156" text-anchor="end">SCALE</text>
+  </svg>
+</svg>
+
+<ol class="vt-list vt-list--hero">
+  <li class="vt" aria-hidden="true">
+    <svg class="fig vt__band" height="60" focusable="false">
+      <g>
+        <text class="tm tm-r" x="20" y="12" text-anchor="middle">RULES</text>
+        <text class="tm tm-a" x="56" y="12" text-anchor="middle">AI</text>
+      </g>
+      <line class="ln ln-r dash" x1="20" x2="20" y1="24" y2="60"/>
+      <line class="ln ln-a dash" x1="56" x2="56" y1="24" y2="60"/>
+      <text class="tm" x="88" y="36">NO CAPITAL AT RISK</text>
+      <line class="dim" x1="88" x2="100%" y1="46" y2="46"/>
+    </svg>
+  </li>
+  <li class="vt">
+    <svg class="fig vt__rail" aria-hidden="true" focusable="false"><line class="ln ln-r dash" x1="20" x2="20" y1="0" y2="100%"/><line class="ln ln-a dash" x1="56" x2="56" y1="0" y2="100%"/><line class="tk" x1="6" x2="70" y1="12" y2="12"/><rect class="nd nd-r" x="16" y="8" width="8" height="8"/><rect class="nd nd-a" x="52" y="8" width="8" height="8"/></svg>
+    <p class="vt__text"><span class="vt__id">G1</span> <span class="vt__name">Research and <span class="nw">cost-realistic</span> backtest</span></p>
+  </li>
+  <li class="vt">
+    <svg class="fig vt__rail" aria-hidden="true" focusable="false"><line class="ln ln-r dash" x1="20" x2="20" y1="0" y2="100%"/><line class="ln ln-a dash" x1="56" x2="56" y1="0" y2="100%"/><line class="tk" x1="6" x2="70" y1="12" y2="12"/><rect class="nd nd-r" x="16" y="8" width="8" height="8"/><rect class="nd nd-a" x="52" y="8" width="8" height="8"/></svg>
+    <p class="vt__text"><span class="vt__id">G2</span> <span class="vt__name"><span class="nw">Out-of-sample</span> and robustness</span></p>
+  </li>
+  <li class="vt">
+    <svg class="fig vt__rail" aria-hidden="true" focusable="false"><line class="ln ln-r dash" x1="20" x2="20" y1="0" y2="100%"/><line class="ln ln-a dash" x1="56" x2="56" y1="0" y2="100%"/><line class="tk" x1="6" x2="70" y1="12" y2="12"/><rect class="nd nd-r" x="16" y="8" width="8" height="8"/><rect class="nd nd-a" x="52" y="8" width="8" height="8"/></svg>
+    <p class="vt__text"><span class="vt__id">G3</span> <span class="vt__name">Incubation on live prices</span></p>
+  </li>
+  <li class="vt" aria-hidden="true">
+    <svg class="fig vt__band" height="40" focusable="false">
+      <line class="ln ln-r dash" x1="20" x2="20" y1="0" y2="20"/><line class="ln ln-a dash" x1="56" x2="56" y1="0" y2="20"/>
+      <line class="ln ln-r" x1="20" x2="20" y1="20" y2="40"/><line class="ln ln-a" x1="56" x2="56" y1="20" y2="40"/>
+      <line class="au" x1="0" x2="76" y1="20" y2="20"/>
+      <path class="au-f" d="M0 14L7 20L0 26Z"/>
+      <text class="tm tm-au" x="88" y="24">OWN-CAPITAL LIVE TRADING</text>
+    </svg>
+  </li>
+  <li class="vt">
+    <svg class="fig vt__rail" aria-hidden="true" focusable="false"><line class="ln ln-r" x1="20" x2="20" y1="0" y2="100%"/><line class="ln ln-a" x1="56" x2="56" y1="0" y2="100%"/><line class="tk" x1="6" x2="70" y1="12" y2="12"/><rect class="nd nd-r live" x="16" y="8" width="8" height="8"/><rect class="nd nd-a live" x="52" y="8" width="8" height="8"/></svg>
+    <p class="vt__text"><span class="vt__id">G4</span> <span class="vt__name">Our own capital, small size</span></p>
+  </li>
+  <li class="vt">
+    <svg class="fig vt__rail" aria-hidden="true" focusable="false"><line class="ln ln-r" x1="20" x2="20" y1="0" y2="100%"/><line class="ln ln-a" x1="56" x2="56" y1="0" y2="100%"/><line class="tk" x1="6" x2="70" y1="12" y2="12"/><rect class="nd nd-r live" x="16" y="8" width="8" height="8"/><rect class="nd nd-a live" x="52" y="8" width="8" height="8"/></svg>
+    <p class="vt__text"><span class="vt__id">G5</span> <span class="vt__name">Scale or retire</span></p>
+  </li>
+  <li class="vt" aria-hidden="true">
+    <svg class="fig vt__band" height="64" focusable="false">
+      <path class="ln ln-r" d="M20 0V4Q20 16 8 16H4M4 10V22"/>
+      <path class="ln ln-a" d="M56 0V4Q56 16 68 16H72M72 10V22"/>
+      <line class="ln ln-r" x1="20" x2="20" y1="4" y2="55"/><line class="ln ln-a" x1="56" x2="56" y1="4" y2="55"/>
+      <path class="ln ln-r" d="M16 50L20 56L24 50"/><path class="ln ln-a" d="M52 50L56 56L60 50"/>
+      <text class="tm tm-2" x="88" y="20">RETIRE</text>
+      <text class="tm tm-2" x="88" y="58">SCALE</text>
+    </svg>
+  </li>
+</ol>
+    <figcaption class="plate__cap" id="fig1-cap"><span class="fig-num">Fig. 1</span><span class="fig-text"><span class="fig-title">The gate sequence.</span> Dashed: no capital at risk. Solid: our own capital, from G4. At G5 a system scales or retires.</span></figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="systems" aria-labelledby="systems-title">
+  <div class="wrap grid sec__grid">
+    <p class="sec__label"><span class="sec__num">§1</span><span>What we build</span></p>
+    <div class="sec__body">
+      <h2 class="h2" id="systems-title">Four product lines. One burden of proof.</h2>
+      <p class="intro">Every system runs the same loop. Research finds and tests an edge. A decision model trades it: explicit rules, a learned model, an LLM-based agent, or a combination. Infrastructure executes and monitors it. We choose the model class per market and per problem, and a system can combine more than one.</p>
+      <p class="intro">When systems run side by side, risk has to be measured, limited and monitored for the whole book, not one system at a time. <a href="/portfolio/">Portfolio</a> sets out how, and what we can build for accounts you run.</p>
+      <figure class="plate plate--in" aria-labelledby="fig2-cap">
+        <div class="loop">
+          <div class="loop__stage loop__stage--research">
+            <div class="loop__box">
+              <p class="loop__k">Research</p>
+              <p class="loop__d">Finds and tests an edge</p>
+            </div>
+          </div>
+          <div class="loop__stage loop__stage--model">
+            <div class="loop__box">
+              <p class="loop__k">Decision model</p>
+              <p class="loop__d">Trades it</p>
+              <div class="loop__cells">
+                <div class="loop__cell loop__cell--rules">
+                  <p class="loop__lane"><span>Rules</span><span class="loop__no" aria-hidden="true">01</span></p>
+                  <ul class="loop__opts"><li>Explicit rules</li></ul>
+                </div>
+                <div class="loop__cell loop__cell--ai">
+                  <p class="loop__lane"><span>AI</span><span class="loop__no" aria-hidden="true">03</span></p>
+                  <ul class="loop__opts"><li>Learned model</li><li>LLM-based agent</li></ul>
+                </div>
+                <p class="loop__cell loop__cell--both"><span>or a combination</span><span class="loop__no" aria-hidden="true">02</span></p>
+              </div>
+            </div>
+          </div>
+          <div class="loop__stage loop__stage--infra">
+            <div class="loop__box">
+              <p class="loop__k"><span>Infrastructure</span><span class="loop__no" aria-hidden="true">04</span></p>
+              <p class="loop__d">Executes and monitors it</p>
+              <ul class="loop__parts"><li>Execution</li><li>Data</li><li>Monitoring</li><li class="loop__risk">Risk controls</li></ul>
+            </div>
+          </div>
+          <span class="loop__return" aria-hidden="true"></span>
+          <p class="loop__note label">Every system runs the same loop</p>
         </div>
-    </header>
+        <figcaption class="plate__cap" id="fig2-cap"><span class="fig-num">Fig. 2</span><span class="fig-text"><span class="fig-title">The loop every system runs.</span> Numbers mark where each product line, 01 to 04, sits in it.</span></figcaption>
+      </figure>
+      <ol class="lines">
+        <li class="line line--rules">
+          <p class="line__key" aria-hidden="true"><span class="line__bar"></span><span class="line__no">01</span><span>Rules</span></p>
+          <h3 class="line__title">Core algorithms</h3>
+          <p class="line__desc">Rules-based strategies running live on our own capital. Deterministic logic: every order the system places follows an explicit rule.</p>
+          <p class="line__best"><span class="line__best-k">Best when</span> behaviour must be predictable and explainable.</p>
+        </li>
+        <li class="line line--hybrid">
+          <p class="line__key" aria-hidden="true"><span class="line__bar"></span><span class="line__no">02</span><span>Rules + AI</span></p>
+          <h3 class="line__title">Hybrid systems: algorithm + AI</h3>
+          <p class="line__desc">A rules-based core with machine-learning components in the decision path: entry signals, trade selection and <span class="nw">in-trade</span> management.</p>
+          <p class="line__best"><span class="line__best-k">Best when</span> the core can be written as rules but some decisions can’t.</p>
+        </li>
+        <li class="line line--ai">
+          <p class="line__key" aria-hidden="true"><span class="line__bar"></span><span class="line__no">03</span><span>AI</span></p>
+          <h3 class="line__title"><span class="nw">AI-native</span> systems and <span class="nw">LLM-based</span> agents</h3>
+          <p class="line__desc">Systems where the model is the strategy: learned decision engines and <span class="nw">LLM-based</span> agents that analyse, decide and manage trades under defined risk limits.</p>
+          <p class="line__best"><span class="line__best-k">Best when</span> the behaviour you’re trading can’t be written down as explicit rules.</p>
+        </li>
+        <li class="line line--infra">
+          <p class="line__key" aria-hidden="true"><span class="line__bar"></span><span class="line__no">04</span><span>Infrastructure</span></p>
+          <h3 class="line__title">Quant infrastructure</h3>
+          <p class="line__desc">The execution servers, data pipelines, monitoring and risk controls our systems run on, also available as engineering work for your own strategies. Our own analytics software can measure systems that run side by side as one book, on demo or real accounts.</p>
+          <p class="line__best"><span class="line__best-k">Best when</span> you have the strategy and need it running reliably.</p>
+        </li>
+      </ol>
+      <div class="markets">
+        <h3 class="label">Markets</h3>
+        <ul class="markets__list"><li>Gold and precious metals</li><li>Equity indices</li><li>FX</li><li>Equities</li><li>Commodities</li><li>Digital assets</li><li>and more</li></ul>
+        <p class="markets__note">Each system is validated per instrument; we don’t assume an edge transfers until testing says it does.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <main id="top">
-        <!-- Hero -->
-        <section class="hero">
-            <div class="hero-container">
-                <p class="hero-eyebrow">Systematic Trading Technology</p>
-                <h1 class="hero-title">
-                    We build trading systems.<br>
-                    Some are rules. Some are AI.<br>
-                    <span class="accent-text">All pass the same tests.</span>
-                </h1>
-                <p class="hero-subtitle">
-                    Live algorithms, AI modules for entries, filters, and trade management, and fully
-                    autonomous agents — every system goes through the same validation pipeline before it
-                    touches live capital.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#systems" class="btn btn-primary">See What We Build</a>
-                    <a href="#contact" class="btn btn-secondary">Get in Touch</a>
-                </div>
-            </div>
-        </section>
+<section class="sec" id="gates" aria-labelledby="gates-title">
+  <div class="wrap grid sec__grid">
+    <p class="sec__label"><span class="sec__num">§2</span><span>The five gates</span></p>
+    <div class="sec__body">
+      <h2 class="h2" id="gates-title">How a system earns our own capital</h2>
+      <p class="intro">Every system we trade or license, whether rules-based, hybrid or <span class="nw">AI-native</span>, goes through the same gate sequence. Nothing skips a stage because it’s fashionable.</p>
+      <ol class="vt-list vt-list--detail gates-wrap">
+        <li class="vt" aria-hidden="true">
+          <svg class="fig vt__band" height="60" focusable="false">
+            <g><text class="tm tm-r" x="20" y="12" text-anchor="middle">RULES</text><text class="tm tm-a" x="56" y="12" text-anchor="middle">AI</text></g>
+            <line class="ln ln-r dash" x1="20" x2="20" y1="24" y2="60"/><line class="ln ln-a dash" x1="56" x2="56" y1="24" y2="60"/>
+            <text class="tm" x="88" y="36">NO CAPITAL AT RISK</text><line class="dim" x1="88" x2="100%" y1="46" y2="46"/>
+          </svg>
+        </li>
+        <li class="vt">
+          <svg class="fig vt__rail" aria-hidden="true" focusable="false"><line class="ln ln-r dash" x1="20" x2="20" y1="0" y2="100%"/><line class="ln ln-a dash" x1="56" x2="56" y1="0" y2="100%"/><line class="tk" x1="6" x2="70" y1="12" y2="12"/><rect class="nd nd-r" x="16" y="8" width="8" height="8"/><rect class="nd nd-a" x="52" y="8" width="8" height="8"/></svg>
+          <div class="vt__text"><span class="vt__id">G1</span> <h3 class="vt__name">Research and <span class="nw">cost-realistic</span> backtest</h3><p class="vt__desc">A candidate system, tested on history with realistic spreads, commissions and slippage.</p></div>
+        </li>
+        <li class="vt">
+          <svg class="fig vt__rail" aria-hidden="true" focusable="false"><line class="ln ln-r dash" x1="20" x2="20" y1="0" y2="100%"/><line class="ln ln-a dash" x1="56" x2="56" y1="0" y2="100%"/><line class="tk" x1="6" x2="70" y1="12" y2="12"/><rect class="nd nd-r" x="16" y="8" width="8" height="8"/><rect class="nd nd-a" x="52" y="8" width="8" height="8"/></svg>
+          <div class="vt__text"><span class="vt__id">G2</span> <h3 class="vt__name"><span class="nw">Out-of-sample</span> and robustness</h3><p class="vt__desc">Data the system never saw, then walk-forward testing.</p></div>
+        </li>
+        <li class="vt">
+          <svg class="fig vt__rail" aria-hidden="true" focusable="false"><line class="ln ln-r dash" x1="20" x2="20" y1="0" y2="100%"/><line class="ln ln-a dash" x1="56" x2="56" y1="0" y2="100%"/><line class="tk" x1="6" x2="70" y1="12" y2="12"/><rect class="nd nd-r" x="16" y="8" width="8" height="8"/><rect class="nd nd-a" x="52" y="8" width="8" height="8"/></svg>
+          <div class="vt__text"><span class="vt__id">G3</span> <h3 class="vt__name">Incubation on live prices</h3><p class="vt__desc">Forward-tested on live market data with no capital at risk.</p></div>
+        </li>
+        <li class="vt" aria-hidden="true">
+          <svg class="fig vt__band" height="40" focusable="false">
+            <line class="ln ln-r dash" x1="20" x2="20" y1="0" y2="20"/><line class="ln ln-a dash" x1="56" x2="56" y1="0" y2="20"/>
+            <line class="ln ln-r" x1="20" x2="20" y1="20" y2="40"/><line class="ln ln-a" x1="56" x2="56" y1="20" y2="40"/>
+            <line class="au" x1="0" x2="76" y1="20" y2="20"/><path class="au-f" d="M0 14L7 20L0 26Z"/>
+            <text class="tm tm-au" x="88" y="24">OWN-CAPITAL LIVE TRADING</text>
+          </svg>
+        </li>
+        <li class="vt">
+          <svg class="fig vt__rail" aria-hidden="true" focusable="false"><line class="ln ln-r" x1="20" x2="20" y1="0" y2="100%"/><line class="ln ln-a" x1="56" x2="56" y1="0" y2="100%"/><line class="tk" x1="6" x2="70" y1="12" y2="12"/><rect class="nd nd-r live" x="16" y="8" width="8" height="8"/><rect class="nd nd-a live" x="52" y="8" width="8" height="8"/></svg>
+          <div class="vt__text"><span class="vt__id">G4</span> <h3 class="vt__name">Our own capital, small size</h3><p class="vt__desc">Real money and real fills: the stage a backtest can’t fake.</p></div>
+        </li>
+        <li class="vt">
+          <svg class="fig vt__rail" aria-hidden="true" focusable="false"><line class="ln ln-r" x1="20" x2="20" y1="0" y2="100%"/><line class="ln ln-a" x1="56" x2="56" y1="0" y2="100%"/><line class="tk" x1="6" x2="70" y1="12" y2="12"/><rect class="nd nd-r live" x="16" y="8" width="8" height="8"/><rect class="nd nd-a live" x="52" y="8" width="8" height="8"/></svg>
+          <div class="vt__text"><span class="vt__id">G5</span> <h3 class="vt__name">Scale or retire</h3><p class="vt__desc">A system keeps its allocation of our own capital only while live behaviour stays inside its expected range.</p></div>
+        </li>
+        <li class="vt" aria-hidden="true">
+          <svg class="fig vt__band" height="64" focusable="false">
+            <path class="ln ln-r" d="M20 0V4Q20 16 8 16H4M4 10V22"/><path class="ln ln-a" d="M56 0V4Q56 16 68 16H72M72 10V22"/>
+            <line class="ln ln-r" x1="20" x2="20" y1="4" y2="55"/><line class="ln ln-a" x1="56" x2="56" y1="4" y2="55"/>
+            <path class="ln ln-r" d="M16 50L20 56L24 50"/><path class="ln ln-a" d="M52 50L56 56L60 50"/>
+            <text class="tm tm-2" x="88" y="20">RETIRE</text><text class="tm tm-2" x="88" y="58">SCALE</text>
+          </svg>
+        </li>
+      </ol>
+      <p class="more"><a class="text-link" href="/method/">Read the method <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
+    </div>
+  </div>
+</section>
 
-        <!-- Markets strip -->
-        <div class="markets-strip" aria-label="Markets covered">
-            <p>Forex &middot; Gold &amp; Metals &middot; Indices &middot; Stocks &middot; Crypto &middot; Commodities
-                &middot; + More</p>
-        </div>
+<section class="sec" id="read" aria-labelledby="read-title">
+  <div class="wrap grid sec__grid">
+    <h2 class="sec__label" id="read-title"><span class="sec__num">§3</span><span>Further reading</span></h2>
+    <div class="sec__body">
+      <ul class="index">
+        <li class="index__row"><h3 class="index__t"><a href="/method/">Method</a></h3><p class="index__d">Five gates, what each one tests, and what fails a system.</p><p class="index__p" aria-hidden="true">/method/ <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></li>
+        <li class="index__row"><h3 class="index__t"><a href="/portfolio/">Portfolio</a></h3><p class="index__d">How systems that trade together are constructed, managed within limits and monitored as one book, and what we can build for accounts you run.</p><p class="index__p" aria-hidden="true">/portfolio/ <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></li>
+        <li class="index__row"><h3 class="index__t"><a href="/diversification-bench/">Diversification Bench</a></h3><p class="index__d">Book volatility, the diversification ratio and the effective number of independent systems, calm and stressed, on inputs you enter.</p><p class="index__p" aria-hidden="true">/diversification-bench/ <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></li>
+        <li class="index__row"><h3 class="index__t"><a href="/ai/">How we use AI</a></h3><p class="index__d">One burden of proof for rules and models, how learned models and agents are tested, and the failure modes we design against.</p><p class="index__p" aria-hidden="true">/ai/ <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></li>
+        <li class="index__row"><h3 class="index__t"><a href="/infrastructure/">Infrastructure</a></h3><p class="index__d">Execution, data, monitoring and risk controls: the stack our systems run on.</p><p class="index__p" aria-hidden="true">/infrastructure/ <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-        <!-- What We Build -->
-        <section id="systems" class="systems section">
-            <div class="container">
-                <h2 class="section-title">Four product lines. One standard.</h2>
-                <p class="section-intro">
-                    Behind each system is the same loop: quantitative research finds the edge and shapes the
-                    strategy, an algorithm automates and executes it, and infrastructure runs it live — with AI
-                    used wherever it earns its place, in the research or the execution. Some systems are pure
-                    logic, some pure AI, most in between; the mix is chosen per market and per job, not by
-                    ideology.
-                </p>
-                <div class="systems-grid">
-                    <article class="system-card reveal">
-                        <span class="card-index">01</span>
-                        <h3 class="card-title">Core Algorithms</h3>
-                        <p class="card-body">
-                            Rules-based strategies running live on real capital. Deterministic logic, fully
-                            auditable, every trade explained by a rule.
-                        </p>
-                        <p class="card-when"><span>Choose this when</span> you want deterministic, explainable
-                            behavior.</p>
-                    </article>
-                    <article class="system-card reveal">
-                        <span class="card-index">02</span>
-                        <h3 class="card-title">Hybrid Systems — Algorithm + AI</h3>
-                        <p class="card-body">
-                            Classic strategies extended with AI where it measurably helps: entry signals, trade
-                            filters, and trade management layers on top of a rules-based core.
-                        </p>
-                        <p class="card-when"><span>Choose this when</span> you want a known strategy made sharper.</p>
-                    </article>
-                    <article class="system-card reveal">
-                        <span class="card-index">03</span>
-                        <h3 class="card-title">AI-Native Systems &amp; Autonomous Agents</h3>
-                        <p class="card-body">
-                            Systems where the model is the strategy: AI-driven decision engines and LLM-powered
-                            agents that analyze, decide, and manage trades under defined risk limits.
-                        </p>
-                        <p class="card-when"><span>Choose this when</span> the behavior you're trading can't be written
-                            down as explicit rules.</p>
-                    </article>
-                    <article class="system-card reveal">
-                        <span class="card-index">04</span>
-                        <h3 class="card-title">Quant Infrastructure</h3>
-                        <p class="card-body">
-                            The execution servers, data pipelines, monitoring, and risk controls that every system
-                            above runs on. Also available as engineering work for your own strategies.
-                        </p>
-                        <p class="card-when"><span>Choose this when</span> you have the strategy and need it running
-                            reliably.</p>
-                    </article>
-                </div>
-                <p class="systems-markets">
-                    Our systems run across forex, indices, stocks, crypto, metals and commodities — and more.
-                    Each system is validated per instrument; we don't assume an edge transfers until testing says
-                    it does.
-                </p>
-            </div>
-        </section>
+<section class="sec" id="facts" aria-labelledby="facts-title">
+  <div class="wrap grid sec__grid">
+    <p class="sec__label"><span class="sec__num">§4</span><span>Fact sheet</span></p>
+    <div class="sec__body">
+      <div class="sheet__head">
+        <h2 class="h2" id="facts-title">MidasCode.AI at a glance</h2>
+        <p class="label" id="facts-stamp">As of December 2026</p>
+      </div>
+      <table class="facts" aria-labelledby="facts-title facts-stamp">
+        <tbody>
+          <tr><th scope="row">Product lines</th><td>Rules-based, hybrid, AI-native, infrastructure</td></tr>
+          <tr><th scope="row">Validation</th><td>Five gates, the same for rules and AI</td></tr>
+          <tr><th scope="row">Our own capital</th><td>Every system we license trades on it before it is offered to anyone</td></tr>
+          <tr><th scope="row">Track records</th><td>Shared privately when you get in touch; never published</td></tr>
+          <tr><th scope="row">Client money</th><td>We do not hold or manage it</td></tr>
+          <tr><th scope="row">Markets</th><td>Gold and precious metals, equity indices, FX, equities, commodities, digital assets, and more</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
 
-        <!-- Validation pipeline -->
-        <section id="validation" class="validation section">
-            <div class="container">
-                <h2 class="section-title">How a system earns live capital</h2>
-                <p class="section-intro">
-                    Every system — rules-based or AI-driven — goes through the same gate sequence. Nothing skips
-                    a stage because it's fashionable, and nothing is retired because it's old.
-                </p>
-                <ol class="pipeline">
-                    <li class="pipeline-step reveal">
-                        <span class="step-number">1</span>
-                        <h3 class="step-title">Quant research &amp; backtest</h3>
-                        <p class="step-body">Find the edge: hypothesis, historical testing, cost-realistic
-                            assumptions.</p>
-                    </li>
-                    <li class="pipeline-step reveal">
-                        <span class="step-number">2</span>
-                        <h3 class="step-title">Out-of-sample &amp; walk-forward</h3>
-                        <p class="step-body">The part of the data the system never saw.</p>
-                    </li>
-                    <li class="pipeline-step reveal">
-                        <span class="step-number">3</span>
-                        <h3 class="step-title">Demo incubation</h3>
-                        <p class="step-body">Live market conditions, zero capital at risk.</p>
-                    </li>
-                    <li class="pipeline-step reveal">
-                        <span class="step-number">4</span>
-                        <h3 class="step-title">Small live allocation</h3>
-                        <p class="step-body">Real money, real slippage — the stage backtests can't fake.</p>
-                    </li>
-                    <li class="pipeline-step reveal">
-                        <span class="step-number">5</span>
-                        <h3 class="step-title">Scale or retire</h3>
-                        <p class="step-body">Systems keep their allocation only while live behavior matches
-                            expectations.</p>
-                    </li>
-                </ol>
-            </div>
-        </section>
+<section class="sec" id="work" aria-labelledby="work-title">
+  <div class="wrap grid sec__grid">
+    <p class="sec__label"><span class="sec__num">§5</span><span>Work with us</span></p>
+    <div class="sec__body">
+      <h2 class="h2" id="work-title">Three ways to work with us</h2>
+      <ol class="routes">
+        <li class="route" id="license"><p class="label" aria-hidden="true">5.1</p><h3 class="route__t"><a href="/work-with-us/#license">License a live system<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></h3><p class="route__d">Run one of our live, validated systems on your own account.</p></li>
+        <li class="route" id="build"><p class="label" aria-hidden="true">5.2</p><h3 class="route__t"><a href="/work-with-us/#build">Have a system built for you<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></h3><p class="route__d">Rules-based, hybrid or <span class="nw">AI-native</span>, built to your market, risk limits and infrastructure.</p></li>
+        <li class="route" id="engineer"><p class="label" aria-hidden="true">5.3</p><h3 class="route__t"><a href="/work-with-us/#engineer">Engineer your infrastructure<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></h3><p class="route__d">Execution, data pipelines, monitoring and risk controls for strategies you already have.</p></li>
+      </ol>
+      <p class="callout"><span class="callout__k">What we share, privately:</span> live track records and a methodology brief for the systems relevant to you, when you get in touch.</p>
+      <p class="contact"><span class="label">Contact</span><a href="mailto:hello@midascode.ai?subject=MidasCode.AI%20%E2%80%94%20Enquiry">hello@midascode.ai</a></p>
+      <p class="more"><a class="text-link" href="/work-with-us/">How engagements work <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
+    </div>
+  </div>
+</section>
+</main>
 
-        <!-- About -->
-        <section id="about" class="about section">
-            <div class="container">
-                <h2 class="section-title">Built by practitioners, not a marketing team</h2>
-                <p class="about-body">
-                    Every system is designed, built, deployed, and monitored in-house — and traded on our own
-                    capital before anyone else's. That order is deliberate: nothing reaches a client that we
-                    wouldn't run ourselves.
-                </p>
-            </div>
-        </section>
-
-        <!-- Contact -->
-        <section id="contact" class="contact section">
-            <div class="container">
-                <h2 class="section-title">Tell us what you're building</h2>
-                <p class="section-intro">
-                    We license existing systems, build custom ones, and take on infrastructure engineering.
-                    One email reaches us directly — expect a substantive reply, not a sales sequence.
-                </p>
-                <div class="contact-cta">
-                    <a href="mailto:hello@midascode.ai?subject=MidasCode.AI%20inquiry" class="btn btn-primary">Email
-                        hello@midascode.ai</a>
-                    <p class="contact-hint">
-                        Mention what you're after: licensing an existing algorithm, adding AI to your strategy
-                        (signals, filters, trade management), a custom AI-driven system, or quant infrastructure.
-                    </p>
-                    <p class="contact-note">
-                        When we talk, that includes the evidence — live track records and a methodology brief,
-                        shared privately and with context rather than published as marketing. Nothing on this
-                        site is investment advice or an offer to manage funds.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Risk disclosure -->
-        <section id="risk" class="risk section">
-            <div class="container">
-                <h2 class="risk-title">Risk disclosure</h2>
-                <p class="risk-body">
-                    Trading foreign exchange, indices, stocks, cryptocurrencies, commodities, and other
-                    instruments carries substantial risk of loss and is not suitable for everyone. Past
-                    performance — including any track record we share privately — is not indicative of future
-                    results. Nothing on this site is investment advice or an offer to manage funds; MidasCode.AI
-                    builds and operates trading technology.
-                </p>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <div class="footer-logo">
-                        <span class="logo-text">MidasCode</span><span class="logo-ai">.AI</span>
-                    </div>
-                    <p class="footer-tagline">Trading systems and quant infrastructure — rules-based, hybrid, and
-                        AI-native.</p>
-                </div>
-                <nav class="footer-nav" aria-label="Footer">
-                    <a href="#systems" class="footer-link">What We Build</a>
-                    <a href="#validation" class="footer-link">Validation</a>
-                    <a href="#about" class="footer-link">About</a>
-                    <a href="/compounding-bench/" class="footer-link">Compounding Bench</a>
-                    <a href="#risk" class="footer-link">Risk Disclosure</a>
-                    <a href="mailto:hello@midascode.ai" class="footer-link">hello@midascode.ai</a>
-                </nav>
-            </div>
-            <div class="footer-bottom">
-                <p class="footer-copyright">© <span id="copyright-year"></span> MidasCode.AI. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="tb">
+      <div class="tb__cell tb__brand">
+        <a class="wordmark" href="/"><span class="logo-text">MidasCode</span><span class="logo-ai">.AI</span></a>
+        <p class="tb__tag">Systematic trading technology: <span class="nw">rules-based</span>, hybrid and <span class="nw">AI-native</span> systems, and the infrastructure they run on.</p>
+      </div>
+      <nav class="tb__cell tb__nav" aria-labelledby="footer-pages">
+        <p class="label" id="footer-pages">Pages</p>
+        <ul>
+          <li><a href="/#systems">Systems</a></li><li><a href="/method/">Method</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/ai/">AI</a></li>
+          <li><a href="/infrastructure/">Infrastructure</a></li><li><a href="/work-with-us/">Work with us</a></li>
+          <li><a href="/compounding-bench/">Compounding Bench</a></li><li><a href="/diversification-bench/">Diversification Bench</a></li>
+        </ul>
+      </nav>
+      <div class="tb__cell tb__channels">
+        <p class="label">Official channels</p>
+        <p class="tb__text">Our website and email use only two domains: midascode.ai and midascode.io.</p>
+        <p class="tb__text"><a href="mailto:hello@midascode.ai">hello@midascode.ai</a></p>
+      </div>
+      <div class="tb__cell tb__risk">
+        <p class="label">Risk</p>
+        <p class="tb__text">Trading FX, gold and precious metals, equity indices, equities, commodities, digital assets and other instruments carries substantial risk of loss, can involve leverage, and is not suitable for everyone. Automated and <span class="nw">AI-driven</span> systems add model, data and technology risk, and backtested results have inherent limits. Past performance, including any track record we share privately, is not indicative of future results. Nothing on this site is investment advice, a solicitation, or an offer to manage funds.</p>
+      </div>
+      <div class="tb__cell tb__meta">
+        <p>© <span id="copyright-year">2026</span> MidasCode.AI</p>
+        <p><a href="/legal/">Legal &amp; disclosures</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
 </body>
-
 </html>
